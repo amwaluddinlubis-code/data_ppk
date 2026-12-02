@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -52,8 +53,8 @@
                             <td class="text-right"><?= number_format($k['tps'], 0, ',', '.') ?></td>
                             <td class="text-right"><?= number_format($k['pemilih'], 0, ',', '.') ?></td>
                             <td class="text-right"><?= number_format($k['maks'], 0, ',', '.') ?></td>
-                            <td class="text-right"><?= $k['mendekati'] > 0 ? '<span class="badge badge-warning badge-sm">' . $k['mendekati'] . '</span>' : '0' ?></td>
-                            <td class="text-right"><?= $k['lewat'] > 0 ? '<span class="badge badge-error badge-sm">' . $k['lewat'] . '</span>' : '0' ?></td>
+                            <td class="text-right"><?= $k['mendekati'] > 0 ? lencanaStatus((string) $k['mendekati'], 'warning', 'badge-sm') : '0' ?></td>
+                            <td class="text-right"><?= $k['lewat'] > 0 ? lencanaStatus((string) $k['lewat'], 'error', 'badge-sm') : '0' ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -78,8 +79,8 @@
                             <td class="text-right"><?= number_format($t['masuk'], 0, ',', '.') ?></td>
                             <td class="text-right font-bold"><?= number_format($t['total'], 0, ',', '.') ?></td>
                             <td><?= $t['status'] === 'lewat'
-                                ? '<span class="badge badge-error badge-sm">Melebihi ' . number_format($t['kelebihan'], 0, ',', '.') . '</span>'
-                                : '<span class="badge badge-warning badge-sm">Mendekati</span>' ?></td>
+                                ? lencanaStatus('Melebihi ' . number_format($t['kelebihan'], 0, ',', '.'), 'error', 'badge-sm')
+                                : lencanaStatus('Mendekati', 'warning', 'badge-sm') ?></td>
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($bermasalah === []) : ?>

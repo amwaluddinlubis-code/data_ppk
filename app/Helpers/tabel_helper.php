@@ -53,3 +53,34 @@ function halamanRingkas(int $totalHal): string
 
     return number_format($totalHal / 1000, 1, ',', '.') . ' rb';
 }
+
+/**
+ * Tanggal untuk tampilan dari nilai tanggal basis data (ISO).
+ *
+ * Kosong/null/tidak valid ditampilkan sebagai "—" agar sel tidak
+ * memuat 01-01-1970 dari strtotime yang gagal.
+ */
+function tglTampil(?string $iso, string $format = 'd-m-Y'): string
+{
+    $iso = trim((string) $iso);
+    if ($iso === '') {
+        return '—';
+    }
+    $ts = strtotime($iso);
+
+    return $ts === false ? '—' : date($format, $ts);
+}
+
+/**
+ * Lencana status satu baris: <span class="badge badge-{kelas}">.
+ *
+ * $kelas adalah akhiran kelas warna DaisyUI (success, error, …);
+ * $kelasTambahan untuk ukuran/varian (badge-sm, badge-outline, …).
+ * Teks selalu di-esc.
+ */
+function lencanaStatus(string $teks, string $kelas, string $kelasTambahan = ''): string
+{
+    $kelasLengkap = 'badge badge-' . $kelas . ($kelasTambahan !== '' ? ' ' . $kelasTambahan : '');
+
+    return '<span class="' . $kelasLengkap . '">' . esc($teks) . '</span>';
+}

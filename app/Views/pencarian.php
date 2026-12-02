@@ -55,7 +55,7 @@
                                 <td><?= esc($r['KEC']) ?></td>
                                 <td><?= esc($r['DESA']) ?></td>
                                 <td><?= esc($r['TPS']) ?></td>
-                                <td><span class="badge badge-sm <?= str_starts_with($r['GOLONGAN'], 'Tersaring') ? 'badge-error' : 'badge-success' ?>"><?= esc($r['GOLONGAN']) ?></span></td>
+                                <td><?= lencanaStatus($r['GOLONGAN'], str_starts_with($r['GOLONGAN'], 'Tersaring') ? 'error' : 'success', 'badge-sm') ?></td>
                                 <td><?= esc($r['KET_LABEL']) ?></td>
                             </tr>
                         <?php endforeach; ?>

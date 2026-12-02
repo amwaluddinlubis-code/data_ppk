@@ -38,7 +38,7 @@ $paginasi = ['urlTabel' => $urlTabel, 'target' => $target, 'saring' => $saring, 
                     <td><?= esc($r['DESA']) ?></td>
                     <td><?= esc($r['TPS']) ?></td>
                     <td><?= esc($r['KET_LABEL']) ?></td>
-                    <td><span class="badge badge-warning badge-sm">Peringatan</span></td>
+                    <td><?= lencanaStatus('Peringatan', 'warning', 'badge-sm') ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

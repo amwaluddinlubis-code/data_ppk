@@ -44,4 +44,35 @@ final class TabelHelperTest extends CIUnitTestCase
         $this->assertSame('1,0 rb', halamanRingkas(1000));
         $this->assertSame('13,6 rb', halamanRingkas(13632));
     }
+
+    public function testTglTampil(): void
+    {
+        $this->assertSame('03-12-2026', tglTampil('2026-12-03'));
+        $this->assertSame('03-12-2026 14:30', tglTampil('2026-12-03 14:30:00', 'd-m-Y H:i'));
+        $this->assertSame('03/12/2026', tglTampil('2026-12-03', 'd/m/Y'));
+    }
+
+    public function testTglTampilKosongDanTidakValid(): void
+    {
+        $this->assertSame('—', tglTampil(null));
+        $this->assertSame('—', tglTampil(''));
+        $this->assertSame('—', tglTampil('bukan-tanggal'));
+    }
+
+    public function testLencanaStatus(): void
+    {
+        $this->assertSame('<span class="badge badge-success">Aktif</span>', lencanaStatus('Aktif', 'success'));
+        $this->assertSame(
+            '<span class="badge badge-error badge-sm">Nonaktif</span>',
+            lencanaStatus('Nonaktif', 'error', 'badge-sm')
+        );
+    }
+
+    public function testLencanaStatusMengescTeks(): void
+    {
+        $this->assertSame(
+            '<span class="badge badge-warning">&lt;b&gt;x&lt;/b&gt;</span>',
+            lencanaStatus('<b>x</b>', 'warning')
+        );
+    }
 }

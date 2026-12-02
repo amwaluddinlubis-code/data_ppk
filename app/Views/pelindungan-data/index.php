@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -43,7 +44,7 @@
                 <thead><tr><th>Waktu</th><th>Pengguna</th><th>Jenis</th><th>Keterangan</th></tr></thead>
                 <tbody>
                 <?php foreach ($ekspor as $e) : ?>
-                    <tr><td class="text-xs whitespace-nowrap"><?= esc(date('d-m-Y H:i', strtotime((string) $e['created_at']))) ?></td><td><?= esc($e['username']) ?></td><td><?= esc($e['jenis']) ?></td><td class="text-xs"><?= esc($e['keterangan'] ?? '') ?><?= $e['jumlah'] !== null ? ' (' . number_format((int) $e['jumlah'], 0, ',', '.') . ' baris)' : '' ?></td></tr>
+                    <tr><td class="text-xs whitespace-nowrap"><?= esc(tglTampil((string) $e['created_at'], 'd-m-Y H:i')) ?></td><td><?= esc($e['username']) ?></td><td><?= esc($e['jenis']) ?></td><td class="text-xs"><?= esc($e['keterangan'] ?? '') ?><?= $e['jumlah'] !== null ? ' (' . number_format((int) $e['jumlah'], 0, ',', '.') . ' baris)' : '' ?></td></tr>
                 <?php endforeach ?>
                 <?php if ($ekspor === []) : ?><tr><td colspan="4" class="text-center">Belum ada ekspor tercatat.</td></tr><?php endif ?>
                 </tbody>

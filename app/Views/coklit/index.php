@@ -28,7 +28,7 @@
                         </select>
                     </label>
                 <?php else : ?>
-                    <span class="badge badge-primary badge-outline">Desa cakupan: <?= esc($cakupan) ?></span>
+                    <?= lencanaStatus('Desa cakupan: ' . $cakupan, 'primary', 'badge-outline') ?>
                 <?php endif; ?>
                 <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="CARI" data-tip="CARI"><i class="fas fa-search"></i></button>
             </form>

@@ -63,6 +63,12 @@ final class WilayahMaster
         return preg_replace('/\s+/', ' ', strtoupper(trim((string) $nama)));
     }
 
+    /** Format tampilan nama wilayah: huruf awal tiap kata besar. */
+    public static function tampil(?string $nama): string
+    {
+        return ucwords(strtolower(trim((string) $nama)));
+    }
+
     /** Id kecamatan dari kode dan/atau nama; dibuat bila belum ada. */
     public function kecamatanId(?string $kode, string $nama): int
     {

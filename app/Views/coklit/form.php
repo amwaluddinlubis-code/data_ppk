@@ -83,11 +83,11 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
                 <label class="form-control">
                     <span class="label"><span class="label-text font-semibold">KECAMATAN *</span></span>
                     <?php if ($kecTarget !== null) : ?>
-                        <input type="text" value="<?= esc(ucwords(strtolower($kecTarget)), 'attr') ?>" class="input input-bordered input-sm" disabled>
+                        <input type="text" value="<?= esc(\App\Libraries\WilayahMaster::tampil($kecTarget), 'attr') ?>" class="input input-bordered input-sm" disabled>
                     <?php else : ?>
                         <select name="KEC" id="pilih-kec" class="select select-bordered select-sm">
                             <?php foreach ($daftarKecamatan as $namaKec) : ?>
-                                <option value="<?= esc($namaKec, 'attr') ?>" <?= $nilai('KEC') === $namaKec ? 'selected' : '' ?>><?= esc(ucwords(strtolower($namaKec))) ?></option>
+                                <option value="<?= esc($namaKec, 'attr') ?>" <?= $nilai('KEC') === $namaKec ? 'selected' : '' ?>><?= esc(\App\Libraries\WilayahMaster::tampil($namaKec)) ?></option>
                             <?php endforeach; ?>
                         </select>
                         <span class="label"><span class="label-text-alt opacity-60">Anda membuka tampilan seluruh kabupaten — pilih kecamatan tujuan baris ini. Pilihan DESA di bawah mengikuti kecamatan yang dipilih.</span></span>
@@ -99,7 +99,7 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
                         <input type="text" value="<?= esc($cakupan, 'attr') ?>" class="input input-bordered input-sm" disabled>
                         <input type="hidden" name="DESA" value="<?= esc($cakupan, 'attr') ?>">
                     <?php else : ?>
-                        <select name="DESA" id="pilih-desa" class="select select-bordered select-sm">
+                        <select name="DESA" id="pilih-desa" class="select select-bordered select-sm" data-saring-dari="#pilih-kec" data-saring-kosong="pertama">
                             <?php if ($kecTarget === null && ! empty($desaPerKecamatan)) : ?>
                                 <?php foreach ($desaPerKecamatan as $namaKec => $daftarNamaDesa) : ?>
                                     <?php foreach ($daftarNamaDesa as $d) : ?>
@@ -189,37 +189,8 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
     </div>
 </div>
 <script>
-// Select berjenjang: pilihan DESA mengikuti KECAMATAN yang dipilih
-// (hanya pada tampilan seluruh kabupaten, saat kedua select tampil).
-// Opsi DESA dibangun ulang per kecamatan — bukan disembunyikan —
-// karena select ditingkatkan menjadi combobox oleh layout yang
-// membangun daftarnya dari opsi yang ada di DOM.
-(function () {
-    var selKec = document.getElementById('pilih-kec');
-    var selDesa = document.getElementById('pilih-desa');
-    if (!selKec || !selDesa) return;
-    var semuaOpsi = Array.prototype.map.call(selDesa.options, function (op) {
-        return { value: op.value, text: op.textContent, kec: op.dataset.kec || '' };
-    });
-    if (!semuaOpsi.some(function (o) { return o.kec; })) return;
-    function saringDesa() {
-        var kec = selKec.value;
-        var terpilih = selDesa.value;
-        var cocok = semuaOpsi.filter(function (o) { return o.kec === kec; });
-        selDesa.innerHTML = '';
-        cocok.forEach(function (o) {
-            var op = document.createElement('option');
-            op.value = o.value;
-            op.textContent = o.text;
-            op.dataset.kec = o.kec;
-            selDesa.appendChild(op);
-        });
-        var masihAda = cocok.some(function (o) { return o.value === terpilih; });
-        selDesa.value = masihAda ? terpilih : (cocok.length ? cocok[0].value : '');
-    }
-    selKec.addEventListener('change', saringDesa);
-    saringDesa();
-})();
+// Select berjenjang DESA mengikuti KECAMATAN ditangani skrip bersama
+// di layout (atribut data-saring-dari pada select DESA).
 
 // Validasi format NIK/NKK saat mengetik: hanya angka, tepat 16 digit.
 document.querySelectorAll('[data-angka16]').forEach(function (inp) {

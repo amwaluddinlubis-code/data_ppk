@@ -36,7 +36,7 @@ $paginasi = ['urlTabel' => $urlTabel, 'target' => $target, 'saring' => $saring, 
                     <td><?= esc($r['DESA']) ?></td>
                     <td><?= esc($r['TPS']) ?></td>
                     <td><?= esc($r['KET_LABEL']) ?></td>
-                    <td><span class="badge badge-sm <?= $r['KATEGORI'] === 'Antar Desa' ? 'badge-error' : 'badge-info' ?>"><?= esc($r['KATEGORI']) ?></span></td>
+                    <td><?= lencanaStatus($r['KATEGORI'], $r['KATEGORI'] === 'Antar Desa' ? 'error' : 'info', 'badge-sm') ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

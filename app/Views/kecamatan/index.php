@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -6,7 +7,7 @@
     <div class="card-body p-4">
         <p class="text-sm opacity-80">
             Seluruh kecamatan berada dalam <strong>satu basis data kabupaten</strong>
-            <?= $kabupaten ? '(Kabupaten ' . esc(ucwords(strtolower($kabupaten))) . ')' : '' ?>.
+            <?= $kabupaten ? '(Kabupaten ' . esc(\App\Libraries\WilayahMaster::tampil($kabupaten)) . ')' : '' ?>.
             <?php if ($terkunci) : ?>
                 Wilayah tampil Anda <strong>terkunci mengikuti cakupan akun</strong> — hanya Admin Kabupaten yang dapat mengganti saringan kecamatan.
             <?php else : ?>
@@ -33,7 +34,7 @@
                     <div><div class="font-bold"><?= $fmt(array_sum(array_column($daftar, 'desa'))) ?></div><div class="text-[11px] opacity-70">Desa</div></div>
                 </div>
                 <?php if ($semuaAktif) : ?>
-                    <span class="badge badge-success mt-3">SEDANG AKTIF</span>
+                    <?= lencanaStatus('SEDANG AKTIF', 'success', 'mt-3') ?>
                 <?php else : ?>
                     <form method="post" action="<?= base_url('kecamatan/aktifkan') ?>" class="mt-3">
                         <?= csrf_field() ?>
@@ -50,7 +51,7 @@
             <div class="card-body p-4">
                 <div class="flex items-start justify-between">
                     <div>
-                        <div class="font-bold text-lg leading-tight"><?= esc(ucwords(strtolower($d['nama']))) ?></div>
+                        <div class="font-bold text-lg leading-tight"><?= esc(\App\Libraries\WilayahMaster::tampil($d['nama'])) ?></div>
                         <div class="text-xs opacity-70">Kecamatan</div>
                     </div>
                     <i class="fas fa-map-marked-alt text-xl opacity-70"></i>
@@ -61,7 +62,7 @@
                     <div><div class="font-bold"><?= $fmt($d['tps']) ?></div><div class="text-[11px] opacity-70">TPS</div></div>
                 </div>
                 <?php if ($d['aktif']) : ?>
-                    <span class="badge badge-success mt-3">SEDANG AKTIF</span>
+                    <?= lencanaStatus('SEDANG AKTIF', 'success', 'mt-3') ?>
                 <?php elseif (! $terkunci) : ?>
                     <form method="post" action="<?= base_url('kecamatan/aktifkan') ?>" class="mt-3">
                         <?= csrf_field() ?>

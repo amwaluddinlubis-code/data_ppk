@@ -4,6 +4,7 @@ namespace App\Commands;
 
 use App\Libraries\ImporCoklit;
 use App\Libraries\Keterangan;
+use App\Libraries\KodeBiodata;
 use App\Libraries\PembacaXlsx;
 use App\Libraries\WilayahMaster;
 use CodeIgniter\CLI\BaseCommand;
@@ -338,7 +339,7 @@ class ImporMassal extends BaseCommand
                 };
 
                 $nik = (string) $ambil('NIK');
-                if (! preg_match('/^\d{16}$/', $nik)) {
+                if (! KodeBiodata::nomor16Sah($nik)) {
                     $gagal[] = 'Baris ' . $nomor . ': NIK tidak sah — dilewati.';
                     continue;
                 }

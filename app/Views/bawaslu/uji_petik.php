@@ -36,7 +36,7 @@
                 <thead><tr><th>Waktu</th><th>Aksi</th><th>NIK</th><th>Dokumen Bukti</th><th>Keterangan</th><th>Petugas</th></tr></thead>
                 <tbody>
                 <?php foreach ($perubahan as $p) : ?>
-                    <tr><td class="text-xs whitespace-nowrap"><?= esc(date('d-m-Y H:i', strtotime((string) $p['created_at']))) ?></td>
+                    <tr><td class="text-xs whitespace-nowrap"><?= esc(tglTampil((string) $p['created_at'], 'd-m-Y H:i')) ?></td>
                         <td><?= esc($p['jenis']) ?></td>
                         <td class="font-mono text-xs"><?= esc(kelompokAngka($p['nik'])) ?></td>
                         <td class="text-xs"><?= esc($p['dokumen_jenis'] ?? '') ?></td>

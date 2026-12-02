@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Libraries\ImporCoklit;
 use App\Libraries\Keterangan;
+use App\Libraries\KodeBiodata;
 use App\Libraries\WilayahMaster;
 use App\Models\RiwayatModel;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -181,7 +182,7 @@ class Impor extends BaseController
             };
 
             $nik = (string) $ambil('NIK');
-            if (! preg_match('/^\d{16}$/', $nik)) {
+            if (! KodeBiodata::nomor16Sah($nik)) {
                 $gagal[] = 'Baris ' . ($i + 1) . ': NIK "' . $nik . '" tidak sah (harus 16 angka) — dilewati.';
                 continue;
             }
@@ -336,7 +337,7 @@ class Impor extends BaseController
                 $nik = number_format((float) $nik, 0, '', '');
             }
             $status = trim((string) ($baris[$i][$idxStatus] ?? ''));
-            if (! preg_match('/^\d{16}$/', $nik) || $status === '') {
+            if (! KodeBiodata::nomor16Sah($nik) || $status === '') {
                 $gagal[] = 'Baris ' . ($i + 1) . ': NIK/keterangan tidak lengkap — dilewati.';
                 continue;
             }

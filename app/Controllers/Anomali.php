@@ -25,6 +25,7 @@ class Anomali extends BaseController
     public function index()
     {
         helper('url');
+        helper('tabel');
         $petaKk = $this->petaKkTersebar();
         [$jmlKelompok, $jmlBaris] = $this->ringkasanTerselubung();
 
@@ -41,7 +42,7 @@ class Anomali extends BaseController
         $acuan = $this->tanggalAcuan();
         [$jmlAtas, $jmlBawah] = $this->hitungUmur($acuan);
         $data['acuan']        = $acuan;
-        $data['acuanTampil']  = date('d-m-Y', strtotime($acuan));
+        $data['acuanTampil']  = tglTampil($acuan);
         $data['jmlAtas100']   = $jmlAtas;
         $data['jmlBawah17']   = $jmlBawah;
         $data['statNik']      = $this->statistikNik();
@@ -253,6 +254,7 @@ class Anomali extends BaseController
     /** @param array<string, mixed> $param */
     private function dataTerselubung(array $param): array
     {
+        helper('tabel');
         $p = array_merge(['cari' => '', 'hal' => 1, 'perhal' => 10], $param);
         $perHal = in_array((int) $p['perhal'], [10, 25, 50, 100], true) ? (int) $p['perhal'] : 10;
         $db   = db_connect();
@@ -279,7 +281,7 @@ class Anomali extends BaseController
         [$rows, $total, $halaman, $totalHal] = $this->halamanTabel($builder, (int) $p['hal'], $perHal);
         $label = \App\Libraries\Keterangan::daftar();
         foreach ($rows as &$r) {
-            $r['TGL_TAMPIL'] = $r['TGL_LAHIR'] ? date('d-m-Y', strtotime((string) $r['TGL_LAHIR'])) : '';
+            $r['TGL_TAMPIL'] = tglTampil((string) ($r['TGL_LAHIR'] ?? ''));
             $r['KET_LABEL']  = $label[(string) $r['KET']] ?? (string) $r['KET'];
         }
         unset($r);
@@ -346,6 +348,7 @@ class Anomali extends BaseController
     /** @param array<string, mixed> $param */
     private function dataUmur(array $param): array
     {
+        helper('tabel');
         $p = array_merge(['kategori' => '', 'cari' => '', 'hal' => 1, 'perhal' => 10], $param);
         $perHal = in_array((int) $p['perhal'], [10, 25, 50, 100], true) ? (int) $p['perhal'] : 10;
         $db       = db_connect();
@@ -375,7 +378,7 @@ class Anomali extends BaseController
         [$rows, $total, $halaman, $totalHal] = $this->halamanTabel($builder, (int) $p['hal'], $perHal);
         $label = \App\Libraries\Keterangan::daftar();
         foreach ($rows as &$r) {
-            $r['TGL_TAMPIL'] = $r['TGL_LAHIR'] ? date('d-m-Y', strtotime((string) $r['TGL_LAHIR'])) : '';
+            $r['TGL_TAMPIL'] = tglTampil((string) ($r['TGL_LAHIR'] ?? ''));
             $r['KET_LABEL']  = $label[(string) $r['KET']] ?? (string) $r['KET'];
             $r['UMUR']       = (new \DateTimeImmutable((string) $r['TGL_LAHIR']))
                 ->diff(new \DateTimeImmutable($acuan))->y . ' tahun';
@@ -424,6 +427,7 @@ class Anomali extends BaseController
 
     public function eksporTerselubung()
     {
+        helper('tabel');
         $format = $this->request->getGet('format') === 'xlsx' ? 'xlsx' : 'csv';
         $db     = db_connect();
         $niks   = $this->nikTerselubung($this->pasanganTerselubung());
@@ -442,7 +446,7 @@ class Anomali extends BaseController
         $label = \App\Libraries\Keterangan::daftar();
         $baris = [];
         foreach ($rows as $i => $r) {
-            $baris[] = [$i + 1, $r['NIK'], $r['NKK'], $r['NAMA'], $r['TGL_LAHIR'] ? date('d-m-Y', strtotime((string) $r['TGL_LAHIR'])) : '', $r['JENIS_KELAMIN'], $r['KEC'], $r['DESA'], $r['TPS'], $label[(string) $r['KET']] ?? $r['KET'], $r['SUMBER']];
+            $baris[] = [$i + 1, $r['NIK'], $r['NKK'], $r['NAMA'], $r['TGL_LAHIR'] ? tglTampil((string) $r['TGL_LAHIR']) : '', $r['JENIS_KELAMIN'], $r['KEC'], $r['DESA'], $r['TPS'], $label[(string) $r['KET']] ?? $r['KET'], $r['SUMBER']];
         }
         $this->catatAkses('ekspor_anomali_terselubung', count($baris) . ' baris (' . $format . ')');
 
@@ -485,6 +489,7 @@ class Anomali extends BaseController
 
     public function eksporUmur()
     {
+        helper('tabel');
         $format   = $this->request->getGet('format') === 'xlsx' ? 'xlsx' : 'csv';
         $kategori = trim((string) $this->request->getGet('kategori'));
         $db       = db_connect();
@@ -507,7 +512,7 @@ class Anomali extends BaseController
         $label = \App\Libraries\Keterangan::daftar();
         $baris = [];
         foreach ($rows as $i => $r) {
-            $baris[] = [$i + 1, $r['NIK'], $r['NKK'], $r['NAMA'], $r['TGL_LAHIR'] ? date('d-m-Y', strtotime((string) $r['TGL_LAHIR'])) : '', $r['JENIS_KELAMIN'], $r['KEC'], $r['DESA'], $r['TPS'], $label[(string) $r['KET']] ?? $r['KET'], (new \DateTimeImmutable((string) $r['TGL_LAHIR']))->diff(new \DateTimeImmutable($acuan))->y . ' tahun', (string) $r['TGL_LAHIR'] < $batas100 ? 'Di Atas 100 Tahun' : 'Di Bawah 17 Tahun'];
+            $baris[] = [$i + 1, $r['NIK'], $r['NKK'], $r['NAMA'], $r['TGL_LAHIR'] ? tglTampil((string) $r['TGL_LAHIR']) : '', $r['JENIS_KELAMIN'], $r['KEC'], $r['DESA'], $r['TPS'], $label[(string) $r['KET']] ?? $r['KET'], (new \DateTimeImmutable((string) $r['TGL_LAHIR']))->diff(new \DateTimeImmutable($acuan))->y . ' tahun', (string) $r['TGL_LAHIR'] < $batas100 ? 'Di Atas 100 Tahun' : 'Di Bawah 17 Tahun'];
         }
         $this->catatAkses('ekspor_anomali_umur', count($baris) . ' baris (' . $format . ')');
 

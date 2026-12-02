@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\KodeBiodata;
 use App\Libraries\Wilayah;
 
 /**
@@ -81,7 +82,7 @@ class Permohonan extends BaseController
         $unsur = (string) ($this->request->getPost('unsur') ?? '');
         $pemohon = trim((string) ($this->request->getPost('pemohon') ?? ''));
         $kelId = (int) ($this->request->getPost('kelurahan_id') ?? 0);
-        if (strlen($nik) !== 16 || $nama === '' || $pemohon === '' || ! in_array($unsur, self::UNSUR, true)) {
+        if (! KodeBiodata::nomor16Sah($nik) || $nama === '' || $pemohon === '' || ! in_array($unsur, self::UNSUR, true)) {
             return redirect()->back()->with('galat', 'Periksa isian: NIK 16 digit, nama pemilih, unsur, dan nama pemohon wajib benar.');
         }
         $kelPengguna = Wilayah::kelurahanIdPengguna();

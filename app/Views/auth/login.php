@@ -79,7 +79,7 @@
                             </span>
                             <span>
                                 <span class="block text-[10px] font-semibold uppercase tracking-[.16em] text-blue-100/70">Wilayah kerja</span>
-                                <span class="mt-1 block text-sm font-semibold"><?= ! empty($kabupaten) ? 'Kab. ' . esc(ucwords(strtolower($kabupaten))) : 'PPK · PPS' ?></span>
+                                <span class="mt-1 block text-sm font-semibold"><?= ! empty($kabupaten) ? 'Kab. ' . esc(\App\Libraries\WilayahMaster::tampil($kabupaten)) : 'PPK · PPS' ?></span>
                             </span>
                         </div>
                         <i class="fas fa-chevron-right text-xs text-white/50" aria-hidden="true"></i>
@@ -128,7 +128,7 @@
                 </div>
             </div>
             <div class="relative mt-auto flex items-center justify-between pt-5 text-[10px] text-blue-100/45 lg:mt-8">
-                <span><?= ! empty($kabupaten) ? 'Kabupaten ' . esc(ucwords(strtolower($kabupaten))) : 'Aplikasi Analisis Data Pemilih' ?></span>
+                <span><?= ! empty($kabupaten) ? 'Kabupaten ' . esc(\App\Libraries\WilayahMaster::tampil($kabupaten)) : 'Aplikasi Analisis Data Pemilih' ?></span>
                 <span>Ruang kerja PPK / PPS</span>
             </div>
         </section>

@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -11,7 +12,7 @@ $fmt = static fn ($n) => number_format((int) $n, 0, ',', '.');
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
                 <h2 class="card-title text-base"><i class="fas fa-sync-alt text-primary"></i> PDPB — Pemutakhiran Data Pemilih Berkelanjutan</h2>
-                <p class="text-sm opacity-70">Konteks aktif: <strong><?= esc($konteksNama) ?></strong> · Periode berjalan: <strong><?= esc($periode['nama']) ?></strong> (sejak <?= esc(date('d-m-Y', strtotime((string) $periode['mulai']))) ?>). Rekap dihitung dari perubahan tercatat pada periode ini (PKPU 1/2025 jo. PKPU 1/2026).</p>
+                <p class="text-sm opacity-70">Konteks aktif: <strong><?= esc($konteksNama) ?></strong> · Periode berjalan: <strong><?= esc($periode['nama']) ?></strong> (sejak <?= esc(tglTampil((string) $periode['mulai'])) ?>). Rekap dihitung dari perubahan tercatat pada periode ini (PKPU 1/2025 jo. PKPU 1/2026).</p>
             </div>
             <?php if ($adalahAdmin) : ?>
                 <div class="flex flex-wrap gap-2">
@@ -149,7 +150,7 @@ $fmt = static fn ($n) => number_format((int) $n, 0, ',', '.');
                         <?php foreach ($arsip as $a) : $m = $a['metrik']; $rk = $m['rekap'] ?? []; ?>
                             <tr>
                                 <td class="font-semibold"><?= esc($a['periode']['nama']) ?></td>
-                                <td><?= esc(date('d-m-Y', strtotime((string) ($a['periode']['selesai'] ?? '')))) ?> oleh <?= esc($a['periode']['ditutup_oleh'] ?? '') ?></td>
+                                <td><?= esc(tglTampil($a['periode']['selesai'] ?? null)) ?> oleh <?= esc($a['periode']['ditutup_oleh'] ?? '') ?></td>
                                 <td class="text-right"><?= $fmt($m['ms'] ?? 0) ?></td>
                                 <td class="text-right"><?= $fmt($rk['baru'] ?? 0) ?></td>
                                 <td class="text-right"><?= $fmt($rk['tms'] ?? 0) ?></td>

@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -11,7 +12,7 @@ $judulPanjang = ['dps' => 'Daftar Pemilih Sementara', 'dpshp' => 'Daftar Pemilih
         <div class="flex flex-wrap items-center gap-2 mb-2">
             <h2 class="card-title text-base mb-0"><i class="fas fa-layer-group text-primary"></i> Tahapan Penetapan — <?= esc($namaKonteks) ?></h2>
             <?php if ($jenis === 'pdpb') : ?>
-                <span class="badge badge-warning">Konteks aktif PDPB</span>
+                <?= lencanaStatus('Konteks aktif PDPB', 'warning') ?>
             <?php endif; ?>
         </div>
         <?php if ($jenis === 'pdpb') : ?>
@@ -27,16 +28,16 @@ $judulPanjang = ['dps' => 'Daftar Pemilih Sementara', 'dpshp' => 'Daftar Pemilih
                     <div class="flex items-center justify-between">
                         <span class="font-bold"><?= $namaTahap[$kode] ?></span>
                         <?php if ($t === null) : ?>
-                            <span class="badge badge-ghost">belum dibuka</span>
+                            <?= lencanaStatus('belum dibuka', 'ghost') ?>
                         <?php elseif ($t['status'] === 'berjalan') : ?>
-                            <span class="badge badge-warning">berjalan</span>
+                            <?= lencanaStatus('berjalan', 'warning') ?>
                         <?php else : ?>
-                            <span class="badge badge-success">ditetapkan</span>
+                            <?= lencanaStatus('ditetapkan', 'success') ?>
                         <?php endif; ?>
                     </div>
                     <div class="text-xs opacity-70"><?= $judulPanjang[$kode] ?></div>
                     <?php if ($t !== null && $t['status'] === 'ditutup') : ?>
-                        <div class="text-xs mt-1">Ditetapkan <?= esc(date('d-m-Y H:i', strtotime((string) $t['ditutup_at']))) ?><?= ! empty($t['ba_nomor']) ? ' · BA ' . esc($t['ba_nomor']) : '' ?></div>
+                        <div class="text-xs mt-1">Ditetapkan <?= esc(tglTampil((string) $t['ditutup_at'], 'd-m-Y H:i')) ?><?= ! empty($t['ba_nomor']) ? ' · BA ' . esc($t['ba_nomor']) : '' ?></div>
                     <?php endif; ?>
                 </div>
             <?php endforeach; ?>
@@ -194,11 +195,11 @@ $judulPanjang = ['dps' => 'Daftar Pemilih Sementara', 'dpshp' => 'Daftar Pemilih
                     <tbody>
                         <?php foreach ($semua as $t) : ?>
                             <tr>
-                                <td><?= esc($t['konteks_nama']) ?> <span class="badge badge-ghost badge-xs"><?= esc($t['konteks_jenis']) ?></span></td>
+                                <td><?= esc($t['konteks_nama']) ?> <?= lencanaStatus($t['konteks_jenis'], 'ghost', 'badge-xs') ?></td>
                                 <td class="font-semibold"><?= strtoupper($t['tahap']) ?></td>
-                                <td><?= $t['status'] === 'ditutup' ? '<span class="badge badge-success badge-sm">ditetapkan</span>' : '<span class="badge badge-warning badge-sm">berjalan</span>' ?></td>
-                                <td><?= esc(date('d-m-Y', strtotime((string) $t['created_at']))) ?></td>
-                                <td><?= $t['ditutup_at'] !== null ? esc(date('d-m-Y H:i', strtotime((string) $t['ditutup_at']))) : '—' ?></td>
+                                <td><?= $t['status'] === 'ditutup' ? lencanaStatus('ditetapkan', 'success', 'badge-sm') : lencanaStatus('berjalan', 'warning', 'badge-sm') ?></td>
+                                <td><?= esc(tglTampil((string) $t['created_at'])) ?></td>
+                                <td><?= esc(tglTampil($t['ditutup_at'], 'd-m-Y H:i')) ?></td>
                                 <td><?= esc($t['ba_nomor'] ?? '—') ?></td>
                             </tr>
                         <?php endforeach; ?>

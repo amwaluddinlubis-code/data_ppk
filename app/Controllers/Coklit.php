@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\KodeBiodata;
 use App\Models\RiwayatModel;
 use CodeIgniter\Database\BaseConnection;
 
@@ -113,7 +114,7 @@ class Coklit extends BaseController
         if ($q !== '') {
             // Kata angka dicocokkan sebagai awalan NIK/NKK agar
             // indeks terpakai (pola Pencarian global).
-            if (ctype_digit($q) && strlen($q) >= 6) {
+            if (KodeBiodata::awalanDigitSah($q)) {
                 $builder->groupStart()
                     ->like('mhc.NIK', $q, 'after')->orLike('mhc.NKK', $q, 'after')
                     ->groupEnd();
@@ -331,10 +332,10 @@ class Coklit extends BaseController
 
         $nik = $ambil('NIK');
         $nkk = $ambil('NKK');
-        if (! preg_match('/^\d{16}$/', $nik)) {
+        if (! KodeBiodata::nomor16Sah($nik)) {
             $galat[] = 'NIK harus tepat 16 angka.';
         }
-        if (! preg_match('/^\d{16}$/', $nkk)) {
+        if (! KodeBiodata::nomor16Sah($nkk)) {
             $galat[] = 'NKK harus tepat 16 angka.';
         }
 

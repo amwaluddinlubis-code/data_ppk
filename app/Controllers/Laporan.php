@@ -2,6 +2,8 @@
 
 namespace App\Controllers;
 
+use App\Libraries\WilayahMaster;
+
 /**
  * Laporan ringkasan per desa & per TPS.
  *
@@ -30,7 +32,7 @@ class Laporan extends BaseController
             foreach ($kecUntukDaftar as $namaKec) {
                 $daftarPilihan[] = [
                     'nilai' => $namaKec . '::' . $desaUser,
-                    'label' => $kecEfektif !== null ? $desaUser : $desaUser . ' — ' . ucwords(strtolower($namaKec)),
+                    'label' => $kecEfektif !== null ? $desaUser : $desaUser . ' — ' . WilayahMaster::tampil($namaKec),
                     'kec'   => $namaKec,
                     'desa'  => $desaUser,
                 ];
@@ -46,7 +48,7 @@ class Laporan extends BaseController
             foreach ($barisDesa as $r) {
                 $daftarPilihan[] = [
                     'nilai' => $r['kec'] . '::' . $r['desa'],
-                    'label' => $kecEfektif !== null ? $r['desa'] : $r['desa'] . ' — ' . ucwords(strtolower((string) $r['kec'])),
+                    'label' => $kecEfektif !== null ? $r['desa'] : $r['desa'] . ' — ' . WilayahMaster::tampil($r['kec'] ?? null),
                     'kec'   => $r['kec'],
                     'desa'  => $r['desa'],
                 ];

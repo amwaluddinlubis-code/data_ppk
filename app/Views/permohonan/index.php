@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -42,14 +43,14 @@
                 <tbody>
                 <?php foreach ($rows as $r) : ?>
                     <tr class="<?= $r['lewat_sla'] ? 'bg-error/10' : '' ?>">
-                        <td class="text-xs whitespace-nowrap"><?= esc(date('d-m-Y H:i', strtotime((string) $r['created_at']))) ?></td>
+                        <td class="text-xs whitespace-nowrap"><?= esc(tglTampil((string) $r['created_at'], 'd-m-Y H:i')) ?></td>
                         <td><div class="font-semibold"><?= esc($r['nama']) ?></div><div class="font-mono text-xs"><?= esc(substr((string) $r['nik'], 0, 6)) ?>******<?= esc(substr((string) $r['nik'], -4)) ?></div>
                             <?php if (! empty($r['uraian'])) : ?><div class="text-xs opacity-70"><?= esc($r['uraian']) ?></div><?php endif ?></td>
                         <td class="text-xs"><?= esc($r['kecamatan'] ?? '') ?><br><?= esc($r['kelurahan'] ?? '') ?></td>
                         <td><?= esc($r['unsur']) ?></td>
                         <td class="text-xs"><?= esc($r['pemohon']) ?><?= ! empty($r['kontak']) ? '<br>' . esc($r['kontak']) : '' ?></td>
-                        <td class="text-xs whitespace-nowrap"><?= $r['lewat_sla'] ? '<span class="badge badge-error badge-sm">LEWAT</span> ' : '' ?><?= esc($r['batas_sla']) ?></td>
-                        <td><span class="badge badge-sm <?= match ($r['status']) { 'selesai' => 'badge-success', 'diproses' => 'badge-info', 'ditolak' => 'badge-error', default => 'badge-warning' } ?>"><?= esc($r['status']) ?></span>
+                        <td class="text-xs whitespace-nowrap"><?= $r['lewat_sla'] ? lencanaStatus('LEWAT', 'error', 'badge-sm') . ' ' : '' ?><?= esc($r['batas_sla']) ?></td>
+                        <td><?= lencanaStatus($r['status'], match ($r['status']) { 'selesai' => 'success', 'diproses' => 'info', 'ditolak' => 'error', default => 'warning' }, 'badge-sm') ?>
                             <?php if (! empty($r['catatan'])) : ?><div class="text-xs opacity-70"><?= esc($r['catatan']) ?></div><?php endif ?></td>
                         <td>
                             <form method="post" action="<?= base_url('permohonan/status') ?>" class="flex items-center gap-1">

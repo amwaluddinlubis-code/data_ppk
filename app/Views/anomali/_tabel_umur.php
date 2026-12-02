@@ -40,7 +40,7 @@ $paginasi = ['urlTabel' => $urlTabel, 'target' => $target, 'saring' => $saring, 
                     <td><?= esc($r['TPS']) ?></td>
                     <td><?= esc($r['KET_LABEL']) ?></td>
                     <td><?= esc($r['UMUR']) ?></td>
-                    <td><span class="badge badge-sm <?= $r['KATEGORI'] === 'Di Atas 100 Tahun' ? 'badge-error' : 'badge-warning' ?>"><?= esc($r['KATEGORI']) ?></span></td>
+                    <td><?= lencanaStatus($r['KATEGORI'], $r['KATEGORI'] === 'Di Atas 100 Tahun' ? 'error' : 'warning', 'badge-sm') ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

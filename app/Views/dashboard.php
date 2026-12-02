@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -41,7 +42,7 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
                     <span class="badge border-white/25 bg-white/10 text-white">Batas <?= $batasTps ?> pemilih/TPS</span>
                 <?php endif; ?>
                 <?php if ($tglPungut !== null) : ?>
-                    <span class="badge border-white/25 bg-white/10 text-white">Pemungutan: <?= esc(date('d-m-Y', strtotime($tglPungut))) ?></span>
+                    <span class="badge border-white/25 bg-white/10 text-white">Pemungutan: <?= esc(tglTampil($tglPungut)) ?></span>
                 <?php endif; ?>
             </div>
         </div>
@@ -117,7 +118,7 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
         <div class="flex flex-wrap items-center gap-2 mb-3">
             <i class="fas fa-sync-alt text-primary"></i>
             <span class="font-bold text-sm">PDPB — PERIODE BERJALAN</span>
-            <span class="badge badge-outline badge-sm"><?= esc($pdpb['nama']) ?></span>
+            <?= lencanaStatus($pdpb['nama'], 'outline', 'badge-sm') ?>
             <a href="<?= base_url('pdpb') ?>" class="link link-primary text-xs ml-auto">Buka Rekap PDPB →</a>
         </div>
         <div class="grid grid-cols-3 gap-3">
@@ -195,7 +196,7 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
                         <?php foreach ($perWilayah as $w) : ?>
                             <?php $pctMs = (int) $w['total'] > 0 ? round($w['ms'] / $w['total'] * 100) : 0; ?>
                             <tr>
-                                <td class="font-medium"><?= esc(ucwords(strtolower($w['wilayah']))) ?></td>
+                                <td class="font-medium"><?= esc(\App\Libraries\WilayahMaster::tampil($w['wilayah'])) ?></td>
                                 <td class="text-right"><?= $fmt($w['total']) ?></td>
                                 <td class="hidden md:table-cell">
                                     <progress class="progress progress-success w-full" value="<?= $pctMs ?>" max="100"></progress>
@@ -234,7 +235,7 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
         ?>
         <?php foreach ($urut as $w) : $lebar = round(100 * (int) $w['ms'] / $maks, 1); ?>
             <div class="flex items-center gap-2 mb-1 text-sm">
-                <div class="w-44 truncate"><?= esc(ucwords(strtolower($w['wilayah']))) ?></div>
+                <div class="w-44 truncate"><?= esc(\App\Libraries\WilayahMaster::tampil($w['wilayah'])) ?></div>
                 <div class="flex-1 bg-base-200 rounded h-4 overflow-hidden"><div class="bg-primary h-4" style="width: <?= $lebar ?>%"></div></div>
                 <div class="w-20 text-right"><?= $fmt($w['ms']) ?></div>
             </div>

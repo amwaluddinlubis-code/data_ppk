@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -49,11 +50,11 @@
                 <tbody>
                 <?php foreach ($saran as $s) : ?>
                     <tr>
-                        <td class="text-xs whitespace-nowrap"><strong><?= esc($s['nomor_surat']) ?></strong><br><?= ! empty($s['tanggal']) ? esc(date('d-m-Y', strtotime((string) $s['tanggal']))) : '' ?></td>
+                        <td class="text-xs whitespace-nowrap"><strong><?= esc($s['nomor_surat']) ?></strong><br><?= esc(tglTampil($s['tanggal'] ?? null)) ?></td>
                         <td class="text-xs"><?= esc($s['periode_nama'] ?? '—') ?></td>
                         <td class="text-sm"><?= esc($s['uraian']) ?></td>
                         <td class="text-xs"><?= esc($s['penanggung_jawab'] ?? '') ?></td>
-                        <td><span class="badge badge-sm <?= match ($s['status']) { 'selesai' => 'badge-success', 'ditindaklanjuti' => 'badge-info', default => 'badge-warning' } ?>"><?= esc($s['status']) ?></span></td>
+                        <td><?= lencanaStatus($s['status'], match ($s['status']) { 'selesai' => 'success', 'ditindaklanjuti' => 'info', default => 'warning' }, 'badge-sm') ?></td>
                         <td>
                             <form method="post" action="<?= base_url('bawaslu/saran-status') ?>" class="flex items-center gap-1">
                                 <?= csrf_field() ?>

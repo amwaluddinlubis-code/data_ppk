@@ -75,10 +75,10 @@
                         <td class="font-mono text-xs"><?= esc(kelompokAngka($r['nik'])) ?></td>
                         <td><?= (int) $r['tps'] ?></td>
                         <td>
-                            <?php if ($r['hasil'] === 'sesuai') : ?><span class="badge badge-success badge-sm">Sesuai</span>
-                            <?php elseif ($r['hasil'] === 'tidak_sesuai') : ?><span class="badge badge-warning badge-sm">Tidak sesuai</span>
-                            <?php elseif ($r['hasil'] === 'tidak_ditemukan') : ?><span class="badge badge-error badge-sm">Tidak ditemukan</span>
-                            <?php else : ?><span class="badge badge-ghost badge-sm">Belum</span><?php endif ?>
+                            <?php if ($r['hasil'] === 'sesuai') : ?><?= lencanaStatus('Sesuai', 'success', 'badge-sm') ?>
+                            <?php elseif ($r['hasil'] === 'tidak_sesuai') : ?><?= lencanaStatus('Tidak sesuai', 'warning', 'badge-sm') ?>
+                            <?php elseif ($r['hasil'] === 'tidak_ditemukan') : ?><?= lencanaStatus('Tidak ditemukan', 'error', 'badge-sm') ?>
+                            <?php else : ?><?= lencanaStatus('Belum', 'ghost', 'badge-sm') ?><?php endif ?>
                             <?php if (! empty($r['keterangan'])) : ?><div class="text-xs opacity-70"><?= esc($r['keterangan']) ?></div><?php endif ?>
                         </td>
                         <td>

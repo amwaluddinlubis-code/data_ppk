@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -44,7 +45,7 @@
                     <span class="block rounded-2xl border-2 border-base-300 p-4 transition peer-checked:border-primary peer-checked:bg-primary/5">
                         <span class="flex items-center justify-between">
                             <span class="font-bold text-sm">Versi 1 — Klasik</span>
-                            <span class="badge badge-outline badge-sm">panel samping</span>
+                            <?= lencanaStatus('panel samping', 'outline', 'badge-sm') ?>
                         </span>
                         <span class="mt-1 block text-xs opacity-60">Tata letak dua kolom: panel informasi gelap di kiri, formulir di kanan.</span>
                     </span>
@@ -54,7 +55,7 @@
                     <span class="block rounded-2xl border-2 border-base-300 p-4 transition peer-checked:border-primary peer-checked:bg-primary/5">
                         <span class="flex items-center justify-between">
                             <span class="font-bold text-sm">Versi 2 — Kartu Tengah</span>
-                            <span class="badge badge-primary badge-sm">baru</span>
+                            <?= lencanaStatus('baru', 'primary', 'badge-sm') ?>
                         </span>
                         <span class="mt-1 block text-xs opacity-60">Satu kartu di tengah layar di atas latar gradasi penuh, aksen emas KPU.</span>
                     </span>
@@ -80,19 +81,19 @@
                         <td class="font-semibold">Pemilu</td><td>PKPU 7/2022 jo. 7/2023</td>
                         <td><?= esc($legenda['pemilu']['5']) ?></td><td><?= esc($legenda['pemilu']['8']) ?></td>
                         <td>300 pemilih</td>
-                        <td><?= $jenis === 'pemilu' ? '<span class="badge badge-primary badge-sm">AKTIF</span>' : '' ?></td>
+                        <td><?= $jenis === 'pemilu' ? lencanaStatus('AKTIF', 'primary', 'badge-sm') : '' ?></td>
                     </tr>
                     <tr>
                         <td class="font-semibold">Pilkada</td><td>PKPU 7/2024</td>
                         <td><?= esc($legenda['pilkada']['5']) ?></td><td><?= esc($legenda['pilkada']['8']) ?></td>
                         <td>600 pemilih</td>
-                        <td><?= $jenis === 'pilkada' ? '<span class="badge badge-primary badge-sm">AKTIF</span>' : '' ?></td>
+                        <td><?= $jenis === 'pilkada' ? lencanaStatus('AKTIF', 'primary', 'badge-sm') : '' ?></td>
                     </tr>
                     <tr>
                         <td class="font-semibold">PDPB</td><td>PKPU 1/2025 jo. 1/2026</td>
                         <td><?= esc($legenda['pdpb']['5']) ?></td><td><?= esc($legenda['pdpb']['8']) ?></td>
                         <td>— (tidak membentuk TPS)</td>
-                        <td><?= $jenis === 'pdpb' ? '<span class="badge badge-primary badge-sm">AKTIF</span>' : '' ?></td>
+                        <td><?= $jenis === 'pdpb' ? lencanaStatus('AKTIF', 'primary', 'badge-sm') : '' ?></td>
                     </tr>
                 </tbody>
             </table>

@@ -24,10 +24,11 @@
 </head>
 <body class="bg-base-200 min-h-screen">
 <?php
+helper('tabel');
 // Menu utama berkelompok (alur ala Sidalih) + penanda menu aktif
 $segmen = service('request')->getUri()->getSegments();
 $kunciAktif = implode('/', $segmen);
-$namaKabupaten = ucwords(strtolower($kabupaten ?? ''));
+$namaKabupaten = \App\Libraries\WilayahMaster::tampil($kabupaten ?? null);
 $kecAktif = $kecamatan ?? null;
 $penggunaLogin = [
     'nama'      => session()->get('pengguna_nama') ?? '',
@@ -39,9 +40,9 @@ $labelTingkat = \App\Models\UserModel::labelTingkat($penggunaLogin);
 $labelPeran = \App\Models\UserModel::labelPeran($penggunaLogin['peran']);
 $inisial = strtoupper(substr($penggunaLogin['nama'], 0, 1) . substr(strstr($penggunaLogin['nama'], ' ') ?: '', 1, 1));
 $scopeLabel = $penggunaLogin['desa'] !== ''
-    ? 'Desa ' . ucwords(strtolower($penggunaLogin['desa']))
+    ? 'Desa ' . \App\Libraries\WilayahMaster::tampil($penggunaLogin['desa'])
     : ($kecAktif !== null && $kecAktif !== ''
-        ? 'Kecamatan ' . ucwords(strtolower($kecAktif))
+        ? 'Kecamatan ' . \App\Libraries\WilayahMaster::tampil($kecAktif)
         : 'Seluruh Kabupaten');
 
 $grupMenu = [];
@@ -234,7 +235,7 @@ if ($bebasWilayah) {
                     <div class="min-w-0 flex-1 rel-teks">
                         <div class="truncate text-sm font-bold"><?= esc($penggunaLogin['nama']) ?></div>
                         <div class="mt-1 flex items-center gap-1.5">
-                            <span class="badge badge-primary badge-xs shrink-0 whitespace-nowrap"><?= esc($labelPeran) ?></span>
+                            <?= lencanaStatus($labelPeran, 'primary', 'badge-xs shrink-0 whitespace-nowrap') ?>
                             <?php if ($labelTingkat !== $labelPeran) : ?>
                                 <span class="truncate text-[11px] opacity-60"><?= esc($labelTingkat) ?></span>
                             <?php endif; ?>
@@ -258,7 +259,7 @@ if ($bebasWilayah) {
                                 <option value="__semua__" <?= $filterKecAktif === null ? 'selected' : '' ?>>Seluruh Kabupaten</option>
                                 <?php foreach ($daftarKecFilter as $k) : ?>
                                     <option value="<?= esc($k['nama'], 'attr') ?>" <?= $filterKecAktif === $k['nama'] ? 'selected' : '' ?>>
-                                        Kec. <?= esc(ucwords(strtolower($k['nama']))) ?>
+                                        Kec. <?= esc(\App\Libraries\WilayahMaster::tampil($k['nama'])) ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -830,6 +831,50 @@ function muatDaftarTps(desa) {
             });
         });
     }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<script>
+// Select berjenjang kecamatan → desa: select desa yang membawa
+// data-saring-dari="#id-select-kecamatan" disaring mengikuti nilai
+// select kecamatan itu (opsi desa membawa data-kec). Opsi dibangun
+// ulang — bukan disembunyikan — agar combobox di atas memperbarui
+// daftarnya lewat MutationObserver childList. Opsi tanpa data-kec
+// (mis. placeholder bernilai kosong) selalu dipertahankan, dan
+// kecamatan kosong berarti semua opsi tampil. data-saring-kosong
+// mengatur pilihan saat pilihan lama hilang sesudah penyaringan:
+// "pertama" = opsi pertama hasil saring, "semua" (bawaan) = kosong.
+(function () {
+    function pasang(selDesa) {
+        var selKec = document.querySelector(selDesa.dataset.saringDari);
+        if (!selKec) return;
+        var semuaOpsi = Array.prototype.map.call(selDesa.options, function (op) {
+            return { value: op.value, text: op.textContent, kec: op.dataset.kec || '' };
+        });
+        if (!semuaOpsi.some(function (o) { return o.kec; })) return;
+        var modeKosong = selDesa.dataset.saringKosong || 'semua';
+        function saring() {
+            var kec = selKec.value;
+            var terpilih = selDesa.value;
+            var cocok = semuaOpsi.filter(function (o) {
+                return !o.kec || kec === '' || o.kec === kec;
+            });
+            selDesa.innerHTML = '';
+            cocok.forEach(function (o) {
+                var op = document.createElement('option');
+                op.value = o.value;
+                op.textContent = o.text;
+                if (o.kec) op.dataset.kec = o.kec;
+                selDesa.appendChild(op);
+            });
+            var masihAda = cocok.some(function (o) { return o.value === terpilih; });
+            selDesa.value = masihAda ? terpilih : (modeKosong === 'pertama' && cocok.length ? cocok[0].value : '');
+        }
+        selKec.addEventListener('change', saring);
+        saring();
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('select[data-saring-dari]').forEach(pasang);
+    });
 })();
 </script>
 <script>

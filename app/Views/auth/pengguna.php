@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -44,17 +45,17 @@
                     <select name="kecamatan_id" id="pilih-kecamatan" class="select select-bordered w-full">
                         <option value="">— Pilih kecamatan —</option>
                         <?php foreach ($daftarKecamatan as $kec) : ?>
-                            <option value="<?= (int) $kec['id'] ?>" <?= (string) old('kecamatan_id') === (string) $kec['id'] ? 'selected' : '' ?>><?= esc(ucwords(strtolower($kec['nama']))) ?></option>
+                            <option value="<?= (int) $kec['id'] ?>" <?= (string) old('kecamatan_id') === (string) $kec['id'] ? 'selected' : '' ?>><?= esc(\App\Libraries\WilayahMaster::tampil($kec['nama'])) ?></option>
                         <?php endforeach; ?>
                     </select>
                     <span class="label-text-alt">Wajib untuk PPK/PPS. Admin Kabupaten mengabaikan isian ini.</span>
                 </label>
                 <label class="form-control w-full">
                     <span class="label-text font-semibold">Desa (khusus PPS)</span>
-                    <select name="kelurahan_id" id="pilih-desa" class="select select-bordered w-full">
+                    <select name="kelurahan_id" id="pilih-desa" class="select select-bordered w-full" data-saring-dari="#pilih-kecamatan" data-saring-kosong="semua">
                         <option value="">— Seluruh kecamatan (PPK) —</option>
                         <?php foreach ($daftarDesaSemua as $desa) : ?>
-                            <option value="<?= (int) $desa['id'] ?>" data-kec="<?= (int) $desa['kecamatan_id'] ?>" <?= (string) old('kelurahan_id') === (string) $desa['id'] ? 'selected' : '' ?>><?= esc($desa['nama']) ?> — <?= esc(ucwords(strtolower($desa['kecamatan_nama']))) ?></option>
+                            <option value="<?= (int) $desa['id'] ?>" data-kec="<?= (int) $desa['kecamatan_id'] ?>" <?= (string) old('kelurahan_id') === (string) $desa['id'] ? 'selected' : '' ?>><?= esc($desa['nama']) ?> — <?= esc(\App\Libraries\WilayahMaster::tampil($desa['kecamatan_nama'])) ?></option>
                         <?php endforeach; ?>
                     </select>
                     <span class="label-text-alt">Pilih desa bila akun ini untuk PPS desa tersebut; daftar menyaring mengikuti kecamatan di atas.</span>
@@ -81,12 +82,12 @@
                             <td><?= esc(\App\Models\UserModel::labelTingkat($p)) ?></td>
                             <td>
                                 <?php if ((int) $p['aktif'] === 1) : ?>
-                                    <span class="badge badge-success">Aktif</span>
+                                    <?= lencanaStatus('Aktif', 'success') ?>
                                 <?php else : ?>
-                                    <span class="badge badge-error">Nonaktif</span>
+                                    <?= lencanaStatus('Nonaktif', 'error') ?>
                                 <?php endif; ?>
                                 <?php if ((int) $p['harus_ganti_sandi'] === 1) : ?>
-                                    <span class="badge badge-warning">Wajib ganti sandi</span>
+                                    <?= lencanaStatus('Wajib ganti sandi', 'warning') ?>
                                 <?php endif; ?>
                             </td>
                             <td class="whitespace-nowrap">
@@ -122,35 +123,6 @@ function salinSandiReset(tombol) {
         });
     }
 }
-// Saring pilihan desa mengikuti kecamatan cakupan yang dipilih.
-// Opsi dibangun ulang per kecamatan — bukan disembunyikan — karena
-// select ditingkatkan menjadi combobox oleh layout yang membangun
-// daftarnya dari opsi yang ada di DOM.
-(function () {
-    var kec = document.getElementById('pilih-kecamatan');
-    var desa = document.getElementById('pilih-desa');
-    if (!kec || !desa) return;
-    var semuaOpsi = Array.prototype.map.call(desa.options, function (o) {
-        return { value: o.value, text: o.textContent, kec: o.dataset.kec || '' };
-    });
-    function saring() {
-        var k = kec.value;
-        var terpilih = desa.value;
-        var cocok = semuaOpsi.filter(function (o) {
-            return !o.kec || k === '' || o.kec === k;
-        });
-        desa.innerHTML = '';
-        cocok.forEach(function (o) {
-            var op = document.createElement('option');
-            op.value = o.value;
-            op.textContent = o.text;
-            if (o.kec) op.dataset.kec = o.kec;
-            desa.appendChild(op);
-        });
-        var masihAda = cocok.some(function (o) { return o.value === terpilih; });
-        desa.value = masihAda ? terpilih : '';
-    }
-    kec.addEventListener('change', saring);
-    saring();
-})();
+// Saring pilihan desa mengikuti kecamatan ditangani skrip bersama
+// di layout (atribut data-saring-dari pada select desa).
 <?= $this->endSection() ?>

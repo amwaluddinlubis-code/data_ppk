@@ -503,6 +503,18 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   Kelola Pengguna (kecamatan cakupan → desa PPS): opsi desa
   dibangun ulang per kecamatan karena combobox layout membangun
   daftarnya dari opsi DOM (penyembunyian opsi tidak terbaca).
+- **Refaktor helper bersama** — pola berulang disatukan tanpa
+  mengubah perilaku: skrip select berjenjang kecamatan→desa kini
+  satu di layout (atribut `data-saring-dari`/`data-saring-kosong`
+  pada select desa; skrip inline di form Coklit & Pengguna
+  dihapus); format tampilan nama wilayah lewat
+  `WilayahMaster::tampil()` (24 titik `ucwords(strtolower(...))`);
+  validasi NIK/NKK 16 digit dan awalan digit pencarian lewat
+  `KodeBiodata::nomor16Sah()`/`awalanDigitSah()` (termasuk
+  penyeragaman pemeriksaan di Permohonan); tanggal tampilan
+  lewat `tglTampil()` dan lencana status satu baris lewat
+  `lencanaStatus()` di `tabel_helper`. Cetak formulir resmi
+  tidak disentuh.
 - QA ulang menyeluruh setelah perubahan: sapuan 26 halaman + varian
   kecamatan aktif tanpa error, QA peran operator/Pemeriksa lulus,
   kedua tema (terang/gelap), mode rel, dan tampilan ponsel diperiksa

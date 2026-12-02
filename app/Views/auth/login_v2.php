@@ -36,7 +36,7 @@
             <span>
                 <span class="block text-base font-bold tracking-[0.22em]">DATA PEMILIH</span>
                 <span class="mt-1 block text-xs text-blue-100/70">
-                    <?= ! empty($kabupaten) ? 'Kabupaten ' . esc(ucwords(strtolower($kabupaten))) . ' · ' : '' ?>Ruang kerja PPK / PPS
+                    <?= ! empty($kabupaten) ? 'Kabupaten ' . esc(\App\Libraries\WilayahMaster::tampil($kabupaten)) . ' · ' : '' ?>Ruang kerja PPK / PPS
                 </span>
             </span>
         </a>

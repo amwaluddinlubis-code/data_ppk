@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -22,7 +23,7 @@
                 <?= csrf_field() ?>
                 <?php if ($kecTerkunci !== null) : ?>
                     <div class="alert alert-info text-sm mb-3">
-                        Kecamatan tujuan terkunci mengikuti akun Anda: <strong><?= esc(ucwords(strtolower((string) $kecTerkunciNama))) ?></strong>
+                        Kecamatan tujuan terkunci mengikuti akun Anda: <strong><?= esc(\App\Libraries\WilayahMaster::tampil($kecTerkunciNama)) ?></strong>
                     </div>
                 <?php else : ?>
                     <label class="form-control mb-3">
@@ -30,7 +31,7 @@
                         <select name="kecamatan_target" class="select select-bordered select-sm w-full">
                             <option value="">— Pilih kecamatan —</option>
                             <?php foreach ($daftarKecamatan as $kec) : ?>
-                                <option value="<?= (int) $kec['id'] ?>"><?= esc(ucwords(strtolower($kec['nama']))) ?></option>
+                                <option value="<?= (int) $kec['id'] ?>"><?= esc(\App\Libraries\WilayahMaster::tampil($kec['nama'])) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </label>
@@ -108,7 +109,7 @@
                         <tr>
                             <td class="whitespace-nowrap"><?= esc($c['created_at']) ?></td>
                             <td><?= esc(strtoupper($c['jenis'])) ?></td>
-                            <td><?= $c['mode'] === 'ganti' ? '<span class="badge badge-error badge-sm">GANTI</span>' : '<span class="badge badge-ghost badge-sm">TAMBAH</span>' ?></td>
+                            <td><?= $c['mode'] === 'ganti' ? lencanaStatus('GANTI', 'error', 'badge-sm') : lencanaStatus('TAMBAH', 'ghost', 'badge-sm') ?></td>
                             <td class="font-mono text-xs"><?= esc($c['nama_berkas']) ?></td>
                             <td class="text-right"><?= number_format((int) $c['jumlah_baris'], 0, ',', '.') ?></td>
                             <td class="text-right"><?= number_format((int) $c['jumlah_gagal'], 0, ',', '.') ?></td>

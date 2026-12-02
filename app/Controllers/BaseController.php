@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\KodeBiodata;
 use App\Libraries\Wilayah;
 use CodeIgniter\Controller;
 use CodeIgniter\HTTP\CLIRequest;
@@ -514,7 +515,7 @@ abstract class BaseController extends Controller
     protected function samarkanNomor($nilai): string
     {
         $nilai = (string) $nilai;
-        if (preg_match('/^\d{16}$/', $nilai)) {
+        if (KodeBiodata::nomor16Sah($nilai)) {
             return substr($nilai, 0, 4) . '********' . substr($nilai, -4);
         }
 

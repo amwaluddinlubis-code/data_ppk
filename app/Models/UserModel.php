@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Libraries\WilayahMaster;
 use CodeIgniter\Model;
 
 /**
@@ -54,11 +55,11 @@ class UserModel extends Model
         }
         $desa = trim((string) ($pengguna['desa'] ?? ''));
         if ($desa !== '') {
-            return 'PPS — ' . ucwords(strtolower($desa));
+            return 'PPS — ' . WilayahMaster::tampil($desa);
         }
         $kec = trim((string) ($pengguna['kecamatan'] ?? ''));
         if ($kec !== '') {
-            return 'PPK — ' . ucwords(strtolower($kec));
+            return 'PPK — ' . WilayahMaster::tampil($kec);
         }
 
         return self::labelPeran((string) ($pengguna['peran'] ?? ''));

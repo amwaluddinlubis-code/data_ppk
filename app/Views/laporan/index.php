@@ -18,7 +18,7 @@
             <button type="button" class="btn btn-secondary btn-outline btn-sm ml-auto tooltip btn-square" onclick="window.print()" aria-label="CETAK HALAMAN INI" data-tip="CETAK HALAMAN INI"><i class="fas fa-print"></i></button>
         </div>
 
-        <h3 class="font-bold mb-2">Ringkasan Per Desa — <?= $kecamatan ? 'Kec. ' . esc(ucwords(strtolower($kecamatan))) : 'Seluruh Kabupaten ' . esc(ucwords(strtolower($kabupaten ?? ''))) ?></h3>
+        <h3 class="font-bold mb-2">Ringkasan Per Desa — <?= $kecamatan ? 'Kec. ' . esc(\App\Libraries\WilayahMaster::tampil($kecamatan)) : 'Seluruh Kabupaten ' . esc(\App\Libraries\WilayahMaster::tampil($kabupaten ?? null)) ?></h3>
         <div class="overflow-x-auto">
             <table class="table table-zebra table-sm w-full">
                 <thead>
@@ -46,7 +46,7 @@
                     ?>
                     <?php foreach ($perDesa as $r) : ?>
                         <tr class="<?= $pilihanAktif === $r['KEC'] . '::' . $r['DESA'] ? 'font-bold bg-base-200' : '' ?>">
-                            <?php if ($tampilKec) : ?><td><?= esc(ucwords(strtolower($r['KEC']))) ?></td><?php endif; ?>
+                            <?php if ($tampilKec) : ?><td><?= esc(\App\Libraries\WilayahMaster::tampil($r['KEC'] ?? null)) ?></td><?php endif; ?>
                             <td><?= esc($r['DESA']) ?></td>
                             <td class="text-right"><?= number_format((int) $r['jumlah_tps'], 0, ',', '.') ?></td>
                             <td class="text-right"><?= number_format((int) $r['total'], 0, ',', '.') ?></td>
@@ -83,7 +83,7 @@
 <?php if ($desaDipilih !== '') : ?>
     <div class="card bg-base-100 shadow print:shadow-none">
         <div class="card-body p-4">
-            <h3 class="font-bold mb-2">Rincian Per TPS — Desa <?= esc($desaDipilih) ?><?= $kecDipilih ? ', Kec. ' . esc(ucwords(strtolower($kecDipilih))) : '' ?></h3>
+            <h3 class="font-bold mb-2">Rincian Per TPS — Desa <?= esc($desaDipilih) ?><?= $kecDipilih ? ', Kec. ' . esc(\App\Libraries\WilayahMaster::tampil($kecDipilih)) : '' ?></h3>
             <div class="overflow-x-auto">
                 <table class="table table-zebra table-sm w-full max-w-3xl">
                     <thead>

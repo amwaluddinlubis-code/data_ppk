@@ -10,6 +10,9 @@ namespace App\Libraries;
  * Wicara, 5 Sensorik Rungu, dan 6 Sensorik Netra. Nilai 0 berarti
  * bukan penyandang disabilitas. Kode EKTP pada data Sidalih adalah
  * S (sudah memiliki KTP-el) dan B (belum memiliki KTP-el).
+ *
+ * Di sini juga tinggal validasi format nomor identitas (NIK/NKK)
+ * agar semua pintu masuk memakai aturan yang sama.
  */
 final class KodeBiodata
 {
@@ -36,4 +39,20 @@ final class KodeBiodata
         'S' => 'S — Sudah Memiliki KTP-el',
         'B' => 'B — Belum Memiliki KTP-el',
     ];
+
+    /** True bila nilai tepat 16 digit angka (format NIK/NKK sah). */
+    public static function nomor16Sah(?string $nomor): bool
+    {
+        return $nomor !== null && preg_match('/^\d{16}$/', $nomor) === 1;
+    }
+
+    /**
+     * True bila kata cari seluruhnya digit dan minimal 6 angka —
+     * pola awalan NIK/NKK yang dicocokkan sebagai awalan (prefix)
+     * agar indeks basis data terpakai.
+     */
+    public static function awalanDigitSah(string $q): bool
+    {
+        return ctype_digit($q) && strlen($q) >= 6;
+    }
 }

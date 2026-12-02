@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\Keterangan;
+use App\Libraries\KodeBiodata;
 
 /**
  * Pencarian global (Paket Menengah): satu kotak cari di navbar untuk
@@ -42,7 +43,7 @@ class Pencarian extends BaseController
             // 6 digit) dicocokkan sebagai AWALAN pada NIK/NKK saja agar
             // indeks terpakai — nama orang tidak memuat rangkaian angka
             // seperti itu, jadi kolom NAMA tidak ikut dipindai.
-            if (ctype_digit($q) && strlen($q) >= 6) {
+            if (KodeBiodata::awalanDigitSah($q)) {
                 $builder->groupStart()
                     ->like('mhc.NIK', $q, 'after')
                     ->orLike('mhc.NKK', $q, 'after')

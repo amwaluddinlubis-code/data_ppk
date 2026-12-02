@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\KodeBiodata;
 use App\Models\PemilihModel;
 
 /**
@@ -109,7 +110,7 @@ class Pemilih extends BaseController
         // AWALAN pada kolom NIK/NKK saja agar indeks terpakai —
         // pola yang sama dengan Pencarian global. Nama orang tidak
         // memuat rangkaian angka seperti itu.
-        if (ctype_digit($cari) && strlen($cari) >= 6) {
+        if (KodeBiodata::awalanDigitSah($cari)) {
             $kolomAngka = array_values(array_filter(
                 $kolom,
                 static fn ($k) => in_array(strtoupper((string) $k), ['NIK', 'NKK'], true)
