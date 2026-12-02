@@ -493,6 +493,13 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   DataTables (JS+CSS) yang sudah tak terpakai sejak konversi HTMX
   dikosongkan (aman di-`git rm`). Di mesin pengguna: `git pull` +
   `php spark migrate`.
+- **Select berjenjang kecamatan → desa pada form Coklit** — pada
+  tampilan seluruh kabupaten, pilihan DESA kini hanya memuat desa
+  dari kecamatan yang dipilih (sebelumnya semua desa tampil dan
+  pengguna harus memastikan sendiri). Opsi desa membawa
+  `data-kec` dari peta `petaDesaPerKecamatan()`; penyaringan di
+  sisi klien, validasi server (desa harus berada di kecamatan
+  tujuan) tidak berubah.
 - QA ulang menyeluruh setelah perubahan: sapuan 26 halaman + varian
   kecamatan aktif tanpa error, QA peran operator/Pemeriksa lulus,
   kedua tema (terang/gelap), mode rel, dan tampilan ponsel diperiksa

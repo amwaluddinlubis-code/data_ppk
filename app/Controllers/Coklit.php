@@ -158,6 +158,7 @@ class Coklit extends BaseController
         $data['kecTarget']  = $this->kecEfektif();
         $data['baris']      = null;
         $data['daftarDesa'] = $this->daftarDesa();
+        $data['desaPerKecamatan'] = $this->petaDesaPerKecamatan();
         $data['cakupan']    = $this->desaCakupan();
         $data['labelKet']   = \App\Libraries\Keterangan::daftar();
         $data['daftarStatus'] = \App\Libraries\KodeBiodata::STATUS;
@@ -225,6 +226,7 @@ class Coklit extends BaseController
         $data['kecTarget']  = $this->kecEfektif();
         $data['baris']      = $baris;
         $data['daftarDesa'] = $this->daftarDesa();
+        $data['desaPerKecamatan'] = $this->petaDesaPerKecamatan();
         $data['cakupan']    = $this->desaCakupan();
         $data['labelKet']   = \App\Libraries\Keterangan::daftar();
         $data['daftarStatus'] = \App\Libraries\KodeBiodata::STATUS;

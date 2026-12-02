@@ -85,12 +85,12 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
                     <?php if ($kecTarget !== null) : ?>
                         <input type="text" value="<?= esc(ucwords(strtolower($kecTarget)), 'attr') ?>" class="input input-bordered input-sm" disabled>
                     <?php else : ?>
-                        <select name="KEC" class="select select-bordered select-sm">
+                        <select name="KEC" id="pilih-kec" class="select select-bordered select-sm">
                             <?php foreach ($daftarKecamatan as $namaKec) : ?>
                                 <option value="<?= esc($namaKec, 'attr') ?>" <?= $nilai('KEC') === $namaKec ? 'selected' : '' ?>><?= esc(ucwords(strtolower($namaKec))) ?></option>
                             <?php endforeach; ?>
                         </select>
-                        <span class="label"><span class="label-text-alt opacity-60">Anda membuka tampilan seluruh kabupaten — pilih kecamatan tujuan baris ini. Pilihan DESA di bawah memuat semua desa; pastikan desa berada di kecamatan ini.</span></span>
+                        <span class="label"><span class="label-text-alt opacity-60">Anda membuka tampilan seluruh kabupaten — pilih kecamatan tujuan baris ini. Pilihan DESA di bawah mengikuti kecamatan yang dipilih.</span></span>
                     <?php endif; ?>
                 </label>
                 <label class="form-control">
@@ -99,10 +99,18 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
                         <input type="text" value="<?= esc($cakupan, 'attr') ?>" class="input input-bordered input-sm" disabled>
                         <input type="hidden" name="DESA" value="<?= esc($cakupan, 'attr') ?>">
                     <?php else : ?>
-                        <select name="DESA" class="select select-bordered select-sm">
-                            <?php foreach ($daftarDesa as $d) : ?>
-                                <option value="<?= esc($d, 'attr') ?>" <?= $nilai('DESA') === $d ? 'selected' : '' ?>><?= esc($d) ?></option>
-                            <?php endforeach; ?>
+                        <select name="DESA" id="pilih-desa" class="select select-bordered select-sm">
+                            <?php if ($kecTarget === null && ! empty($desaPerKecamatan)) : ?>
+                                <?php foreach ($desaPerKecamatan as $namaKec => $daftarNamaDesa) : ?>
+                                    <?php foreach ($daftarNamaDesa as $d) : ?>
+                                        <option value="<?= esc($d, 'attr') ?>" data-kec="<?= esc($namaKec, 'attr') ?>" <?= $nilai('DESA') === $d && $nilai('KEC') === $namaKec ? 'selected' : '' ?>><?= esc($d) ?></option>
+                                    <?php endforeach; ?>
+                                <?php endforeach; ?>
+                            <?php else : ?>
+                                <?php foreach ($daftarDesa as $d) : ?>
+                                    <option value="<?= esc($d, 'attr') ?>" <?= $nilai('DESA') === $d ? 'selected' : '' ?>><?= esc($d) ?></option>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
                         </select>
                     <?php endif; ?>
                 </label>
@@ -181,6 +189,31 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
     </div>
 </div>
 <script>
+// Select berjenjang: pilihan DESA mengikuti KECAMATAN yang dipilih
+// (hanya pada tampilan seluruh kabupaten, saat kedua select tampil).
+(function () {
+    var selKec = document.getElementById('pilih-kec');
+    var selDesa = document.getElementById('pilih-desa');
+    if (!selKec || !selDesa) return;
+    function saringDesa() {
+        var kec = selKec.value;
+        var terpilihTampak = false;
+        var pertamaTampak = null;
+        Array.prototype.forEach.call(selDesa.options, function (opsi) {
+            var cocok = !opsi.dataset.kec || opsi.dataset.kec === kec;
+            opsi.hidden = !cocok;
+            opsi.disabled = !cocok;
+            if (cocok) {
+                if (pertamaTampak === null) pertamaTampak = opsi;
+                if (opsi.selected) terpilihTampak = true;
+            }
+        });
+        if (!terpilihTampak && pertamaTampak) pertamaTampak.selected = true;
+    }
+    selKec.addEventListener('change', saringDesa);
+    saringDesa();
+})();
+
 // Validasi format NIK/NKK saat mengetik: hanya angka, tepat 16 digit.
 document.querySelectorAll('[data-angka16]').forEach(function (inp) {
     var petunjuk = inp.closest('label').querySelector('.label-text-alt');

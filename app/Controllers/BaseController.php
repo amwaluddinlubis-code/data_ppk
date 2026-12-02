@@ -442,6 +442,33 @@ abstract class BaseController extends Controller
     }
 
     /** @return list<array{id: int, kode: ?string, nama: string}> Master kelurahan satu kecamatan. */
+    /**
+     * Peta nama kecamatan → daftar nama desa di dalamnya (satu
+     * query JOIN atas master wilayah), untuk select berjenjang
+     * kecamatan → desa pada form.
+     *
+     * @return array<string, list<string>>
+     */
+    protected function petaDesaPerKecamatan(): array
+    {
+        try {
+            $rows = db_connect()->table('kelurahan')
+                ->select('kecamatan.nama AS kec, kelurahan.nama AS desa')
+                ->join('kecamatan', 'kecamatan.id = kelurahan.kecamatan_id')
+                ->orderBy('kecamatan.nama', 'ASC')
+                ->orderBy('kelurahan.nama', 'ASC')
+                ->get()->getResultArray();
+            $peta = [];
+            foreach ($rows as $r) {
+                $peta[(string) $r['kec']][] = (string) $r['desa'];
+            }
+
+            return $peta;
+        } catch (\Throwable) {
+            return [];
+        }
+    }
+
     protected function daftarDesaLengkap(int $kecId): array
     {
         try {
