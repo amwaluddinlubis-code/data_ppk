@@ -69,13 +69,30 @@ final class Keterangan
         };
     }
 
-    /** Lencana HTML siap pakai untuk sel tabel: kode berwarna, nama lengkap sebagai judul. */
+    /** Nama singkat satu kode untuk lencana tabel ('Sesuai', 'Ganda', …). */
+    public static function singkat(string $kode, ?string $jenis = null): string
+    {
+        $kode = trim($kode);
+        $nama = self::nama($kode, $jenis);
+
+        return match ($kode) {
+            '0' => 'Sesuai',
+            'U' => 'Ubah',
+            'B' => 'Baru',
+            '3' => 'Bawah Umur',
+            '8' => $nama === 'Hak Politik Dicabut' ? 'Hak Politik Dicabut' : 'Salah TPS',
+            default => $nama,
+        };
+    }
+
+    /** Lencana HTML siap pakai untuk sel tabel: kode + nama singkat berwarna, nama lengkap sebagai judul. */
     public static function lencana(string $kode, ?string $jenis = null): string
     {
         $kode = trim($kode);
+        $teks = isset(self::LABEL[$kode]) ? $kode . ' · ' . self::singkat($kode, $jenis) : $kode;
 
-        return '<span class="badge badge-sm font-semibold ' . self::kelasLencana($kode)
-            . '" title="' . esc(self::nama($kode, $jenis), 'attr') . '">' . esc($kode) . '</span>';
+        return '<span class="badge badge-sm font-semibold whitespace-nowrap ' . self::kelasLencana($kode)
+            . '" title="' . esc(self::nama($kode, $jenis), 'attr') . '">' . esc($teks) . '</span>';
     }
 
     /** Label mentah satu kode menurut rezim (bawaan: konteks aktif). */

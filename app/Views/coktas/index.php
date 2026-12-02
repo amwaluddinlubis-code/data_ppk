@@ -106,7 +106,7 @@
                 <?php for ($i = 1; $i <= min($totalHal, 15); $i++) : ?>
                     <a class="join-item btn btn-sm <?= $i === $hal ? 'btn-active' : '' ?>" href="<?= base_url('coktas?' . http_build_query(array_merge($f, ['hal' => $i]))) ?>"><?= $i ?></a>
                 <?php endfor ?>
-                <?php if ($totalHal > 15) : ?><span class="join-item btn btn-sm btn-disabled">… <?= $totalHal ?></span><?php endif ?>
+                <?php if ($totalHal > 15) : ?><span class="join-item btn btn-sm btn-disabled">… <?= halamanRingkas($totalHal) ?></span><?php endif ?>
             </div>
         <?php endif ?>
     </div>

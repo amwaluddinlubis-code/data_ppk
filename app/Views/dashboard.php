@@ -11,10 +11,10 @@ $pct = static fn ($n) => number_format($n / $totalAman * 100, 1, ',', '.') . '% 
 $kartu = [
     ['label' => 'Total Hasil Coklit', 'nilai' => $stats['total'], 'ikon' => 'fa-clipboard-list', 'aksen' => '#2563eb', 'kaki' => 'Seluruh baris coklit wilayah aktif'],
     ['label' => 'Pemilih MS (Aktif)', 'nilai' => $stats['ms'], 'ikon' => 'fa-user-check', 'aksen' => '#16a34a', 'kaki' => $pct($stats['ms'])],
-    ['label' => 'Pemilih Baru', 'nilai' => $stats['baru'], 'ikon' => 'fa-user-plus', 'aksen' => '#0284c7', 'kaki' => $pct($stats['baru'])],
+    ['label' => 'Pemilih Baru', 'nilai' => $stats['baru'], 'ikon' => 'fa-user-plus', 'aksen' => '#2563eb', 'kaki' => $pct($stats['baru'])],
     ['label' => 'Tersaring (TMS)', 'nilai' => $stats['tersaring'], 'ikon' => 'fa-filter', 'aksen' => '#dc2626', 'kaki' => $pct($stats['tersaring'])],
-    ['label' => 'Pindah TPS', 'nilai' => $stats['pindah'], 'ikon' => 'fa-exchange-alt', 'aksen' => '#f59e0b', 'kaki' => $pct($stats['pindah'])],
-    ['label' => 'Jumlah KK (MS)', 'nilai' => $stats['kk'], 'ikon' => 'fa-home', 'aksen' => '#0891b2', 'kaki' => 'Kartu keluarga pemilih MS'],
+    ['label' => 'Pindah TPS', 'nilai' => $stats['pindah'], 'ikon' => 'fa-exchange-alt', 'aksen' => '#64748b', 'kaki' => $pct($stats['pindah'])],
+    ['label' => 'Jumlah KK (MS)', 'nilai' => $stats['kk'], 'ikon' => 'fa-home', 'aksen' => '#64748b', 'kaki' => 'Kartu keluarga pemilih MS'],
 ];
 ?>
 <?php
@@ -54,7 +54,7 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
 <!-- Kartu statistik -->
 <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 mb-4">
     <?php foreach ($kartu as $k) : ?>
-        <div class="card kpi bg-base-100 shadow" style="--kpi: <?= $k['aksen'] ?>">
+        <div class="card kpi bg-base-100 shadow<?= (int) $k['nilai'] === 0 ? ' opacity-60' : '' ?>" style="--kpi: <?= $k['aksen'] ?>">
             <div class="card-body p-4">
                 <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
@@ -217,9 +217,15 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
 </div>
 
 <?php // Grafik dasbor (Fase H, Pengembangan 2026): batang MS per wilayah + komposisi L/P. ?>
-<div class="card bg-base-100 shadow mb-4">
+<div class="card bg-base-100 shadow mb-4" x-data="{ terbuka: false }">
     <div class="card-body p-4">
-        <h3 class="font-bold text-sm mb-3"><i class="fas fa-chart-bar text-primary"></i> Grafik Pemilih MS per <?= $perKecamatan ? 'Kecamatan' : 'Desa' ?> (12 Terbesar)</h3>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-sm"><i class="fas fa-chart-bar text-primary"></i> Grafik Pemilih MS per <?= $perKecamatan ? 'Kecamatan' : 'Desa' ?> (12 Terbesar)</h3>
+            <button type="button" class="btn btn-outline btn-xs tooltip btn-square" @click="terbuka = !terbuka" :data-tip="terbuka ? 'Sembunyikan' : 'Tampilkan'" :aria-label="terbuka ? 'Sembunyikan' : 'Tampilkan'">
+                <i class="fas" :class="terbuka ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+            </button>
+        </div>
+        <div class="hidden" x-bind:class="{ 'hidden': !terbuka }">
         <?php
         $urut = $perWilayah;
         usort($urut, static fn ($a, $b) => (int) $b['ms'] <=> (int) $a['ms']);
@@ -243,11 +249,12 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
             </div>
             <div class="flex justify-between text-xs mt-1"><span>Laki-laki: <?= $fmt($stats['laki']) ?></span><span>Perempuan: <?= $fmt($stats['perempuan']) ?></span></div>
         <?php endif ?>
+        </div>
     </div>
 </div>
 
 <!-- Hasil Coklit Pantarlih (pilot HTMX + Alpine) -->
-<div class="card bg-base-100 shadow" data-filter-panel x-data="{ memuat: false }"
+<div class="card bg-base-100 shadow" data-filter-panel x-data="{ memuat: false, terbuka: true }"
      @htmx:before-request="memuat = true" @htmx:after-request="memuat = false">
     <div class="card-body p-4">
         <div class="flex items-center gap-2 mb-1">
@@ -255,7 +262,11 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
             <span class="badge badge-info badge-sm hidden" x-bind:class="{ 'hidden': !memuat }">
                 <span class="loading loading-spinner loading-xs"></span> Memuat…
             </span>
+            <button type="button" class="btn btn-outline btn-xs tooltip btn-square ml-auto" @click="terbuka = !terbuka" :data-tip="terbuka ? 'Sembunyikan' : 'Tampilkan'" :aria-label="terbuka ? 'Sembunyikan' : 'Tampilkan'">
+                <i class="fas" :class="terbuka ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+            </button>
         </div>
+        <div x-bind:class="{ 'hidden': !terbuka }">
         <div class="flex flex-wrap items-end gap-3 mb-4" data-filter-controls>
             <label class="form-control w-full sm:w-60">
                 <span class="label"><span class="label-text font-semibold">DESA</span></span>
@@ -296,11 +307,12 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
                     <option value="P">PEREMPUAN</option>
                 </select>
             </label>
+            <?php // Tombol FILTER disembunyikan: filter ter-apply otomatis saat pilihan berubah (skrip layout mengklik tombol ini). ?>
+            <button type="button" class="hidden" data-filter-apply
+                    hx-get="<?= base_url('dashboard/tabelPemilih') ?>"
+                    hx-target="#wadah-hasil-coklit" hx-swap="innerHTML"
+                    hx-include="[name='desa'],[name='tps'],[name='tms'],[name='lp']" aria-label="FILTER" data-tip="FILTER"><i class="fas fa-filter"></i></button>
             <div class="join">
-                <button type="button" class="btn btn-primary btn-sm tooltip btn-square join-item" data-filter-apply
-                        hx-get="<?= base_url('dashboard/tabelPemilih') ?>"
-                        hx-target="#wadah-hasil-coklit" hx-swap="innerHTML"
-                        hx-include="[name='desa'],[name='tps'],[name='tms'],[name='lp']" aria-label="FILTER" data-tip="FILTER"><i class="fas fa-filter"></i></button>
                 <button type="button" class="btn btn-warning btn-outline btn-sm tooltip btn-square join-item" data-filter-reset aria-label="RESET" data-tip="RESET"><i class="fas fa-undo"></i></button>
             </div>
         </div>
@@ -310,6 +322,7 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
             <?= view('dashboard/_tabel_pemilih', $tabelAwal) ?>
         </div>
         <p class="text-xs opacity-60 mt-2">Baris berwarna merah muda = keterangan (KET) berupa kode angka (tersaring/bermasalah). Bagian ini memakai HTMX: saringan &amp; halaman ditukar tanpa memuat ulang halaman.</p>
+        </div>
     </div>
 </div>
 <?= $this->endSection() ?>

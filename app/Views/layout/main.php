@@ -126,9 +126,11 @@ if ($bebasWilayah) {
             </div>
             <div class="flex-1 min-w-0 flex flex-col justify-center overflow-hidden">
                 <div class="w-full overflow-hidden font-bold text-sm sm:text-base md:text-lg leading-tight truncate"><?= esc($title_page) ?></div>
+                <?php if ($namaKabupaten !== '') : ?>
                 <div class="hidden sm:block w-full overflow-hidden text-xs opacity-70 leading-tight truncate">
-                    <?= $namaKabupaten !== '' ? 'Kabupaten ' . esc($namaKabupaten) . ' &middot; ' : '' ?><?= esc($scopeLabel) ?>
+                    Kabupaten <?= esc($namaKabupaten) ?>
                 </div>
+                <?php endif; ?>
             </div>
             <div class="flex-none hidden md:flex items-center gap-1.5">
                 <span class="badge badge-primary badge-outline gap-1">
@@ -179,7 +181,7 @@ if ($bebasWilayah) {
         </div>
 
         <!-- Isi halaman -->
-        <main class="p-3 md:p-5 pb-32 lg:pb-16 w-full max-w-[1600px] mx-auto">
+        <main class="p-3 md:p-5 pb-32 lg:pb-5 w-full max-w-[1600px] mx-auto">
             <?php if (session()->getFlashdata('galat')) : ?>
                 <div class="alert alert-error text-sm mb-3 shadow-sm"><i class="fas fa-circle-exclamation"></i><span><?= esc(session()->getFlashdata('galat')) ?></span></div>
             <?php endif; ?>

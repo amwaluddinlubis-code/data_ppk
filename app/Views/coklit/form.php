@@ -19,15 +19,16 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
     <div class="card-body p-4">
         <form method="post" action="<?= $aksiForm ?>">
             <?= csrf_field() ?>
+            <h3 class="text-sm font-bold mt-1 mb-2"><i class="fas fa-id-card text-primary"></i> Identitas</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <label class="form-control">
                     <span class="label"><span class="label-text font-semibold">NIK *</span></span>
-                    <input type="text" name="NIK" value="<?= esc($nilai('NIK'), 'attr') ?>" maxlength="16" inputmode="numeric" class="input input-bordered input-sm font-mono" required>
+                    <input type="text" name="NIK" value="<?= esc($nilai('NIK'), 'attr') ?>" maxlength="16" pattern="[0-9]{16}" title="NIK harus tepat 16 angka" data-angka16 inputmode="numeric" class="input input-bordered input-sm font-mono" required>
                     <span class="label"><span class="label-text-alt opacity-60">Tepat 16 angka</span></span>
                 </label>
                 <label class="form-control">
                     <span class="label"><span class="label-text font-semibold">NKK *</span></span>
-                    <input type="text" name="NKK" value="<?= esc($nilai('NKK'), 'attr') ?>" maxlength="16" inputmode="numeric" class="input input-bordered input-sm font-mono" required>
+                    <input type="text" name="NKK" value="<?= esc($nilai('NKK'), 'attr') ?>" maxlength="16" pattern="[0-9]{16}" title="NKK harus tepat 16 angka" data-angka16 inputmode="numeric" class="input input-bordered input-sm font-mono" required>
                     <span class="label"><span class="label-text-alt opacity-60">Tepat 16 angka</span></span>
                 </label>
                 <label class="form-control md:col-span-2">
@@ -59,6 +60,10 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
                         <option value="P" <?= $nilai('JENIS_KELAMIN') === 'P' ? 'selected' : '' ?>>P — PEREMPUAN</option>
                     </select>
                 </label>
+            </div>
+
+            <h3 class="text-sm font-bold mt-4 mb-2"><i class="fas fa-map-marker-alt text-primary"></i> Alamat</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <label class="form-control md:col-span-2">
                     <span class="label"><span class="label-text font-semibold">ALAMAT</span></span>
                     <input type="text" name="ALAMAT" value="<?= esc($nilai('ALAMAT'), 'attr') ?>" class="input input-bordered input-sm">
@@ -71,6 +76,10 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
                     <span class="label"><span class="label-text font-semibold">RW</span></span>
                     <input type="text" name="RW" value="<?= esc($nilai('RW'), 'attr') ?>" class="input input-bordered input-sm">
                 </label>
+            </div>
+
+            <h3 class="text-sm font-bold mt-4 mb-2"><i class="fas fa-map text-primary"></i> Wilayah &amp; TPS</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <label class="form-control">
                     <span class="label"><span class="label-text font-semibold">KECAMATAN *</span></span>
                     <?php if ($kecTarget !== null) : ?>
@@ -101,6 +110,10 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
                     <span class="label"><span class="label-text font-semibold">TPS *</span></span>
                     <input type="number" name="TPS" value="<?= esc($nilai('TPS'), 'attr') ?>" min="1" max="99" class="input input-bordered input-sm" required>
                 </label>
+            </div>
+
+            <h3 class="text-sm font-bold mt-4 mb-2"><i class="fas fa-file-lines text-primary"></i> Keterangan &amp; Dokumen</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <label class="form-control">
                     <span class="label"><span class="label-text font-semibold">KETERANGAN (KET) *</span></span>
                     <select name="KET" class="select select-bordered select-sm">
@@ -167,4 +180,26 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
         </form>
     </div>
 </div>
+<script>
+// Validasi format NIK/NKK saat mengetik: hanya angka, tepat 16 digit.
+document.querySelectorAll('[data-angka16]').forEach(function (inp) {
+    var petunjuk = inp.closest('label').querySelector('.label-text-alt');
+    function periksa() {
+        var bersih = inp.value.replace(/\D/g, '');
+        if (bersih !== inp.value) inp.value = bersih;
+        var n = bersih.length;
+        if (n === 16) {
+            inp.classList.remove('input-error');
+            petunjuk.textContent = 'Sudah 16 angka';
+            petunjuk.classList.remove('text-error');
+        } else {
+            inp.classList.toggle('input-error', n > 0);
+            petunjuk.textContent = n === 0 ? 'Tepat 16 angka' : 'Baru ' + n + ' angka — harus tepat 16';
+            petunjuk.classList.toggle('text-error', n > 0);
+        }
+    }
+    inp.addEventListener('input', periksa);
+    periksa();
+});
+</script>
 <?= $this->endSection() ?>

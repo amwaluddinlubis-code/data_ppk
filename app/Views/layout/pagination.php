@@ -74,5 +74,5 @@ $jendela = range(max(1, $halaman - 2), min($totalHal, $halaman + 2));
         <input id="lompat-<?= esc(str_replace('/', '-', parse_url($basisUrl, PHP_URL_PATH) ?? 'halaman'), 'attr') ?>" type="number" name="hal" value="<?= $halaman ?>" min="1" max="<?= $totalHal ?>" class="input input-bordered input-sm w-24">
         <button type="submit" class="btn btn-sm tooltip btn-square" aria-label="Pergi ke halaman" data-tip="Pergi ke halaman"><i class="fas fa-arrow-right"></i></button>
     </form>
-    <span class="text-sm">dari <?= number_format($totalHal, 0, ',', '.') ?> halaman</span>
+    <span class="text-sm">dari <?= halamanRingkas($totalHal) ?> halaman</span>
 </div>

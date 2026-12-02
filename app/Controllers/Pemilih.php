@@ -51,7 +51,7 @@ class Pemilih extends BaseController
 
     public function aktifPrint()
     {
-        $data = $this->dataHalaman('CETAK DAFTAR PEMILIH MEMENUHI SYARAT', 'CETAK DAFTAR PEMILIH MEMENUHI SYARAT');
+        $data = $this->dataHalaman('Pemilih Aktif (MS)', 'Pemilih Aktif (MS)');
         $data['tpsAwal']   = $this->daftarTpsDari('', 'aktif');
         $data['tabelAwal'] = $this->dataAktif([]);
 

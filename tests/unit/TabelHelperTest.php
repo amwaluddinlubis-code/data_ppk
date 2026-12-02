@@ -36,4 +36,12 @@ final class TabelHelperTest extends CIUnitTestCase
         $this->assertSame('3201********0123', kelompokAngka('3201********0123'));
         $this->assertSame('3201 2345', kelompokAngka('3201 2345'));
     }
+
+    public function testHalamanRingkas(): void
+    {
+        $this->assertSame('1', halamanRingkas(1));
+        $this->assertSame('999', halamanRingkas(999));
+        $this->assertSame('1,0 rb', halamanRingkas(1000));
+        $this->assertSame('13,6 rb', halamanRingkas(13632));
+    }
 }

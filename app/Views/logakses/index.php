@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -43,7 +44,7 @@
             <?php if ($halaman > 1) : ?>
                 <a href="<?= base_url('log-akses') . '?hal=' . ($halaman - 1) ?>" class="btn btn-sm tooltip btn-square" aria-label="Halaman sebelumnya" data-tip="Halaman sebelumnya"><i class="fas fa-angle-left"></i></a>
             <?php endif; ?>
-            <span class="text-sm">Halaman <?= $halaman ?> dari <?= $totalHal ?></span>
+            <span class="text-sm">Halaman <?= $halaman ?> dari <?= halamanRingkas($totalHal) ?></span>
             <?php if ($halaman < $totalHal) : ?>
                 <a href="<?= base_url('log-akses') . '?hal=' . ($halaman + 1) ?>" class="btn btn-sm tooltip btn-square" aria-label="Halaman berikutnya" data-tip="Halaman berikutnya"><i class="fas fa-angle-right"></i></a>
             <?php endif; ?>

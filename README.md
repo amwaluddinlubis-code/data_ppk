@@ -463,6 +463,18 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   formulir P/D `btn-secondary`, PDF/hapus `btn-error`, reset
   `btn-warning`, simpan filter `btn-accent`, batal/kembali outline
   netral; paginasi dan tombol navbar tidak berubah.
+- **Temuan UX 6–14** — Dasbor: bagian Grafik terlipat secara bawaan
+  dan Hasil Coklit bisa dilipat (pola Sembunyikan/Tampilkan), kartu
+  KPI bernilai 0 diredupkan, aksen KPI dibatasi biru/hijau/merah/
+  netral. Paginasi: total halaman > 999 tampil ringkas ("13,6 rb",
+  helper `halamanRingkas()`). Judul halaman Pemilih Aktif disamakan
+  dengan label menu. Lencana KET menampilkan kode + nama singkat
+  ("0 · Sesuai"). Form Coklit dikelompokkan (Identitas/Alamat/
+  Wilayah & TPS/Keterangan & Dokumen) dengan validasi NIK/NKK 16
+  angka saat mengetik. Footer statis pada desktop; cakupan wilayah
+  topbar tampil sekali (lencana). Tombol FILTER disembunyikan —
+  filter ter-apply otomatis saat pilihan berubah. Tombol diperbesar
+  pada perangkat sentuh (`@media (pointer: coarse)`).
 - QA ulang menyeluruh setelah perubahan: sapuan 26 halaman + varian
   kecamatan aktif tanpa error, QA peran operator/Pemeriksa lulus,
   kedua tema (terang/gelap), mode rel, dan tampilan ponsel diperiksa

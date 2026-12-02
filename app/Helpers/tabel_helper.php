@@ -37,3 +37,19 @@ function kelompokAngka(?string $nilai): string
 
     return implode(' ', str_split($nilai, 4));
 }
+
+/**
+ * Total halaman dalam format ringkas untuk paginasi.
+ *
+ * Angka persis sampai 999 halaman; di atas itu dibulatkan ke ribuan
+ * ("13,6 rb") agar total raksasa tidak mengganggu orientasi — rentang
+ * baris dan lompat halaman tetap tersedia di paginasi.
+ */
+function halamanRingkas(int $totalHal): string
+{
+    if ($totalHal <= 999) {
+        return number_format($totalHal, 0, ',', '.');
+    }
+
+    return number_format($totalHal / 1000, 1, ',', '.') . ' rb';
+}

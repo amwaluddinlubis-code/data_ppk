@@ -238,9 +238,23 @@
 }
 
 @media (min-width: 1024px) {
+  /* Desktop: footer statis di akhir konten, tidak lagi fixed
+     memakan ruang vertikal permanen. */
   .app-footer {
-    left: 18rem;
-    bottom: 0;
+    position: static;
+    left: auto;
+    bottom: auto;
+  }
+}
+
+/* Perangkat sentuh: tombol kecil diperbesar agar mudah disentuh. */
+@media (pointer: coarse) {
+  .btn-sm {
+    min-height: 2.5rem;
+  }
+
+  .btn-xs {
+    min-height: 2.25rem;
   }
 }
 
