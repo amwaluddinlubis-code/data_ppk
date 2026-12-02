@@ -56,7 +56,7 @@
         <div id="wadah-ganda">
             <?= view('residu/_tabel_ganda', $tabelGandaAwal) ?>
         </div>
-        <p class="text-xs opacity-60 mt-2">Analisis ini hanya memperhatikan <strong>NIK</strong> pada seluruh data coklit: setiap NIK yang tercatat di lebih dari satu desa/kelurahan atau kecamatan dikelompokkan di sini, dan <strong>semua baris</strong> NIK itu ditampilkan (termasuk baris di wilayah seberang) agar mudah dikoordinasikan. Kegandaan di dalam desa yang sama tidak ditampilkan karena merupakan pola normal coklit (baris tersaring + baris baru orang yang sama). Kelompok yang tampil dibatasi pada yang menyentuh wilayah Anda.</p>
+        <p class="text-xs opacity-60 mt-2">Analisis ini hanya memperhatikan <strong>NIK</strong> pada baris yang masih <strong>memenuhi syarat (MS)</strong>: setiap NIK yang tercatat di lebih dari satu desa/kelurahan atau kecamatan dikelompokkan di sini, dan <strong>semua baris MS</strong> NIK itu ditampilkan (termasuk baris di wilayah seberang) agar mudah dikoordinasikan. Baris yang sudah tersaring (TMS) tidak lagi dihitung sebagai residu. Kegandaan di dalam desa yang sama tidak ditampilkan karena merupakan pola normal coklit (baris tersaring + baris baru orang yang sama). Kelompok yang tampil dibatasi pada yang menyentuh wilayah Anda.</p>
     </div>
 </div>
 
@@ -70,7 +70,7 @@
                 <button type="button" class="btn btn-success btn-outline btn-sm tooltip btn-square join-item" onclick="eksporPeringatan('xlsx')" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
-        <p class="text-xs opacity-70 mb-3">Jenis kelamin yang tercatat berbeda dengan kode pada NIK — pada NIK, perempuan dikodekan sebagai tanggal lahir ditambah 40. Ini <strong>hanya peringatan</strong>: perbedaan seperti ini sering berasal dari data Dukcapil dan belum tentu datanya salah. Gunakan sebagai bahan klarifikasi, dan jangan mengubah data hanya berdasarkan peringatan ini.</p>
+        <p class="text-xs opacity-70 mb-3">Jenis kelamin yang tercatat berbeda dengan kode pada NIK — pada NIK, perempuan dikodekan sebagai tanggal lahir ditambah 40. Ini <strong>hanya peringatan</strong>: perbedaan seperti ini sering berasal dari data Dukcapil dan belum tentu datanya salah. Gunakan sebagai bahan klarifikasi, dan jangan mengubah data hanya berdasarkan peringatan ini. Hanya baris yang masih memenuhi syarat (MS) yang dinilai; baris TMS tidak ditampilkan.</p>
         <div class="flex flex-wrap items-end gap-3 mb-3">
             <label class="form-control w-full sm:w-56">
                 <span class="label"><span class="label-text font-semibold">CARI</span></span>

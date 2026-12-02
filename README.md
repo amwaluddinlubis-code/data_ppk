@@ -475,6 +475,12 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   topbar tampil sekali (lencana). Tombol FILTER disembunyikan —
   filter ter-apply otomatis saat pilihan berubah. Tombol diperbesar
   pada perangkat sentuh (`@media (pointer: coarse)`).
+- **Residu hanya baris MS** — analisis NIK ganda antar wilayah dan
+  peringatan jenis kelamin (halaman Residu, ekspornya, serta hitungan
+  "Perlu Ditangani" di Dasbor) kini hanya menilai baris yang masih
+  memenuhi syarat (KET 0/U/B); baris TMS yang sudah terselesaikan
+  tidak lagi dihitung sebagai residu. Kunci cache analisis diganti
+  (`*_ms`) agar hasil lama tidak terpakai.
 - QA ulang menyeluruh setelah perubahan: sapuan 26 halaman + varian
   kecamatan aktif tanpa error, QA peran operator/Pemeriksa lulus,
   kedua tema (terang/gelap), mode rel, dan tampilan ponsel diperiksa

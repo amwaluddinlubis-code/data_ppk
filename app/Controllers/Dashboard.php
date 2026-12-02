@@ -30,8 +30,9 @@ class Dashboard extends BaseController
         $data['stats']        = $bundle['stats'];
         $data['perWilayah']   = $bundle['perWilayah'];
         $data['perKecamatan'] = $bundle['perKecamatan'];
+        // Kunci '_ms': hasil lama (semua baris) tidak dipakai lagi.
         $data['perlu']        = $this->ambilCacheAnalisis(
-            'dasbor_perlu',
+            'dasbor_perlu_ms',
             fn () => $this->hitungPerluDitangani(),
             true
         );
@@ -213,9 +214,13 @@ class Dashboard extends BaseController
         }
         $gabung = 'FROM mhc m JOIN kelurahan kel ON kel.id = m.kelurahan_id ';
         $sentuhSum = "SUM(CASE WHEN {$sentuh} THEN 1 ELSE 0 END) > 0";
+        // Hanya baris MS yang dinilai: baris TMS sudah terselesaikan
+        // sehingga tidak lagi dihitung sebagai residu/peringatan.
+        $ms = Keterangan::sqlMs();
 
         $ganda = (int) $db->query(
             "SELECT COUNT(*) AS j FROM (SELECT m.NIK {$gabung} "
+            . "WHERE m.KET IN ({$ms}) "
             . "GROUP BY m.NIK HAVING (COUNT(DISTINCT kel.kecamatan_id) > 1 "
             . "OR COUNT(DISTINCT m.kelurahan_id) > 1) AND {$sentuhSum}) t",
             $ikat
@@ -226,11 +231,10 @@ class Dashboard extends BaseController
             . "({$hari} BETWEEN 1 AND 31 AND m.JENIS_KELAMIN = 'P') OR "
             . "({$hari} BETWEEN 41 AND 71 AND m.JENIS_KELAMIN = 'L')))";
         $peringatan = (int) $db->query(
-            "SELECT COUNT(*) AS j {$gabung} WHERE {$kondisiGender} AND {$sentuh}",
+            "SELECT COUNT(*) AS j {$gabung} WHERE {$kondisiGender} AND m.KET IN ({$ms}) AND {$sentuh}",
             $ikat
         )->getRow()->j;
 
-        $ms = Keterangan::sqlMs();
         $terselubung = (int) $db->query(
             "SELECT COUNT(*) AS j FROM (SELECT m.NAMA {$gabung} "
             . "WHERE m.KET IN ({$ms}) AND m.TGL_LAHIR IS NOT NULL "

@@ -227,7 +227,7 @@ Inilah bagian yang paling membantu PPK/PPS. Sidalih menampilkan data apa adanya;
 
 ## 6.1 NIK Ganda Antar Wilayah
 
-Menu Data Pemilih → NIK Ganda. Aplikasi memeriksa **seluruh kabupaten**: satu NIK yang tercatat aktif di lebih dari satu desa atau kecamatan dikelompokkan di sini, lengkap dengan perbandingan antar kecamatan, antar desa, dan dalam kecamatan yang sama. Kegandaan di dalam satu desa yang sama tidak ditampilkan karena itu pola normal hasil coklit (baris tersaring + baris baru orang yang sama).
+Menu Data Pemilih → NIK Ganda. Aplikasi memeriksa **seluruh kabupaten**: satu NIK yang tercatat aktif di lebih dari satu desa atau kecamatan dikelompokkan di sini, lengkap dengan perbandingan antar kecamatan, antar desa, dan dalam kecamatan yang sama. Kegandaan di dalam satu desa yang sama tidak ditampilkan karena itu pola normal hasil coklit (baris tersaring + baris baru orang yang sama). Hanya baris yang masih memenuhi syarat (MS) yang dinilai — baris yang sudah tersaring (TMS) tidak lagi dihitung sebagai residu, begitu pula peringatan jenis kelamin di halaman yang sama dan hitungan kartu Perlu Ditangani di Dasbor.
 
 Di bagian bawah halaman yang sama ada **Peringatan Jenis Kelamin vs Kode NIK**: pada NIK, tanggal lahir perempuan dikodekan dengan tanggal ditambah 40. Bila jenis kelamin yang tercatat tidak cocok dengan kode itu, pemilih ditandai. **Sifatnya hanya peringatan** — ketidakcocokan seperti ini sering berasal dari data Dukcapil dan belum tentu salah. Pada data nyata ditemukan **5.244 pemilih** dengan ketidakcocokan ini, terbanyak di Kecamatan Batahan (253 orang di satu desa) — pola seperti itu biasanya menunjukkan kesalahan entri massal yang layak diklarifikasi.
 

@@ -8,7 +8,10 @@ namespace App\Controllers;
  *
  * Menggantikan analisis lama yang hanya melihat view analisis_nik_ganda
  * (duplikat di dalam daftar MS saja — pada data contoh selalu kosong).
- * Analisis baru cukup memperhatikan NIK di SELURUH baris coklit:
+ * Analisis baru memperhatikan NIK pada baris yang masih memenuhi
+ * syarat (MS: KET 0/U/B) di seluruh coklit — baris TMS sudah
+ * terselesaikan (meninggal, pindah, ganda, dsb.) sehingga tidak lagi
+ * dihitung sebagai residu:
  *
  * - Antar Kecamatan: satu NIK tercatat di lebih dari satu kecamatan.
  * - Antar Desa: satu NIK tercatat di lebih dari satu desa/kelurahan
@@ -59,7 +62,8 @@ class Residu extends BaseController
     /** Jumlah baris peringatan jenis kelamin dalam cakupan pengguna. */
     private function hitungPeringatanGender(): int
     {
-        return $this->ambilCacheAnalisis('residu_peringatan', function () {
+        // Kunci '_ms': hasil lama (semua baris) tidak dipakai lagi.
+        return $this->ambilCacheAnalisis('residu_peringatan_ms', function () {
         $db       = db_connect();
         $bindings = [];
         $sentuh   = '1 = 1';
@@ -73,9 +77,10 @@ class Residu extends BaseController
             $bindings = [$kecId];
         }
 
+        $ms  = \App\Libraries\Keterangan::sqlMs();
         $sql = 'SELECT COUNT(*) AS jml FROM mhc m '
             . 'JOIN kelurahan kel ON kel.id = m.kelurahan_id '
-            . 'WHERE ' . $this->kondisiGender('m') . " AND {$sentuh}";
+            . 'WHERE ' . $this->kondisiGender('m') . " AND m.KET IN ({$ms}) AND {$sentuh}";
 
         return (int) ($db->query($sql, $bindings)->getRow()->jml ?? 0);
         });
@@ -102,6 +107,7 @@ class Residu extends BaseController
             ->join('kelurahan', 'kelurahan.id = mhc.kelurahan_id')
             ->join('kecamatan', 'kecamatan.id = kelurahan.kecamatan_id')
             ->select('mhc.NIK, mhc.NKK, mhc.NAMA, mhc.JENIS_KELAMIN, kecamatan.nama AS KEC, kelurahan.nama AS DESA, mhc.TPS, mhc.KET, mhc.SUMBER', false)
+            ->whereIn('mhc.KET', \App\Libraries\Keterangan::MS)
             ->orderBy('mhc.NIK', 'ASC')
             ->orderBy('KEC', 'ASC')
             ->orderBy('DESA', 'ASC')
@@ -143,6 +149,7 @@ class Residu extends BaseController
             ->join('kecamatan', 'kecamatan.id = kelurahan.kecamatan_id')
             ->select('mhc.NIK, mhc.NKK, mhc.NAMA, mhc.JENIS_KELAMIN, kecamatan.nama AS KEC, kelurahan.nama AS DESA, mhc.TPS, mhc.KET', false)
             ->where($this->kondisiGender('mhc'), null, false)
+            ->whereIn('mhc.KET', \App\Libraries\Keterangan::MS)
             ->orderBy('KEC', 'ASC')
             ->orderBy('DESA', 'ASC')
             ->orderBy('mhc.NAMA', 'ASC');
@@ -219,6 +226,7 @@ class Residu extends BaseController
             ->join('kelurahan', 'kelurahan.id = mhc.kelurahan_id')
             ->join('kecamatan', 'kecamatan.id = kelurahan.kecamatan_id')
             ->select('mhc.NIK, mhc.NKK, mhc.NAMA, mhc.JENIS_KELAMIN, kecamatan.nama AS KEC, kelurahan.nama AS DESA, mhc.TPS, mhc.KET, mhc.SUMBER', false)
+            ->whereIn('mhc.KET', \App\Libraries\Keterangan::MS)
             ->orderBy('mhc.NIK', 'ASC')->orderBy('KEC', 'ASC')->orderBy('DESA', 'ASC')->orderBy('mhc.TPS', 'ASC');
         if ($niks === []) {
             $builder->where('1 = 0', null, false);
@@ -245,6 +253,7 @@ class Residu extends BaseController
             ->join('kecamatan', 'kecamatan.id = kelurahan.kecamatan_id')
             ->select('mhc.NIK, mhc.NKK, mhc.NAMA, mhc.JENIS_KELAMIN, kecamatan.nama AS KEC, kelurahan.nama AS DESA, mhc.TPS, mhc.KET', false)
             ->where($this->kondisiGender('mhc'), null, false)
+            ->whereIn('mhc.KET', \App\Libraries\Keterangan::MS)
             ->orderBy('KEC', 'ASC')->orderBy('DESA', 'ASC')->orderBy('mhc.NAMA', 'ASC');
         \App\Libraries\Wilayah::saringId($builder);
         $rows  = $this->samarkanBarisPemeriksa($builder->get()->getResultArray(), ['NIK', 'NKK']);
@@ -268,7 +277,8 @@ class Residu extends BaseController
      */
     private function petaGanda(): array
     {
-        return $this->ambilCacheAnalisis('residu_peta_ganda', function () {
+        // Kunci '_ms': hasil lama (semua baris) tidak dipakai lagi.
+        return $this->ambilCacheAnalisis('residu_peta_ganda_ms', function () {
         $db       = db_connect();
         $bindings = [];
         $sentuh   = '1 = 1';
@@ -282,10 +292,12 @@ class Residu extends BaseController
             $bindings = [$kecId];
         }
 
+        $ms  = \App\Libraries\Keterangan::sqlMs();
         $sql = "SELECT m.NIK AS nik,
                        CASE WHEN COUNT(DISTINCT kel.kecamatan_id) > 1 THEN 'kecamatan' ELSE 'desa' END AS kategori
                 FROM mhc m
                 JOIN kelurahan kel ON kel.id = m.kelurahan_id
+                WHERE m.KET IN ({$ms})
                 GROUP BY m.NIK
                 HAVING (COUNT(DISTINCT kel.kecamatan_id) > 1
                         OR COUNT(DISTINCT m.kelurahan_id) > 1)
