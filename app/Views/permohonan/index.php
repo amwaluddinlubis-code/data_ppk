@@ -29,7 +29,7 @@
                 <input type="text" name="kontak" class="input input-bordered input-sm" placeholder="No. HP (bila ada)"></label>
             <label class="form-control md:col-span-3"><span class="label"><span class="label-text font-semibold">URAIAN PERBAIKAN</span></span>
                 <textarea name="uraian" class="textarea textarea-bordered textarea-sm" rows="2" placeholder="Data sekarang tertulis …, seharusnya … (sertakan dokumen pendukung yang ditunjukkan pemohon)"></textarea></label>
-            <div><button class="btn btn-primary btn-sm">Catat Permohonan</button></div>
+            <div><button class="btn btn-primary btn-sm tooltip btn-square" aria-label="Catat Permohonan" data-tip="Catat Permohonan"><i class="fas fa-pen"></i></button></div>
         </form>
     </div>
 </div>
@@ -59,7 +59,7 @@
                                     <?php foreach (['baru', 'diproses', 'selesai', 'ditolak'] as $s) : ?><option value="<?= $s ?>" <?= $r['status'] === $s ? 'selected' : '' ?>><?= $s ?></option><?php endforeach ?>
                                 </select>
                                 <input type="text" name="catatan" class="input input-bordered input-xs w-36" placeholder="Catatan tindak lanjut">
-                                <button class="btn btn-primary btn-xs">Simpan</button>
+                                <button class="btn btn-primary btn-xs tooltip btn-square" aria-label="Simpan" data-tip="Simpan"><i class="fas fa-save"></i></button>
                             </form>
                         </td>
                     </tr>

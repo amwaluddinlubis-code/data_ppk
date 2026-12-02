@@ -11,7 +11,7 @@
                 <span class="label"><span class="label-text font-semibold">CARI PEMILIH (NIK / NAMA)</span></span>
                 <input type="text" name="q" value="<?= esc($q, 'attr') ?>" class="input input-bordered input-sm w-72" placeholder="Ketik NIK atau nama pemilih MS">
             </label>
-            <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search"></i> CARI</button>
+            <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="CARI" data-tip="CARI"><i class="fas fa-search"></i></button>
         </form>
 
         <?php if ($ditemukan !== null) : ?>
@@ -45,11 +45,11 @@
                                                     <option value="<?= esc($a, 'attr') ?>"><?= esc($a) ?></option>
                                                 <?php endforeach; ?>
                                             </select>
-                                            <button type="submit" class="btn btn-primary btn-xs">DAFTARKAN</button>
+                                            <button type="submit" class="btn btn-primary btn-xs tooltip btn-square" aria-label="DAFTARKAN" data-tip="DAFTARKAN"><i class="fas fa-user-plus"></i></button>
                                         </form>
                                     </td>
                                     <td>
-                                        <a class="btn btn-outline btn-xs" target="_blank" href="<?= base_url('dptb/cetak-tanda-bukti?nik=' . urlencode($d['NIK'])) ?>"><i class="fas fa-id-card"></i> Tanda Bukti</a>
+                                        <a class="btn btn-outline btn-xs tooltip btn-square" target="_blank" href="<?= base_url('dptb/cetak-tanda-bukti?nik=' . urlencode($d['NIK'])) ?>" aria-label="Tanda Bukti" data-tip="Tanda Bukti"><i class="fas fa-id-card"></i></a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -75,9 +75,9 @@
                             <td><?= $p['tujuan_desa'] !== null ? esc($p['tujuan_desa']) . ', ' . esc($p['tujuan_kecamatan'] ?? '') . ' · TPS ' . (int) $p['tujuan_tps'] : esc($p['tujuan_teks'] ?? '') ?></td>
                             <td class="text-xs"><?= esc($p['alasan']) ?></td>
                             <td>
-                                <a class="btn btn-outline btn-xs" target="_blank" href="<?= base_url('dptb/cetak-surat?id=' . (int) $p['id']) ?>">P15 · Surat Pindah</a>
+                                <a class="btn btn-outline btn-xs tooltip btn-square" target="_blank" href="<?= base_url('dptb/cetak-surat?id=' . (int) $p['id']) ?>" aria-label="P15 · Surat Pindah" data-tip="P15 · Surat Pindah"><i class="fas fa-file-lines"></i></a>
                                 <?php if ($p['tujuan_kelurahan_id'] !== null) : ?>
-                                    <a class="btn btn-outline btn-xs" target="_blank" href="<?= base_url('dptb/cetak-daftar-pindahan?kelurahan_id=' . (int) $p['tujuan_kelurahan_id'] . '&tps=' . (int) $p['tujuan_tps']) ?>">P16 · Daftar TPS Tujuan</a>
+                                    <a class="btn btn-outline btn-xs tooltip btn-square" target="_blank" href="<?= base_url('dptb/cetak-daftar-pindahan?kelurahan_id=' . (int) $p['tujuan_kelurahan_id'] . '&tps=' . (int) $p['tujuan_tps']) ?>" aria-label="P16 · Daftar TPS Tujuan" data-tip="P16 · Daftar TPS Tujuan"><i class="fas fa-file-lines"></i></a>
                                 <?php endif; ?>
                             </td>
                             <td>
@@ -109,11 +109,11 @@
                 <span class="label"><span class="label-text font-semibold">TPS</span></span>
                 <input type="number" name="tps" min="1" class="input input-bordered input-sm w-24">
             </label>
-            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-outline btn-sm" onclick="this.form.querySelector('[name=jenjang]').value='pps'">P17 · Rekap Pindahan PPS</button>
-            <button type="submit" formaction="<?= base_url('dptb/cetak-daftar-hadir-dpk') ?>" class="btn btn-outline btn-sm">Daftar Hadir DPK per TPS</button>
+            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='pps'" aria-label="P17 · Rekap Pindahan PPS" data-tip="P17 · Rekap Pindahan PPS"><i class="fas fa-print"></i></button>
+            <button type="submit" formaction="<?= base_url('dptb/cetak-daftar-hadir-dpk') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="Daftar Hadir DPK per TPS" data-tip="Daftar Hadir DPK per TPS"><i class="fas fa-print"></i></button>
             <input type="hidden" name="jenjang" value="kabko">
-            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-outline btn-sm" onclick="this.form.querySelector('[name=jenjang]').value='ppk'">P17 · Rekap PPK</button>
-            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-outline btn-sm" onclick="this.form.querySelector('[name=jenjang]').value='kabko'">P17 · Rekap KabKo</button>
+            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='ppk'" aria-label="P17 · Rekap PPK" data-tip="P17 · Rekap PPK"><i class="fas fa-print"></i></button>
+            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='kabko'" aria-label="P17 · Rekap KabKo" data-tip="P17 · Rekap KabKo"><i class="fas fa-print"></i></button>
         </form>
     </div>
 </div>
@@ -151,7 +151,7 @@
                 <span class="label"><span class="label-text font-semibold">KETERANGAN</span></span>
                 <input type="text" name="keterangan" maxlength="255" class="input input-bordered input-sm w-64">
             </label>
-            <button type="submit" class="btn btn-primary btn-sm">TAMBAH LOKASI KHUSUS</button>
+            <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="TAMBAH LOKASI KHUSUS" data-tip="TAMBAH LOKASI KHUSUS"><i class="fas fa-plus"></i></button>
         </form>
         <div class="overflow-x-auto">
             <table class="table table-sm">
@@ -163,7 +163,7 @@
                             <td><?= esc($l['jenis']) ?></td>
                             <td><?= esc($l['desa']) ?>, <?= esc($l['kecamatan']) ?></td>
                             <td><?= (int) $l['tps'] ?></td>
-                            <td><a class="btn btn-outline btn-xs" target="_blank" href="<?= base_url('dptb/cetak-loksus?id=' . (int) $l['id']) ?>">Daftar Pemilih Loksus</a></td>
+                            <td><a class="btn btn-outline btn-xs tooltip btn-square" target="_blank" href="<?= base_url('dptb/cetak-loksus?id=' . (int) $l['id']) ?>" aria-label="Daftar Pemilih Loksus" data-tip="Daftar Pemilih Loksus"><i class="fas fa-list"></i></a></td>
                             <td>
                                 <form method="post" action="<?= base_url('dptb/loksus/hapus') ?>">
                                     <?= csrf_field() ?>

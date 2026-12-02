@@ -120,7 +120,7 @@ if ($bebasWilayah) {
                 </label>
             </div>
             <div class="flex-none hidden lg:block">
-                <button type="button" id="tombol-rel-navbar" class="btn btn-ghost btn-square" title="Lipat/bentangkan menu samping" aria-label="Lipat/bentangkan menu samping">
+                <button type="button" id="tombol-rel-navbar" class="btn btn-ghost btn-square tooltip tooltip-bottom" data-tip="Lipat/bentangkan menu samping" aria-label="Lipat/bentangkan menu samping">
                     <i class="fas fa-angles-left text-lg" id="ikon-rel-navbar"></i>
                 </button>
             </div>
@@ -145,13 +145,13 @@ if ($bebasWilayah) {
                            placeholder="Cari nama / NIK / NKK…"
                            value="<?= esc((string) ($_GET['q'] ?? ''), 'attr') ?>"
                            title="Pencarian global: nama, NIK, atau NKK di seluruh data">
-                    <button type="submit" class="btn btn-sm btn-primary join-item rounded-r-full" title="Pencarian global" aria-label="Pencarian global">
+                    <button type="submit" class="btn btn-sm btn-primary join-item rounded-r-full tooltip tooltip-bottom" data-tip="Pencarian global" aria-label="Pencarian global">
                         <i class="fas fa-search"></i>
                     </button>
                 </form>
             </div>
             <div class="flex-none ml-1">
-                <button type="button" id="tombol-tema" class="btn btn-ghost btn-square" title="Ganti tema terang/gelap" aria-label="Ganti tema terang/gelap">
+                <button type="button" id="tombol-tema" class="btn btn-ghost btn-square tooltip tooltip-bottom" data-tip="Ganti tema terang/gelap" aria-label="Ganti tema terang/gelap">
                     <i class="fas fa-moon text-lg" id="ikon-tema"></i>
                 </button>
             </div>
@@ -308,9 +308,7 @@ if ($bebasWilayah) {
                 <?php endforeach; ?>
             </nav>
             <div class="border-t border-base-200 px-4 py-3">
-                <button type="button" id="tombol-rel" class="btn btn-ghost btn-xs hidden lg:inline-flex gap-1.5 mb-2" title="Lipat/bentangkan menu samping">
-                    <i class="fas fa-angles-left" id="ikon-rel"></i> <span class="rel-teks">Lipat menu</span>
-                </button>
+                <button type="button" id="tombol-rel" class="btn btn-ghost btn-xs hidden lg:inline-flex mb-2 tooltip btn-square" aria-label="Lipat/bentangkan menu samping" data-tip="Lipat/bentangkan menu samping"><i class="fas fa-angles-left" id="ikon-rel"></i></button>
                 <div class="flex items-center justify-between text-[10px] opacity-50 rel-teks">
                     <span>Data Pemilih PPK</span>
                     <span class="font-semibold">CI4</span>
@@ -408,7 +406,6 @@ $.ajaxSetup({
         var rel = document.documentElement.classList.contains('rel-samping');
         if (ikon) ikon.className = rel ? 'fas fa-angles-right' : 'fas fa-angles-left';
         if (ikonNavbar) ikonNavbar.className = rel ? 'fas fa-angles-right text-lg' : 'fas fa-angles-left text-lg';
-        if (tombol) tombol.querySelector('span').textContent = rel ? 'Bentangkan' : 'Lipat menu';
     }
     function alihkan() {
         var rel = document.documentElement.classList.toggle('rel-samping');

@@ -59,20 +59,12 @@
                        hx-trigger="input changed delay:500ms" hx-include="[name='desa'],[name='tps'],[name='lp'],[name='ket']">
             </label>
             <div class="flex flex-wrap gap-2">
-                <button type="button" class="btn btn-primary btn-sm" data-filter-apply
+                <button type="button" class="btn btn-primary btn-sm tooltip btn-square" data-filter-apply
                         hx-get="<?= base_url('pemilih/tabelTersaring') ?>" hx-target="#wadah-tabel-tersaring" hx-swap="innerHTML"
-                        hx-include="[name='desa'],[name='tps'],[name='lp'],[name='ket'],[name='cari']">
-                    <i class="fas fa-filter"></i> FILTER
-                </button>
-                <button type="button" class="btn btn-ghost btn-sm" data-filter-reset>
-                    <i class="fas fa-undo"></i> RESET
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="eksporData('csv')">
-                    <i class="fas fa-file-csv"></i> EKSPOR CSV
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="eksporData('xlsx')">
-                    <i class="fas fa-file-excel"></i> EKSPOR EXCEL
-                </button>
+                        hx-include="[name='desa'],[name='tps'],[name='lp'],[name='ket'],[name='cari']" aria-label="FILTER" data-tip="FILTER"><i class="fas fa-filter"></i></button>
+                <button type="button" class="btn btn-ghost btn-sm tooltip btn-square" data-filter-reset aria-label="RESET" data-tip="RESET"><i class="fas fa-undo"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporData('csv')" aria-label="EKSPOR CSV" data-tip="EKSPOR CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporData('xlsx')" aria-label="EKSPOR EXCEL" data-tip="EKSPOR EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
 

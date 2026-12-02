@@ -54,9 +54,7 @@
                         <span class="label-text"><strong>GANTI</strong> — kosongkan data coklit <strong>kecamatan tujuan saja</strong> lalu isi dari berkas. Data lama kecamatan itu otomatis dicadangkan ke berkas CSV di server (<span class="font-mono text-xs">writable/backup</span>) sebelum ditimpa; kecamatan lain tidak tersentuh.</span>
                     </label>
                 </div>
-                <button type="submit" class="btn btn-primary btn-sm" onclick="return confirm('Jalankan impor data coklit?');">
-                    <i class="fas fa-upload"></i> IMPOR DATA COKLIT
-                </button>
+                <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" onclick="return confirm('Jalankan impor data coklit?');" aria-label="IMPOR DATA COKLIT" data-tip="IMPOR DATA COKLIT"><i class="fas fa-upload"></i></button>
             </form>
             <p class="text-xs opacity-60 mt-3">
                 Sesudah impor, daftar MS / Tersaring / Baru / Pindah TPS langsung mengikuti data baru
@@ -79,9 +77,7 @@
                     <span class="label"><span class="label-text font-semibold">BERKAS</span></span>
                     <input type="file" name="berkas_tms8" accept=".csv,.xlsx,.xls" class="file-input file-input-bordered file-input-sm w-full" required>
                 </label>
-                <button type="submit" class="btn btn-secondary btn-sm">
-                    <i class="fas fa-upload"></i> IMPOR KETERANGAN
-                </button>
+                <button type="submit" class="btn btn-secondary btn-sm tooltip btn-square" aria-label="IMPOR KETERANGAN" data-tip="IMPOR KETERANGAN"><i class="fas fa-upload"></i></button>
             </form>
         </div>
     </div>

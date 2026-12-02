@@ -71,20 +71,20 @@ $jendela = range(max(1, $halaman - 2), min($totalHal, $halaman + 2));
 
 <div class="join mt-3">
     <?php if ($halaman > 1) : ?>
-        <button type="button" class="btn btn-sm join-item" hx-get="<?= $tautan(1) ?>" hx-target="#wadah-hasil-coklit" hx-swap="innerHTML">« Awal</button>
-        <button type="button" class="btn btn-sm join-item" hx-get="<?= $tautan($halaman - 1) ?>" hx-target="#wadah-hasil-coklit" hx-swap="innerHTML">‹</button>
+        <button type="button" class="btn btn-sm join-item tooltip" hx-get="<?= $tautan(1) ?>" hx-target="#wadah-hasil-coklit" hx-swap="innerHTML" aria-label="Halaman pertama" data-tip="Halaman pertama"><i class="fas fa-angles-left"></i></button>
+        <button type="button" class="btn btn-sm join-item tooltip" hx-get="<?= $tautan($halaman - 1) ?>" hx-target="#wadah-hasil-coklit" hx-swap="innerHTML" aria-label="Halaman sebelumnya" data-tip="Halaman sebelumnya"><i class="fas fa-angle-left"></i></button>
     <?php else : ?>
-        <button type="button" class="btn btn-sm join-item" disabled>« Awal</button>
-        <button type="button" class="btn btn-sm join-item" disabled>‹</button>
+        <button type="button" class="btn btn-sm join-item tooltip" disabled aria-label="Halaman pertama" data-tip="Halaman pertama"><i class="fas fa-angles-left"></i></button>
+        <button type="button" class="btn btn-sm join-item tooltip" disabled aria-label="Halaman sebelumnya" data-tip="Halaman sebelumnya"><i class="fas fa-angle-left"></i></button>
     <?php endif; ?>
     <?php foreach ($jendela as $h) : ?>
         <button type="button" class="btn btn-sm join-item <?= $h === $halaman ? 'btn-primary' : '' ?>" hx-get="<?= $tautan($h) ?>" hx-target="#wadah-hasil-coklit" hx-swap="innerHTML"><?= $h ?></button>
     <?php endforeach; ?>
     <?php if ($halaman < $totalHal) : ?>
-        <button type="button" class="btn btn-sm join-item" hx-get="<?= $tautan($halaman + 1) ?>" hx-target="#wadah-hasil-coklit" hx-swap="innerHTML">›</button>
-        <button type="button" class="btn btn-sm join-item" hx-get="<?= $tautan($totalHal) ?>" hx-target="#wadah-hasil-coklit" hx-swap="innerHTML">Akhir »</button>
+        <button type="button" class="btn btn-sm join-item tooltip" hx-get="<?= $tautan($halaman + 1) ?>" hx-target="#wadah-hasil-coklit" hx-swap="innerHTML" aria-label="Halaman berikutnya" data-tip="Halaman berikutnya"><i class="fas fa-angle-right"></i></button>
+        <button type="button" class="btn btn-sm join-item tooltip" hx-get="<?= $tautan($totalHal) ?>" hx-target="#wadah-hasil-coklit" hx-swap="innerHTML" aria-label="Halaman terakhir" data-tip="Halaman terakhir"><i class="fas fa-angles-right"></i></button>
     <?php else : ?>
-        <button type="button" class="btn btn-sm join-item" disabled>›</button>
-        <button type="button" class="btn btn-sm join-item" disabled>Akhir »</button>
+        <button type="button" class="btn btn-sm join-item tooltip" disabled aria-label="Halaman berikutnya" data-tip="Halaman berikutnya"><i class="fas fa-angle-right"></i></button>
+        <button type="button" class="btn btn-sm join-item tooltip" disabled aria-label="Halaman terakhir" data-tip="Halaman terakhir"><i class="fas fa-angles-right"></i></button>
     <?php endif; ?>
 </div>

@@ -30,10 +30,10 @@
                 <?php else : ?>
                     <span class="badge badge-primary badge-outline">Desa cakupan: <?= esc($cakupan) ?></span>
                 <?php endif; ?>
-                <button type="submit" class="btn btn-outline btn-sm"><i class="fas fa-search"></i> CARI</button>
+                <button type="submit" class="btn btn-outline btn-sm tooltip btn-square" aria-label="CARI" data-tip="CARI"><i class="fas fa-search"></i></button>
             </form>
             <div class="ml-auto">
-                <a href="<?= base_url('coklit/tambah') ?>" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> TAMBAH PEMILIH</a>
+                <a href="<?= base_url('coklit/tambah') ?>" class="btn btn-primary btn-sm tooltip btn-square" aria-label="TAMBAH PEMILIH" data-tip="TAMBAH PEMILIH"><i class="fas fa-plus"></i></a>
             </div>
         </div>
 

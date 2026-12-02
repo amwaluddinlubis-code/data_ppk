@@ -13,7 +13,7 @@
                     <?php endforeach; ?>
                 </select>
             </label>
-            <a class="btn btn-primary btn-sm" target="_blank" href="<?= base_url('pdpb/ba/cetak?periode_id=' . (int) $periode['id']) ?>"><i class="fas fa-print"></i> CETAK BERITA ACARA</a>
+            <a class="btn btn-primary btn-sm tooltip btn-square" target="_blank" href="<?= base_url('pdpb/ba/cetak?periode_id=' . (int) $periode['id']) ?>" aria-label="CETAK BERITA ACARA" data-tip="CETAK BERITA ACARA"><i class="fas fa-print"></i></a>
         </form>
 
         <form method="post" action="<?= base_url('pdpb/ba/simpan') ?>" class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -48,7 +48,7 @@
                 <textarea name="ba_masukan" rows="3" class="textarea textarea-bordered textarea-sm"><?= esc($periode['ba_masukan'] ?? '') ?></textarea>
             </label>
             <div class="md:col-span-2">
-                <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> SIMPAN METADATA</button>
+                <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="SIMPAN METADATA" data-tip="SIMPAN METADATA"><i class="fas fa-save"></i></button>
                 <span class="text-xs opacity-60 ml-2">Metadata tersimpan pada periode — Berita Acara dan pengesahan Model A-Rekap Kabko-PDPB yang dicetak ulang akan selalu sama.</span>
             </div>
         </form>

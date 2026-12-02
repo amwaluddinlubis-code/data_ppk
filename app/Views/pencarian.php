@@ -10,9 +10,7 @@
                 <input type="text" name="q" minlength="3" required class="input input-bordered input-sm"
                        placeholder="Ketik minimal 3 huruf/angka…" value="<?= esc($q, 'attr') ?>">
             </label>
-            <button type="submit" class="btn btn-primary btn-sm">
-                <i class="fas fa-search"></i> CARI
-            </button>
+            <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="CARI" data-tip="CARI"><i class="fas fa-search"></i></button>
         </form>
 
         <?php if ($q !== '' && mb_strlen($q) < 3) : ?>

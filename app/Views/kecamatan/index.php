@@ -38,7 +38,7 @@
                     <form method="post" action="<?= base_url('kecamatan/aktifkan') ?>" class="mt-3">
                         <?= csrf_field() ?>
                         <input type="hidden" name="kecamatan" value="__semua__">
-                        <button type="submit" class="btn btn-primary btn-sm w-full">Tampilkan Semua</button>
+                        <button type="submit" class="btn btn-primary btn-sm w-full tooltip btn-square" aria-label="Tampilkan Semua" data-tip="Tampilkan Semua"><i class="fas fa-list"></i></button>
                     </form>
                 <?php endif; ?>
             </div>
@@ -66,7 +66,7 @@
                     <form method="post" action="<?= base_url('kecamatan/aktifkan') ?>" class="mt-3">
                         <?= csrf_field() ?>
                         <input type="hidden" name="kecamatan" value="<?= esc($d['nama'], 'attr') ?>">
-                        <button type="submit" class="btn btn-primary btn-sm w-full">Aktifkan</button>
+                        <button type="submit" class="btn btn-primary btn-sm w-full tooltip btn-square" aria-label="Aktifkan" data-tip="Aktifkan"><i class="fas fa-check"></i></button>
                     </form>
                 <?php endif; ?>
             </div>

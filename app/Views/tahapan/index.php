@@ -47,7 +47,7 @@ $judulPanjang = ['dps' => 'Daftar Pemilih Sementara', 'dpshp' => 'Daftar Pemilih
                 <?php if ($tahapBerikutnya !== null) : ?>
                     <form method="post" action="<?= base_url('tahapan/buka') ?>">
                         <?= csrf_field() ?>
-                        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-play"></i> BUKA TAHAP <?= $namaTahap[$tahapBerikutnya] ?></button>
+                        <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="Buka tahap <?= esc($namaTahap[$tahapBerikutnya], 'attr') ?>" data-tip="Buka tahap <?= esc($namaTahap[$tahapBerikutnya], 'attr') ?>"><i class="fas fa-play"></i></button>
                     </form>
                 <?php endif; ?>
             </div>
@@ -65,7 +65,7 @@ $judulPanjang = ['dps' => 'Daftar Pemilih Sementara', 'dpshp' => 'Daftar Pemilih
                         <input type="text" name="ba_ketua" maxlength="120" class="input input-bordered input-sm" placeholder="Nama Ketua KPU Kabupaten/Kota">
                         <textarea name="ba_anggota" rows="2" class="textarea textarea-bordered textarea-sm md:col-span-2" placeholder="Nama anggota (satu per baris)"></textarea>
                     </div>
-                    <button type="submit" class="btn btn-warning btn-sm mt-2" data-konfirmasi="Tetapkan tahap <?= $namaTahap[$berjalan['tahap']] ?> sekarang? Potret daftar pemilih akan dibekukan dan tidak dapat diubah."><i class="fas fa-lock"></i> TETAPKAN & BEKUKAN POTRET</button>
+                    <button type="submit" class="btn btn-warning btn-sm mt-2 tooltip btn-square" data-konfirmasi="Tetapkan tahap <?= $namaTahap[$berjalan['tahap']] ?> sekarang? Potret daftar pemilih akan dibekukan dan tidak dapat diubah." aria-label="TETAPKAN &amp; BEKUKAN POTRET" data-tip="TETAPKAN &amp; BEKUKAN POTRET"><i class="fas fa-lock"></i></button>
                 </form>
             <?php endif; ?>
         <?php endif; ?>
@@ -132,14 +132,14 @@ $judulPanjang = ['dps' => 'Daftar Pemilih Sementara', 'dpshp' => 'Daftar Pemilih
                 <input type="number" name="tps" min="1" class="input input-bordered input-sm w-24" placeholder="No TPS">
             </label>
             <div class="flex flex-wrap gap-2 w-full mt-1">
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-daftar') ?>" class="btn btn-outline btn-sm">P1 · Daftar Pemilih per TPS</button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-perubahan') ?>" class="btn btn-outline btn-sm">P5 · Daftar Perubahan per Desa</button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-laporan-coklit') ?>" class="btn btn-outline btn-sm">P3 · Laporan Hasil Coklit</button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-potensial') ?>" class="btn btn-outline btn-sm">P2 · Daftar Potensial per TPS</button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-daftar') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="P1 · Daftar Pemilih per TPS" data-tip="P1 · Daftar Pemilih per TPS"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="P5 · Daftar Perubahan per Desa" data-tip="P5 · Daftar Perubahan per Desa"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-laporan-coklit') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="P3 · Laporan Hasil Coklit" data-tip="P3 · Laporan Hasil Coklit"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-potensial') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="P2 · Daftar Potensial per TPS" data-tip="P2 · Daftar Potensial per TPS"><i class="fas fa-print"></i></button>
             </div>
             <div class="flex flex-wrap gap-2 w-full">
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm" onclick="this.form.querySelector('[name=jenjang]').value='pps'">P6 · Rekap Perubahan PPS</button>
-                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm" onclick="this.form.querySelector('[name=jenjang]').value='pps'">BA PPS</button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='pps'" aria-label="P6 · Rekap Perubahan PPS" data-tip="P6 · Rekap Perubahan PPS"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='pps'" aria-label="BA PPS" data-tip="BA PPS"><i class="fas fa-file-lines"></i></button>
             </div>
             <input type="hidden" name="jenjang" value="kabko">
             <p class="text-xs opacity-60">Rekap perubahan & BA jenjang PPK/KabKo memakai pilihan kecamatan di bawah dan tahap terpilih. P1 tahap berjalan dicetak sebagai pratinjau dari data hidup; sesudah ditetapkan, dari potret beku.</p>
@@ -172,12 +172,12 @@ $judulPanjang = ['dps' => 'Daftar Pemilih Sementara', 'dpshp' => 'Daftar Pemilih
                 </select>
             </label>
             <div class="flex flex-wrap gap-2">
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm" onclick="this.form.querySelector('[name=jenjang]').value='ppk'">P10 · Rekap Perubahan PPK</button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm" onclick="this.form.querySelector('[name=jenjang]').value='kabko'">P11 · Rekap Perubahan KabKo</button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-kabko') ?>" class="btn btn-outline btn-sm">P13 · Rekap KabKo</button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-tps') ?>" class="btn btn-outline btn-sm">Rekap Pleno per TPS</button>
-                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm" onclick="this.form.querySelector('[name=jenjang]').value='ppk'">BA PPK</button>
-                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm" onclick="this.form.querySelector('[name=jenjang]').value='kabko'">P14 · BA Kabupaten</button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='ppk'" aria-label="P10 · Rekap Perubahan PPK" data-tip="P10 · Rekap Perubahan PPK"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='kabko'" aria-label="P11 · Rekap Perubahan KabKo" data-tip="P11 · Rekap Perubahan KabKo"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-kabko') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="P13 · Rekap KabKo" data-tip="P13 · Rekap KabKo"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-tps') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="Rekap Pleno per TPS" data-tip="Rekap Pleno per TPS"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='ppk'" aria-label="BA PPK" data-tip="BA PPK"><i class="fas fa-file-lines"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='kabko'" aria-label="P14 · BA Kabupaten" data-tip="P14 · BA Kabupaten"><i class="fas fa-file-lines"></i></button>
             </div>
             <input type="hidden" name="jenjang" value="kabko">
         </form>

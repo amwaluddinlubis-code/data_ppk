@@ -18,11 +18,11 @@ $fmt = static fn ($n) => number_format((int) $n, 0, ',', '.');
                     <form method="post" action="<?= base_url('pdpb/nama') ?>" class="join">
                         <?= csrf_field() ?>
                         <input type="text" name="nama" value="<?= esc($periode['nama'], 'attr') ?>" maxlength="120" class="input input-bordered input-sm join-item w-56">
-                        <button type="submit" class="btn btn-ghost btn-sm join-item">Ganti Nama</button>
+                        <button type="submit" class="btn btn-ghost btn-sm join-item tooltip" aria-label="Ganti Nama" data-tip="Ganti Nama"><i class="fas fa-pen"></i></button>
                     </form>
                     <form method="post" action="<?= base_url('pdpb/tutup') ?>" onsubmit="return confirm('Tutup periode ini? Arsip rekap akan dibekukan dan periode baru dibuka.')">
                         <?= csrf_field() ?>
-                        <button type="submit" class="btn btn-warning btn-sm"><i class="fas fa-lock"></i> Tutup Periode &amp; Arsipkan</button>
+                        <button type="submit" class="btn btn-warning btn-sm tooltip btn-square" aria-label="Tutup Periode &amp;amp; Arsipkan" data-tip="Tutup Periode &amp;amp; Arsipkan"><i class="fas fa-lock"></i></button>
                     </form>
                 </div>
             <?php endif; ?>
@@ -106,11 +106,11 @@ $fmt = static fn ($n) => number_format((int) $n, 0, ',', '.');
                     </select>
                 </label>
                 <div class="flex flex-wrap gap-2 w-full mt-1">
-                    <button type="submit" formaction="<?= base_url('pdpb/cetak') ?>" class="btn btn-outline btn-sm">D1 · Daftar Pemilih-PDPB</button>
-                    <button type="submit" formaction="<?= base_url('pdpb/cetak-perubahan') ?>" class="btn btn-outline btn-sm">D2 · Daftar Perubahan</button>
-                    <button type="submit" formaction="<?= base_url('pdpb/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm">D4 · Rekap Perubahan Kabko</button>
-                    <button type="submit" formaction="<?= base_url('pdpb/cetak-rekap') ?>" class="btn btn-outline btn-sm">D3 · Rekap Kabko-PDPB</button>
-                    <button type="submit" formaction="<?= base_url('pdpb/cetak-tanggapan') ?>" class="btn btn-outline btn-sm">D6 · Tanggapan Masyarakat</button>
+                    <button type="submit" formaction="<?= base_url('pdpb/cetak') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="D1 · Daftar Pemilih-PDPB" data-tip="D1 · Daftar Pemilih-PDPB"><i class="fas fa-print"></i></button>
+                    <button type="submit" formaction="<?= base_url('pdpb/cetak-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="D2 · Daftar Perubahan" data-tip="D2 · Daftar Perubahan"><i class="fas fa-print"></i></button>
+                    <button type="submit" formaction="<?= base_url('pdpb/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="D4 · Rekap Perubahan Kabko" data-tip="D4 · Rekap Perubahan Kabko"><i class="fas fa-print"></i></button>
+                    <button type="submit" formaction="<?= base_url('pdpb/cetak-rekap') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="D3 · Rekap Kabko-PDPB" data-tip="D3 · Rekap Kabko-PDPB"><i class="fas fa-print"></i></button>
+                    <button type="submit" formaction="<?= base_url('pdpb/cetak-tanggapan') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="D6 · Tanggapan Masyarakat" data-tip="D6 · Tanggapan Masyarakat"><i class="fas fa-print"></i></button>
                 </div>
                 <p class="text-xs opacity-60">D1/D2/D6 memerlukan pilihan desa; D3/D4 mengikuti cakupan wilayah Anda. Periode arsip mencetak angka beku saat pleno.</p>
             </form>
@@ -127,7 +127,7 @@ $fmt = static fn ($n) => number_format((int) $n, 0, ',', '.');
                                 <?php endforeach; ?>
                             </select>
                         </label>
-                        <button type="submit" class="btn btn-primary btn-sm">BUKA BERITA ACARA</button>
+                        <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="BUKA BERITA ACARA" data-tip="BUKA BERITA ACARA"><i class="fas fa-file-lines"></i></button>
                     </form>
                 </div>
             <?php endif; ?>
@@ -154,7 +154,7 @@ $fmt = static fn ($n) => number_format((int) $n, 0, ',', '.');
                                 <td class="text-right"><?= $fmt($rk['baru'] ?? 0) ?></td>
                                 <td class="text-right"><?= $fmt($rk['tms'] ?? 0) ?></td>
                                 <td class="text-right"><?= $fmt($rk['ubah'] ?? 0) ?></td>
-                                <td><a class="btn btn-ghost btn-xs" href="<?= base_url('pdpb?arsip=' . (int) $a['periode']['id']) ?>">Rincian per Desa</a></td>
+                                <td><a class="btn btn-ghost btn-xs tooltip btn-square" href="<?= base_url('pdpb?arsip=' . (int) $a['periode']['id']) ?>" aria-label="Rincian per Desa" data-tip="Rincian per Desa"><i class="fas fa-list"></i></a></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

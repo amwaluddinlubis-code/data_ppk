@@ -7,7 +7,7 @@
         <div class="font-bold">Kata sandi sementara untuk <?= esc($sandiReset['username']) ?> — tampil hanya satu kali</div>
         <div class="flex flex-wrap items-center gap-2 mt-2">
             <code id="sandi-reset-sekali" class="bg-base-100 px-3 py-2 rounded font-bold text-base"><?= esc($sandiReset['sandi']) ?></code>
-            <button type="button" class="btn btn-sm" onclick="salinSandiReset(this)">Salin</button>
+            <button type="button" class="btn btn-sm tooltip btn-square" onclick="salinSandiReset(this)" aria-label="Salin" data-tip="Salin"><i class="fas fa-copy"></i></button>
         </div>
         <p class="mt-2">Serahkan langsung kepada pengguna yang bersangkutan. Ia wajib menggantinya saat pertama masuk; sandi ini tidak ditampilkan lagi sesudah halaman ditinggalkan.</p>
     </div>
@@ -59,7 +59,7 @@
                     </select>
                     <span class="label-text-alt">Pilih desa bila akun ini untuk PPS desa tersebut; daftar menyaring mengikuti kecamatan di atas.</span>
                 </label>
-                <button type="submit" class="btn btn-primary mt-1">Tambah Pengguna</button>
+                <button type="submit" class="btn btn-primary mt-1 tooltip" aria-label="Tambah Pengguna" data-tip="Tambah Pengguna"><i class="fas fa-user-plus"></i></button>
             </form>
         </div>
     </div>
@@ -92,13 +92,11 @@
                             <td class="whitespace-nowrap">
                                 <form method="post" action="<?= base_url('pengguna/' . $p['id'] . '/aktif') ?>" class="inline">
                                     <?= csrf_field() ?>
-                                    <button type="submit" class="btn btn-xs btn-ghost">
-                                        <?= (int) $p['aktif'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>
-                                    </button>
+                                    <button type="submit" class="btn btn-xs btn-ghost tooltip btn-square" aria-label="<?= (int) $p['aktif'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>" data-tip="<?= (int) $p['aktif'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>"><i class="fas <?= (int) $p['aktif'] === 1 ? 'fa-user-slash' : 'fa-user-check' ?>"></i></button>
                                 </form>
                                 <form method="post" action="<?= base_url('pengguna/' . $p['id'] . '/reset-sandi') ?>" class="inline" onsubmit="return mintaKonfirmasi(this, 'Reset Kata Sandi', 'Buat kata sandi sementara baru untuk <?= esc($p['username'], 'js') ?>? Sandi lama langsung tidak berlaku. Sandi baru hanya tampil satu kali sesudah reset.', 'Ya, Reset Sandi', 'btn-warning');">
                                     <?= csrf_field() ?>
-                                    <button type="submit" class="btn btn-xs btn-ghost">Reset Sandi</button>
+                                    <button type="submit" class="btn btn-xs btn-ghost tooltip btn-square" aria-label="Reset Sandi" data-tip="Reset Sandi"><i class="fas fa-key"></i></button>
                                 </form>
                             </td>
                         </tr>

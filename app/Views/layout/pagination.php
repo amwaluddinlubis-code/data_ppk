@@ -37,11 +37,11 @@ $jendela = range(max(1, $halaman - 2), min($totalHal, $halaman + 2));
 
     <div class="join ml-auto">
         <?php if ($halaman > 1) : ?>
-            <a href="<?= $tautan(1, $perHal) ?>" class="btn btn-sm join-item" title="Halaman pertama">« Awal</a>
-            <a href="<?= $tautan($halaman - 1, $perHal) ?>" class="btn btn-sm join-item" title="Halaman sebelumnya">‹</a>
+            <a href="<?= $tautan(1, $perHal) ?>" class="btn btn-sm join-item tooltip" aria-label="Halaman pertama" data-tip="Halaman pertama"><i class="fas fa-angles-left"></i></a>
+            <a href="<?= $tautan($halaman - 1, $perHal) ?>" class="btn btn-sm join-item tooltip" aria-label="Halaman sebelumnya" data-tip="Halaman sebelumnya"><i class="fas fa-angle-left"></i></a>
         <?php else : ?>
-            <button type="button" class="btn btn-sm join-item" disabled>« Awal</button>
-            <button type="button" class="btn btn-sm join-item" disabled>‹</button>
+            <button type="button" class="btn btn-sm join-item tooltip" disabled aria-label="Halaman pertama" data-tip="Halaman pertama"><i class="fas fa-angles-left"></i></button>
+            <button type="button" class="btn btn-sm join-item tooltip" disabled aria-label="Halaman sebelumnya" data-tip="Halaman sebelumnya"><i class="fas fa-angle-left"></i></button>
         <?php endif; ?>
 
         <?php if (($jendela[0] ?? 1) > 1) : ?>
@@ -55,11 +55,11 @@ $jendela = range(max(1, $halaman - 2), min($totalHal, $halaman + 2));
         <?php endif; ?>
 
         <?php if ($halaman < $totalHal) : ?>
-            <a href="<?= $tautan($halaman + 1, $perHal) ?>" class="btn btn-sm join-item" title="Halaman berikutnya">›</a>
-            <a href="<?= $tautan($totalHal, $perHal) ?>" class="btn btn-sm join-item" title="Halaman terakhir">Akhir »</a>
+            <a href="<?= $tautan($halaman + 1, $perHal) ?>" class="btn btn-sm join-item tooltip" aria-label="Halaman berikutnya" data-tip="Halaman berikutnya"><i class="fas fa-angle-right"></i></a>
+            <a href="<?= $tautan($totalHal, $perHal) ?>" class="btn btn-sm join-item tooltip" aria-label="Halaman terakhir" data-tip="Halaman terakhir"><i class="fas fa-angles-right"></i></a>
         <?php else : ?>
-            <button type="button" class="btn btn-sm join-item" disabled>›</button>
-            <button type="button" class="btn btn-sm join-item" disabled>Akhir »</button>
+            <button type="button" class="btn btn-sm join-item tooltip" disabled aria-label="Halaman berikutnya" data-tip="Halaman berikutnya"><i class="fas fa-angle-right"></i></button>
+            <button type="button" class="btn btn-sm join-item tooltip" disabled aria-label="Halaman terakhir" data-tip="Halaman terakhir"><i class="fas fa-angles-right"></i></button>
         <?php endif; ?>
     </div>
 
@@ -72,7 +72,7 @@ $jendela = range(max(1, $halaman - 2), min($totalHal, $halaman + 2));
         <input type="hidden" name="perhal" value="<?= $perHal ?>">
         <label class="text-sm" for="lompat-<?= esc(str_replace('/', '-', parse_url($basisUrl, PHP_URL_PATH) ?? 'halaman'), 'attr') ?>">Ke halaman</label>
         <input id="lompat-<?= esc(str_replace('/', '-', parse_url($basisUrl, PHP_URL_PATH) ?? 'halaman'), 'attr') ?>" type="number" name="hal" value="<?= $halaman ?>" min="1" max="<?= $totalHal ?>" class="input input-bordered input-sm w-24">
-        <button type="submit" class="btn btn-sm">Pergi</button>
+        <button type="submit" class="btn btn-sm tooltip btn-square" aria-label="Pergi ke halaman" data-tip="Pergi ke halaman"><i class="fas fa-arrow-right"></i></button>
     </form>
     <span class="text-sm">dari <?= number_format($totalHal, 0, ',', '.') ?> halaman</span>
 </div>

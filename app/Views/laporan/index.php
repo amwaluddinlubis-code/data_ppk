@@ -15,9 +15,7 @@
                     </select>
                 </label>
             </form>
-            <button type="button" class="btn btn-secondary btn-sm ml-auto" onclick="window.print()">
-                <i class="fas fa-print"></i> CETAK HALAMAN INI
-            </button>
+            <button type="button" class="btn btn-secondary btn-sm ml-auto tooltip btn-square" onclick="window.print()" aria-label="CETAK HALAMAN INI" data-tip="CETAK HALAMAN INI"><i class="fas fa-print"></i></button>
         </div>
 
         <h3 class="font-bold mb-2">Ringkasan Per Desa — <?= $kecamatan ? 'Kec. ' . esc(ucwords(strtolower($kecamatan))) : 'Seluruh Kabupaten ' . esc(ucwords(strtolower($kabupaten ?? ''))) ?></h3>
@@ -58,7 +56,7 @@
                             <td class="text-right"><?= number_format((int) $r['tersaring'], 0, ',', '.') ?></td>
                             <td class="text-right"><?= number_format((int) $r['pindah'], 0, ',', '.') ?></td>
                             <td class="print:hidden">
-                                <a href="<?= base_url('laporan') . '?desa=' . urlencode($r['KEC'] . '::' . $r['DESA']) ?>" class="btn btn-primary btn-xs">PER TPS</a>
+                                <a href="<?= base_url('laporan') . '?desa=' . urlencode($r['KEC'] . '::' . $r['DESA']) ?>" class="btn btn-primary btn-xs tooltip btn-square" aria-label="PER TPS" data-tip="PER TPS"><i class="fas fa-table"></i></a>
                             </td>
                         </tr>
                     <?php endforeach; ?>
@@ -111,8 +109,8 @@
                                 <td class="text-right"><?= number_format((int) $r['tersaring'], 0, ',', '.') ?></td>
                                 <td class="text-right"><?= number_format((int) $r['pindah'], 0, ',', '.') ?></td>
                                 <td class="print:hidden whitespace-nowrap">
-                                    <a href="<?= base_url('pemilih/ms') . '?desa=' . urlencode($desaDipilih) . '&tps=' . urlencode($r['TPS']) ?>" target="_blank" class="btn btn-ghost btn-xs">HTML</a>
-                                    <a href="<?= base_url('pemilih/ms-pdf') . '?desa=' . urlencode($desaDipilih) . '&tps=' . urlencode($r['TPS']) ?>" target="_blank" class="btn btn-secondary btn-xs">PDF</a>
+                                    <a href="<?= base_url('pemilih/ms') . '?desa=' . urlencode($desaDipilih) . '&tps=' . urlencode($r['TPS']) ?>" target="_blank" class="btn btn-ghost btn-xs tooltip btn-square" aria-label="HTML" data-tip="HTML"><i class="fas fa-file-code"></i></a>
+                                    <a href="<?= base_url('pemilih/ms-pdf') . '?desa=' . urlencode($desaDipilih) . '&tps=' . urlencode($r['TPS']) ?>" target="_blank" class="btn btn-secondary btn-xs tooltip btn-square" aria-label="PDF" data-tip="PDF"><i class="fas fa-file-pdf"></i></a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

@@ -449,6 +449,12 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   berkelompok 4-4-4-4 lewat `kelompokAngka()` (tampilan saja, nilai
   tersamarkan tidak berubah). Tes unit bertambah menjadi
   **35 tes / 101 asersi** (hijau).
+- **Tombol ikon & label di border** — semua tombol aksi layar menjadi
+  ikon saja dengan label tooltip (data-tip + aria-label; nomor
+  halaman, tombol modal konfirmasi, dan tombol Masuk tetap berteks),
+  dan label input duduk di garis border atas input/select/textarea
+  (CSS `.form-control:has(...)` di `tools/tailwind/input.css`,
+  dibangun ulang ke `public/assets/css/app.css`).
 - QA ulang menyeluruh setelah perubahan: sapuan 26 halaman + varian
   kecamatan aktif tanpa error, QA peran operator/Pemeriksa lulus,
   kedua tema (terang/gelap), mode rel, dan tampilan ponsel diperiksa

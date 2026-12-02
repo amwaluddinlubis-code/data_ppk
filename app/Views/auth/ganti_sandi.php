@@ -18,8 +18,8 @@
                 <input type="password" name="sandi_baru_konfirmasi" class="input input-bordered w-full" required autocomplete="new-password">
             </label>
             <div class="flex gap-2 mt-1">
-                <button type="submit" class="btn btn-primary">Simpan Kata Sandi</button>
-                <a href="<?= base_url('/') ?>" class="btn btn-ghost">Batal</a>
+                <button type="submit" class="btn btn-primary tooltip" aria-label="Simpan Kata Sandi" data-tip="Simpan Kata Sandi"><i class="fas fa-key"></i></button>
+                <a href="<?= base_url('/') ?>" class="btn btn-ghost tooltip" aria-label="Batal" data-tip="Batal"><i class="fas fa-times"></i></a>
             </div>
         </form>
     </div>

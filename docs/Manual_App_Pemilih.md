@@ -99,6 +99,7 @@ Setelah masuk, layar terbagi menjadi:
 - **Tombol "Lipat menu"** — di kaki menu samping dan tombol panah di bilah atas (layar lebar): melipat menu menjadi rel ikon agar ruang tabel lebih luas; klik tombol yang sama atau ikon kelompok menu untuk membentangkannya lagi. Pilihan tersimpan di peramban.
 - **Lencana kode keterangan (KET)** — pada tabel, kode keterangan tampil sebagai lencana berwarna: **hijau** untuk pemilih MS (kode 0 dan U), **biru** untuk pemilih baru (B), **merah** untuk TMS (kode 1–7), dan **kuning** untuk kode 8. Arahkan kursor ke lencana untuk melihat nama lengkap keterangannya.
 - **Tombol aksi baris & angka identitas** — pada tabel, tindakan per baris (Ubah, Hapus) tampil sebagai ikon saja; arahkan kursor untuk melihat namanya. NIK dan NKK ditampilkan berkelompok empat angka (mis. `3201 2345 6789 0123`) agar mudah dibaca; isinya tidak berubah.
+- **Tombol ikon & label isian** — hampir semua tombol tindakan kini berupa ikon saja; arahkan kursor (atau sentuh dan tahan) untuk melihat namanya, misalnya ikon corong untuk Filter dan ikon disket untuk Simpan. Nomor halaman, tombol pada kotak konfirmasi, dan tombol Masuk tetap berteks. Nama isian (DESA, TPS, dan sebagainya) tampil menempel di garis atas kotak isiannya.
 - **Kotak ketik pilihan** — semua kotak pilihan (desa, TPS, status, dan lain-lain) bisa **diketik untuk menyaring**, tidak perlu menggulir daftar panjang.
 
 ## 2.3 Mengatur konteks lebih dulu

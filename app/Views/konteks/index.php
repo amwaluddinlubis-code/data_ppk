@@ -25,7 +25,7 @@
                 <input type="date" name="tanggal" value="<?= esc($tanggal, 'attr') ?>" class="input input-bordered input-sm">
             </label>
             <div class="md:col-span-3">
-                <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> SIMPAN KONTEKS</button>
+                <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="SIMPAN KONTEKS" data-tip="SIMPAN KONTEKS"><i class="fas fa-save"></i></button>
             </div>
         </form>
     </div>
@@ -61,7 +61,7 @@
                 </label>
             </div>
             <div class="mt-3">
-                <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> SIMPAN TAMPILAN</button>
+                <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="SIMPAN TAMPILAN" data-tip="SIMPAN TAMPILAN"><i class="fas fa-save"></i></button>
             </div>
         </form>
     </div>

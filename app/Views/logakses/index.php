@@ -41,11 +41,11 @@
         </div>
         <div class="flex items-center gap-2 mt-4">
             <?php if ($halaman > 1) : ?>
-                <a href="<?= base_url('log-akses') . '?hal=' . ($halaman - 1) ?>" class="btn btn-sm">« Sebelumnya</a>
+                <a href="<?= base_url('log-akses') . '?hal=' . ($halaman - 1) ?>" class="btn btn-sm tooltip btn-square" aria-label="Halaman sebelumnya" data-tip="Halaman sebelumnya"><i class="fas fa-angle-left"></i></a>
             <?php endif; ?>
             <span class="text-sm">Halaman <?= $halaman ?> dari <?= $totalHal ?></span>
             <?php if ($halaman < $totalHal) : ?>
-                <a href="<?= base_url('log-akses') . '?hal=' . ($halaman + 1) ?>" class="btn btn-sm">Berikutnya »</a>
+                <a href="<?= base_url('log-akses') . '?hal=' . ($halaman + 1) ?>" class="btn btn-sm tooltip btn-square" aria-label="Halaman berikutnya" data-tip="Halaman berikutnya"><i class="fas fa-angle-right"></i></a>
             <?php endif; ?>
         </div>
     </div>

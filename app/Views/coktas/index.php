@@ -35,8 +35,8 @@
                 <span class="label"><span class="label-text font-semibold">CARI NAMA</span></span>
                 <input type="text" name="q" value="<?= esc($f['q']) ?>" class="input input-bordered input-sm w-48" placeholder="Nama pemilih">
             </label>
-            <button class="btn btn-primary btn-sm">Tampilkan</button>
-            <a class="btn btn-outline btn-sm" href="<?= base_url('coktas/cetak-rekap') ?>" target="_blank"><i class="fas fa-print"></i> Rekap</a>
+            <button class="btn btn-primary btn-sm tooltip btn-square" aria-label="Tampilkan" data-tip="Tampilkan"><i class="fas fa-eye"></i></button>
+            <a class="btn btn-outline btn-sm tooltip btn-square" href="<?= base_url('coktas/cetak-rekap') ?>" target="_blank" aria-label="Rekap" data-tip="Rekap"><i class="fas fa-print"></i></a>
         </form>
 
         <?php if ($filterSaya !== []) : ?>
@@ -55,7 +55,7 @@
             <input type="hidden" name="status" value="<?= esc($f['status']) ?>">
             <input type="hidden" name="q" value="<?= esc($f['q']) ?>">
             <input type="text" name="nama_filter" class="input input-bordered input-sm w-56" placeholder="Nama filter saat ini">
-            <button class="btn btn-ghost btn-sm"><i class="fas fa-bookmark"></i> Simpan filter</button>
+            <button class="btn btn-ghost btn-sm tooltip btn-square" aria-label="Simpan filter" data-tip="Simpan filter"><i class="fas fa-bookmark"></i></button>
         </form>
     </div>
 </div>
@@ -89,7 +89,7 @@
                                     <option value="tidak_ditemukan" <?= $r['hasil'] === 'tidak_ditemukan' ? 'selected' : '' ?>>Tidak ditemukan</option>
                                 </select>
                                 <input type="text" name="keterangan" value="<?= esc($r['keterangan'] ?? '') ?>" class="input input-bordered input-xs w-44" placeholder="Keterangan">
-                                <button class="btn btn-primary btn-xs">Simpan</button>
+                                <button class="btn btn-primary btn-xs tooltip btn-square" aria-label="Simpan" data-tip="Simpan"><i class="fas fa-save"></i></button>
                             </form>
                         </td>
                     </tr>

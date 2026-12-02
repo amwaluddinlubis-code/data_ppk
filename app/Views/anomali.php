@@ -49,12 +49,8 @@
                        hx-trigger="input changed delay:500ms">
             </label>
             <div class="flex gap-2">
-                <button type="button" class="btn btn-outline btn-sm" onclick="eksporAnomali('terselubung', 'csv', '')">
-                    <i class="fas fa-file-csv"></i> CSV
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="eksporAnomali('terselubung', 'xlsx', '')">
-                    <i class="fas fa-file-excel"></i> EXCEL
-                </button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('terselubung', 'csv', '')" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('terselubung', 'xlsx', '')" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
         <div id="wadah-terselubung">
@@ -85,12 +81,8 @@
                        hx-trigger="input changed delay:500ms" hx-include="#kategoriKk">
             </label>
             <div class="flex gap-2">
-                <button type="button" class="btn btn-outline btn-sm" onclick="eksporAnomali('kk', 'csv', document.getElementById('kategoriKk').value)">
-                    <i class="fas fa-file-csv"></i> CSV
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="eksporAnomali('kk', 'xlsx', document.getElementById('kategoriKk').value)">
-                    <i class="fas fa-file-excel"></i> EXCEL
-                </button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('kk', 'csv', document.getElementById('kategoriKk').value)" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('kk', 'xlsx', document.getElementById('kategoriKk').value)" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
         <div id="wadah-kk">
@@ -115,7 +107,7 @@
                     <span class="label"><span class="label-text font-semibold">TANGGAL ACUAN PEMUNGUTAN (ADMIN)</span></span>
                     <input type="date" name="tanggal" value="<?= esc($acuan, 'attr') ?>" class="input input-bordered input-sm" required>
                 </label>
-                <button type="submit" class="btn btn-sm btn-primary">Simpan Acuan</button>
+                <button type="submit" class="btn btn-sm btn-primary tooltip btn-square" aria-label="Simpan Acuan" data-tip="Simpan Acuan"><i class="fas fa-save"></i></button>
             </form>
         <?php endif ?>
         <div class="flex flex-wrap items-end gap-3 mb-3">
@@ -136,12 +128,8 @@
                        hx-trigger="input changed delay:500ms" hx-include="#kategoriUmur">
             </label>
             <div class="flex gap-2">
-                <button type="button" class="btn btn-outline btn-sm" onclick="eksporAnomali('umur', 'csv', document.getElementById('kategoriUmur').value)">
-                    <i class="fas fa-file-csv"></i> CSV
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="eksporAnomali('umur', 'xlsx', document.getElementById('kategoriUmur').value)">
-                    <i class="fas fa-file-excel"></i> EXCEL
-                </button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('umur', 'csv', document.getElementById('kategoriUmur').value)" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('umur', 'xlsx', document.getElementById('kategoriUmur').value)" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
         <div id="wadah-umur">

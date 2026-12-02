@@ -12,7 +12,7 @@
                 <select name="periode_id" class="select select-bordered select-sm w-64">
                     <?php foreach ($periodeList as $p) : ?><option value="<?= (int) $p['id'] ?>" <?= (int) $p['id'] === (int) $periodeAktif['id'] ? 'selected' : '' ?>><?= esc($p['nama']) ?> (<?= esc($p['status']) ?>)</option><?php endforeach ?>
                 </select></label>
-            <button class="btn btn-primary btn-sm">Buka Paket Uji Petik</button>
+            <button class="btn btn-primary btn-sm tooltip btn-square" aria-label="Buka Paket Uji Petik" data-tip="Buka Paket Uji Petik"><i class="fas fa-box-open"></i></button>
         </form>
     </div>
 </div>
@@ -35,7 +35,7 @@
                 <textarea name="uraian" required class="textarea textarea-bordered textarea-sm" rows="2"></textarea></label>
             <label class="form-control"><span class="label"><span class="label-text font-semibold">PENANGGUNG JAWAB</span></span>
                 <input type="text" name="penanggung_jawab" class="input input-bordered input-sm"></label>
-            <div><button class="btn btn-primary btn-sm">Simpan Saran</button></div>
+            <div><button class="btn btn-primary btn-sm tooltip btn-square" aria-label="Simpan Saran" data-tip="Simpan Saran"><i class="fas fa-save"></i></button></div>
         </form>
     </div>
 </div>
@@ -62,7 +62,7 @@
                                     <?php foreach (['baru', 'ditindaklanjuti', 'selesai'] as $st) : ?><option value="<?= $st ?>" <?= $s['status'] === $st ? 'selected' : '' ?>><?= $st ?></option><?php endforeach ?>
                                 </select>
                                 <input type="text" name="tindak_lanjut" value="<?= esc($s['tindak_lanjut'] ?? '') ?>" class="input input-bordered input-xs w-44" placeholder="Isi tindak lanjut">
-                                <button class="btn btn-primary btn-xs">Simpan</button>
+                                <button class="btn btn-primary btn-xs tooltip btn-square" aria-label="Simpan" data-tip="Simpan"><i class="fas fa-save"></i></button>
                             </form>
                         </td>
                     </tr>

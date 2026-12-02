@@ -45,26 +45,14 @@
                 </select>
             </label>
             <div class="flex flex-wrap gap-2">
-                <button type="button" class="btn btn-primary btn-sm" data-filter-apply
+                <button type="button" class="btn btn-primary btn-sm tooltip btn-square" data-filter-apply
                         hx-get="<?= base_url('pemilih/tabelAktif') ?>" hx-target="#wadah-tabel-aktif" hx-swap="innerHTML"
-                        hx-include="[name='desa'],[name='tps'],[name='lp'],[name='cari']">
-                    <i class="fas fa-filter"></i> FILTER
-                </button>
-                <button type="button" class="btn btn-ghost btn-sm" data-filter-reset>
-                    <i class="fas fa-undo"></i> RESET
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="printPdf()">
-                    <i class="fas fa-print"></i> CETAK DPS
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="eksporData('csv')">
-                    <i class="fas fa-file-csv"></i> EKSPOR CSV
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="eksporData('xlsx')">
-                    <i class="fas fa-file-excel"></i> EKSPOR EXCEL
-                </button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="printPdfFile()">
-                    <i class="fas fa-file-pdf"></i> PDF
-                </button>
+                        hx-include="[name='desa'],[name='tps'],[name='lp'],[name='cari']" aria-label="FILTER" data-tip="FILTER"><i class="fas fa-filter"></i></button>
+                <button type="button" class="btn btn-ghost btn-sm tooltip btn-square" data-filter-reset aria-label="RESET" data-tip="RESET"><i class="fas fa-undo"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="printPdf()" aria-label="CETAK DPS" data-tip="CETAK DPS"><i class="fas fa-print"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporData('csv')" aria-label="EKSPOR CSV" data-tip="EKSPOR CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporData('xlsx')" aria-label="EKSPOR EXCEL" data-tip="EKSPOR EXCEL"><i class="fas fa-file-excel"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="printPdfFile()" aria-label="PDF" data-tip="PDF"><i class="fas fa-file-pdf"></i></button>
             </div>
         </div>
 
