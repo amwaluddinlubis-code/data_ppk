@@ -57,7 +57,7 @@
                                 <?php if ($r['aksi'] === 'hapus' && $isAdmin) : ?>
                                     <form method="post" action="<?= base_url('riwayat/pulih/' . $r['id']) ?>" onsubmit="return mintaKonfirmasi(this, 'Pulihkan Baris', 'Pulihkan baris <?= esc($r['nama_tampil'], 'js') ?> ke data coklit?', 'Ya, Pulihkan', 'btn-warning');">
                                         <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-warning btn-xs tooltip btn-square" aria-label="PULIHKAN" data-tip="PULIHKAN"><i class="fas fa-undo"></i></button>
+                                        <button type="submit" class="btn btn-success btn-outline btn-xs tooltip btn-square" aria-label="PULIHKAN" data-tip="PULIHKAN"><i class="fas fa-undo"></i></button>
                                     </form>
                                 <?php endif; ?>
                             </td>

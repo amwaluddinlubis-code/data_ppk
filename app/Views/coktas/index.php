@@ -37,7 +37,7 @@
             </label>
             <div class="join">
                 <button class="btn btn-primary btn-sm tooltip btn-square join-item" aria-label="Tampilkan" data-tip="Tampilkan"><i class="fas fa-eye"></i></button>
-                <a class="btn btn-outline btn-sm tooltip btn-square join-item" href="<?= base_url('coktas/cetak-rekap') ?>" target="_blank" aria-label="Rekap" data-tip="Rekap"><i class="fas fa-print"></i></a>
+                <a class="btn btn-secondary btn-outline btn-sm tooltip btn-square join-item" href="<?= base_url('coktas/cetak-rekap') ?>" target="_blank" aria-label="Rekap" data-tip="Rekap"><i class="fas fa-print"></i></a>
             </div>
         </form>
 
@@ -57,7 +57,7 @@
             <input type="hidden" name="status" value="<?= esc($f['status']) ?>">
             <input type="hidden" name="q" value="<?= esc($f['q']) ?>">
             <input type="text" name="nama_filter" class="input input-bordered input-sm w-56" placeholder="Nama filter saat ini">
-            <button class="btn btn-ghost btn-sm tooltip btn-square" aria-label="Simpan filter" data-tip="Simpan filter"><i class="fas fa-bookmark"></i></button>
+            <button class="btn btn-accent btn-outline btn-sm tooltip btn-square" aria-label="Simpan filter" data-tip="Simpan filter"><i class="fas fa-bookmark"></i></button>
         </form>
     </div>
 </div>

@@ -6,7 +6,7 @@
         <div class="card-body p-4">
             <h2 class="card-title text-base"><i class="fas fa-file-export text-primary"></i> Ekspor Format Sidalih</h2>
             <p class="text-sm">Unduh daftar pemilih (cakupan wilayah Anda) sebagai CSV dengan judul kolom persis ekspor Sidalih — DPID, KETERANGAN, TEMPAT LAHIR, dan seterusnya — agar dapat disandingkan dengan berkas Sidalih atau diolah di spreadsheet.</p>
-            <a class="btn btn-primary btn-sm w-fit tooltip btn-square" href="<?= base_url('sidalih/ekspor') ?>" aria-label="UNDUH EKSPOR SIDALIH (CSV)" data-tip="UNDUH EKSPOR SIDALIH (CSV)"><i class="fas fa-download"></i></a>
+            <a class="btn btn-success btn-outline btn-sm w-fit tooltip btn-square" href="<?= base_url('sidalih/ekspor') ?>" aria-label="UNDUH EKSPOR SIDALIH (CSV)" data-tip="UNDUH EKSPOR SIDALIH (CSV)"><i class="fas fa-download"></i></a>
         </div>
     </div>
     <div class="card bg-base-100 shadow">
@@ -21,7 +21,7 @@
             <?php if ($jumlahTemp > 0) : ?>
                 <form method="post" action="<?= base_url('sidalih/bersihkan') ?>" class="mt-2">
                     <?= csrf_field() ?>
-                    <button type="submit" class="btn btn-ghost btn-xs tooltip btn-square" data-konfirmasi="Kosongkan hasil banding Sidalih?" aria-label="Kosongkan hasil banding" data-tip="Kosongkan hasil banding"><i class="fas fa-eraser"></i></button>
+                    <button type="submit" class="btn btn-error btn-outline btn-xs tooltip btn-square" data-konfirmasi="Kosongkan hasil banding Sidalih?" aria-label="Kosongkan hasil banding" data-tip="Kosongkan hasil banding"><i class="fas fa-eraser"></i></button>
                 </form>
             <?php endif; ?>
         </div>
@@ -55,7 +55,7 @@
                     <div class="stat-desc">Tidak ada pada berkas Sidalih</div>
                 </div>
             </div>
-            <a class="btn btn-outline btn-sm w-fit mt-3 tooltip btn-square" href="<?= base_url('sidalih/unduh-selisih') ?>" aria-label="UNDUH CSV SELISIH (NIK &amp; KEDUA SISI)" data-tip="UNDUH CSV SELISIH (NIK &amp; KEDUA SISI)"><i class="fas fa-download"></i></a>
+            <a class="btn btn-success btn-outline btn-sm w-fit mt-3 tooltip btn-square" href="<?= base_url('sidalih/unduh-selisih') ?>" aria-label="UNDUH CSV SELISIH (NIK &amp; KEDUA SISI)" data-tip="UNDUH CSV SELISIH (NIK &amp; KEDUA SISI)"><i class="fas fa-download"></i></a>
             <p class="text-xs opacity-60 mt-2">Catatan privasi: berkas selisih memuat NIK — perlakukan seperti data pemilih pada umumnya, jangan dibagikan ke pihak yang tidak berwenang.</p>
         </div>
     </div>

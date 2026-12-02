@@ -19,7 +19,7 @@
             </label>
             <div class="join mt-1">
                 <button type="submit" class="btn btn-primary tooltip join-item" aria-label="Simpan Kata Sandi" data-tip="Simpan Kata Sandi"><i class="fas fa-key"></i></button>
-                <a href="<?= base_url('/') ?>" class="btn btn-ghost tooltip join-item" aria-label="Batal" data-tip="Batal"><i class="fas fa-times"></i></a>
+                <a href="<?= base_url('/') ?>" class="btn btn-outline tooltip join-item" aria-label="Batal" data-tip="Batal"><i class="fas fa-times"></i></a>
             </div>
         </form>
     </div>

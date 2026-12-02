@@ -30,7 +30,7 @@
                 <?php else : ?>
                     <span class="badge badge-primary badge-outline">Desa cakupan: <?= esc($cakupan) ?></span>
                 <?php endif; ?>
-                <button type="submit" class="btn btn-outline btn-sm tooltip btn-square" aria-label="CARI" data-tip="CARI"><i class="fas fa-search"></i></button>
+                <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="CARI" data-tip="CARI"><i class="fas fa-search"></i></button>
             </form>
             <div class="ml-auto">
                 <a href="<?= base_url('coklit/tambah') ?>" class="btn btn-primary btn-sm tooltip btn-square" aria-label="TAMBAH PEMILIH" data-tip="TAMBAH PEMILIH"><i class="fas fa-plus"></i></a>
@@ -68,10 +68,10 @@
                             <td><?= esc($r['JENIS_KELAMIN']) ?></td>
                             <td class="text-right whitespace-nowrap">
                                 <div class="join">
-                                    <a href="<?= base_url('coklit/edit/' . $r['ID']) ?>" class="btn btn-ghost btn-xs join-item tooltip tooltip-left" data-tip="Ubah" aria-label="Ubah"><i class="fas fa-edit"></i></a>
+                                    <a href="<?= base_url('coklit/edit/' . $r['ID']) ?>" class="btn btn-info btn-outline btn-xs join-item tooltip tooltip-left" data-tip="Ubah" aria-label="Ubah"><i class="fas fa-edit"></i></a>
                                     <form method="post" action="<?= base_url('coklit/hapus/' . $r['ID']) ?>" class="join-item" onsubmit="return mintaKonfirmasi(this, 'Hapus Pemilih', 'Hapus baris <?= esc($r['NAMA'], 'js') ?>? Salinannya tetap tersimpan di Riwayat Perubahan dan bisa dipulihkan Admin.', 'Ya, Hapus', 'btn-error');">
                                         <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-ghost btn-xs tooltip tooltip-left" data-tip="Hapus" aria-label="Hapus"><i class="fas fa-trash"></i></button>
+                                        <button type="submit" class="btn btn-error btn-outline btn-xs tooltip tooltip-left" data-tip="Hapus" aria-label="Hapus"><i class="fas fa-trash"></i></button>
                                     </form>
                                 </div>
                             </td>

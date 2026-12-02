@@ -67,7 +67,7 @@
             </table>
         </div>
         <div class="mt-4">
-            <a href="<?= base_url('impor') ?>" class="btn btn-ghost btn-sm tooltip btn-square" aria-label="« Kembali ke Impor" data-tip="« Kembali ke Impor"><i class="fas fa-arrow-left"></i></a>
+            <a href="<?= base_url('impor') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="« Kembali ke Impor" data-tip="« Kembali ke Impor"><i class="fas fa-arrow-left"></i></a>
             <a href="<?= base_url('/') ?>" class="btn btn-primary btn-sm tooltip btn-square" aria-label="Lihat Hasil Coklit" data-tip="Lihat Hasil Coklit"><i class="fas fa-eye"></i></a>
         </div>
     </div>

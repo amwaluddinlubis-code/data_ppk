@@ -457,7 +457,12 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   dibangun ulang ke `public/assets/css/app.css`). Gugus tombol yang
   berdampingan (toolbar filter, pasangan ekspor, Simpan/Batal, aksi
   baris, formulir P/D) dibungkus sebagai satu grup `join`
-  (input-group) agar menyatu.
+  (input-group) agar menyatu. Warna tombol mengikuti peruntukan
+  dengan border seragam (outline): aksi utama `btn-primary` solid,
+  ekspor Excel/unduh `btn-success`, CSV/ubah `btn-info`, cetak &
+  formulir P/D `btn-secondary`, PDF/hapus `btn-error`, reset
+  `btn-warning`, simpan filter `btn-accent`, batal/kembali outline
+  netral; paginasi dan tombol navbar tidak berubah.
 - QA ulang menyeluruh setelah perubahan: sapuan 26 halaman + varian
   kecamatan aktif tanpa error, QA peran operator/Pemeriksa lulus,
   kedua tema (terang/gelap), mode rel, dan tampilan ponsel diperiksa

@@ -49,8 +49,8 @@
                 <span class="loading loading-spinner loading-xs"></span> Memuat…
             </span>
             <div class="join ml-auto">
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporGanda('csv')" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporGanda('xlsx')" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
+                <button type="button" class="btn btn-info btn-outline btn-sm tooltip btn-square join-item" onclick="eksporGanda('csv')" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-success btn-outline btn-sm tooltip btn-square join-item" onclick="eksporGanda('xlsx')" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
         <div id="wadah-ganda">
@@ -66,8 +66,8 @@
             <div class="text-sm font-bold">PERINGATAN: JENIS KELAMIN TIDAK COCOK DENGAN KODE NIK</div>
             <div class="badge badge-warning badge-lg"><?= number_format($jmlPeringatan, 0, ',', '.') ?> pemilih</div>
             <div class="join ml-auto">
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporPeringatan('csv')" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporPeringatan('xlsx')" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
+                <button type="button" class="btn btn-info btn-outline btn-sm tooltip btn-square join-item" onclick="eksporPeringatan('csv')" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-success btn-outline btn-sm tooltip btn-square join-item" onclick="eksporPeringatan('xlsx')" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
         <p class="text-xs opacity-70 mb-3">Jenis kelamin yang tercatat berbeda dengan kode pada NIK — pada NIK, perempuan dikodekan sebagai tanggal lahir ditambah 40. Ini <strong>hanya peringatan</strong>: perbedaan seperti ini sering berasal dari data Dukcapil dan belum tentu datanya salah. Gunakan sebagai bahan klarifikasi, dan jangan mengubah data hanya berdasarkan peringatan ini.</p>

@@ -49,7 +49,7 @@
                                         </form>
                                     </td>
                                     <td>
-                                        <a class="btn btn-outline btn-xs tooltip btn-square" target="_blank" href="<?= base_url('dptb/cetak-tanda-bukti?nik=' . urlencode($d['NIK'])) ?>" aria-label="Tanda Bukti" data-tip="Tanda Bukti"><i class="fas fa-id-card"></i></a>
+                                        <a class="btn btn-secondary btn-outline btn-xs tooltip btn-square" target="_blank" href="<?= base_url('dptb/cetak-tanda-bukti?nik=' . urlencode($d['NIK'])) ?>" aria-label="Tanda Bukti" data-tip="Tanda Bukti"><i class="fas fa-id-card"></i></a>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -76,9 +76,9 @@
                             <td class="text-xs"><?= esc($p['alasan']) ?></td>
                             <td>
                                 <div class="join">
-                                    <a class="btn btn-outline btn-xs tooltip btn-square join-item" target="_blank" href="<?= base_url('dptb/cetak-surat?id=' . (int) $p['id']) ?>" aria-label="P15 · Surat Pindah" data-tip="P15 · Surat Pindah"><i class="fas fa-file-lines"></i></a>
+                                    <a class="btn btn-secondary btn-outline btn-xs tooltip btn-square join-item" target="_blank" href="<?= base_url('dptb/cetak-surat?id=' . (int) $p['id']) ?>" aria-label="P15 · Surat Pindah" data-tip="P15 · Surat Pindah"><i class="fas fa-file-lines"></i></a>
                                     <?php if ($p['tujuan_kelurahan_id'] !== null) : ?>
-                                        <a class="btn btn-outline btn-xs tooltip btn-square join-item" target="_blank" href="<?= base_url('dptb/cetak-daftar-pindahan?kelurahan_id=' . (int) $p['tujuan_kelurahan_id'] . '&tps=' . (int) $p['tujuan_tps']) ?>" aria-label="P16 · Daftar TPS Tujuan" data-tip="P16 · Daftar TPS Tujuan"><i class="fas fa-file-lines"></i></a>
+                                        <a class="btn btn-secondary btn-outline btn-xs tooltip btn-square join-item" target="_blank" href="<?= base_url('dptb/cetak-daftar-pindahan?kelurahan_id=' . (int) $p['tujuan_kelurahan_id'] . '&tps=' . (int) $p['tujuan_tps']) ?>" aria-label="P16 · Daftar TPS Tujuan" data-tip="P16 · Daftar TPS Tujuan"><i class="fas fa-file-lines"></i></a>
                                     <?php endif; ?>
                                 </div>
                             </td>
@@ -86,7 +86,7 @@
                                 <form method="post" action="<?= base_url('dptb/hapus') ?>">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="id" value="<?= (int) $p['id'] ?>">
-                                    <button type="submit" class="btn btn-ghost btn-xs tooltip tooltip-left" data-tip="Hapus" aria-label="Hapus" data-konfirmasi="Hapus pengajuan pindah memilih <?= esc($p['nama'], 'attr') ?>?"><i class="fas fa-trash"></i></button>
+                                    <button type="submit" class="btn btn-error btn-outline btn-xs tooltip tooltip-left" data-tip="Hapus" aria-label="Hapus" data-konfirmasi="Hapus pengajuan pindah memilih <?= esc($p['nama'], 'attr') ?>?"><i class="fas fa-trash"></i></button>
                                 </form>
                             </td>
                         </tr>
@@ -111,11 +111,11 @@
                 <span class="label"><span class="label-text font-semibold">TPS</span></span>
                 <input type="number" name="tps" min="1" class="input input-bordered input-sm w-24">
             </label>
-            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='pps'" aria-label="P17 · Rekap Pindahan PPS" data-tip="P17 · Rekap Pindahan PPS"><i class="fas fa-print"></i></button>
+            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-secondary btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='pps'" aria-label="P17 · Rekap Pindahan PPS" data-tip="P17 · Rekap Pindahan PPS"><i class="fas fa-print"></i></button>
             <button type="submit" formaction="<?= base_url('dptb/cetak-daftar-hadir-dpk') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="Daftar Hadir DPK per TPS" data-tip="Daftar Hadir DPK per TPS"><i class="fas fa-print"></i></button>
             <input type="hidden" name="jenjang" value="kabko">
-            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='ppk'" aria-label="P17 · Rekap PPK" data-tip="P17 · Rekap PPK"><i class="fas fa-print"></i></button>
-            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='kabko'" aria-label="P17 · Rekap KabKo" data-tip="P17 · Rekap KabKo"><i class="fas fa-print"></i></button>
+            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-secondary btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='ppk'" aria-label="P17 · Rekap PPK" data-tip="P17 · Rekap PPK"><i class="fas fa-print"></i></button>
+            <button type="submit" formaction="<?= base_url('dptb/cetak-rekap-pindahan') ?>" class="btn btn-secondary btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='kabko'" aria-label="P17 · Rekap KabKo" data-tip="P17 · Rekap KabKo"><i class="fas fa-print"></i></button>
         </form>
     </div>
 </div>
@@ -170,7 +170,7 @@
                                 <form method="post" action="<?= base_url('dptb/loksus/hapus') ?>">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
-                                    <button type="submit" class="btn btn-ghost btn-xs tooltip tooltip-left" data-tip="Hapus" aria-label="Hapus" data-konfirmasi="Hapus lokasi khusus <?= esc($l['nama_lokasi'], 'attr') ?>?"><i class="fas fa-trash"></i></button>
+                                    <button type="submit" class="btn btn-error btn-outline btn-xs tooltip tooltip-left" data-tip="Hapus" aria-label="Hapus" data-konfirmasi="Hapus lokasi khusus <?= esc($l['nama_lokasi'], 'attr') ?>?"><i class="fas fa-trash"></i></button>
                                 </form>
                             </td>
                         </tr>

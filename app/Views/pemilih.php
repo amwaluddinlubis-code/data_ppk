@@ -56,9 +56,9 @@
                 <button type="button" class="btn btn-primary btn-sm tooltip btn-square join-item" data-filter-apply
                         hx-get="<?= base_url('pemilih/tabelPindah') ?>" hx-target="#wadah-tabel-pindah" hx-swap="innerHTML"
                         hx-include="[name='desa'],[name='tps'],[name='lp'],[name='stat'],[name='cari']" aria-label="FILTER" data-tip="FILTER"><i class="fas fa-filter"></i></button>
-                <button type="button" class="btn btn-ghost btn-sm tooltip btn-square join-item" data-filter-reset aria-label="RESET" data-tip="RESET"><i class="fas fa-undo"></i></button>
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporData('csv')" aria-label="EKSPOR CSV" data-tip="EKSPOR CSV"><i class="fas fa-file-csv"></i></button>
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporData('xlsx')" aria-label="EKSPOR EXCEL" data-tip="EKSPOR EXCEL"><i class="fas fa-file-excel"></i></button>
+                <button type="button" class="btn btn-warning btn-outline btn-sm tooltip btn-square join-item" data-filter-reset aria-label="RESET" data-tip="RESET"><i class="fas fa-undo"></i></button>
+                <button type="button" class="btn btn-info btn-outline btn-sm tooltip btn-square join-item" onclick="eksporData('csv')" aria-label="EKSPOR CSV" data-tip="EKSPOR CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-success btn-outline btn-sm tooltip btn-square join-item" onclick="eksporData('xlsx')" aria-label="EKSPOR EXCEL" data-tip="EKSPOR EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
 

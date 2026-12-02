@@ -77,7 +77,7 @@
                     <span class="label"><span class="label-text font-semibold">BERKAS</span></span>
                     <input type="file" name="berkas_tms8" accept=".csv,.xlsx,.xls" class="file-input file-input-bordered file-input-sm w-full" required>
                 </label>
-                <button type="submit" class="btn btn-secondary btn-sm tooltip btn-square" aria-label="IMPOR KETERANGAN" data-tip="IMPOR KETERANGAN"><i class="fas fa-upload"></i></button>
+                <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="IMPOR KETERANGAN" data-tip="IMPOR KETERANGAN"><i class="fas fa-upload"></i></button>
             </form>
         </div>
     </div>

@@ -46,7 +46,7 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
             </div>
         </div>
         <?php if (session()->get('pengguna_peran') === 'admin') : ?>
-            <a href="<?= base_url('konteks') ?>" class="btn btn-sm border-white/30 bg-white/15 text-white hover:bg-white/25 tooltip btn-square" aria-label="Ubah konteks" data-tip="Ubah konteks"><i class="fas fa-pen"></i></a>
+            <a href="<?= base_url('konteks') ?>" class="btn btn-info btn-outline btn-sm border-white/30 bg-white/15 text-white hover:bg-white/25 tooltip btn-square" aria-label="Ubah konteks" data-tip="Ubah konteks"><i class="fas fa-pen"></i></a>
         <?php endif; ?>
     </div>
 </div>
@@ -174,7 +174,7 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
                 <div class="font-semibold text-sm">
                     Rincian per <?= $perKecamatan ? 'Kecamatan' : 'Desa' ?>
                 </div>
-                <button type="button" class="btn btn-ghost btn-xs tooltip btn-square" @click="terbuka = !terbuka" :data-tip="terbuka ? 'Sembunyikan' : 'Tampilkan'" :aria-label="terbuka ? 'Sembunyikan' : 'Tampilkan'">
+                <button type="button" class="btn btn-outline btn-xs tooltip btn-square" @click="terbuka = !terbuka" :data-tip="terbuka ? 'Sembunyikan' : 'Tampilkan'" :aria-label="terbuka ? 'Sembunyikan' : 'Tampilkan'">
                     <i class="fas" :class="terbuka ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
                 </button>
             </div>
@@ -301,7 +301,7 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
                         hx-get="<?= base_url('dashboard/tabelPemilih') ?>"
                         hx-target="#wadah-hasil-coklit" hx-swap="innerHTML"
                         hx-include="[name='desa'],[name='tps'],[name='tms'],[name='lp']" aria-label="FILTER" data-tip="FILTER"><i class="fas fa-filter"></i></button>
-                <button type="button" class="btn btn-ghost btn-sm tooltip btn-square join-item" data-filter-reset aria-label="RESET" data-tip="RESET"><i class="fas fa-undo"></i></button>
+                <button type="button" class="btn btn-warning btn-outline btn-sm tooltip btn-square join-item" data-filter-reset aria-label="RESET" data-tip="RESET"><i class="fas fa-undo"></i></button>
             </div>
         </div>
 

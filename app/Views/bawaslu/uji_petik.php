@@ -7,7 +7,7 @@
         <h2 class="card-title text-base"><i class="fas fa-search text-primary"></i> Paket Uji Petik Bawaslu — <?= esc($periode['nama'] ?? '') ?></h2>
         <p class="text-sm">Agregat data hidup saat ini dan daftar perubahan pada periode terpilih. NIK selalu tersamar. Unduh CSV paket ini tercatat pada log ekspor.</p>
         <div class="mt-2 join">
-            <a class="btn btn-primary btn-sm tooltip btn-square join-item" href="<?= base_url('bawaslu/uji-petik.csv?periode_id=' . (int) $periode['id']) ?>" aria-label="Unduh CSV" data-tip="Unduh CSV"><i class="fas fa-download"></i></a>
+            <a class="btn btn-success btn-outline btn-sm tooltip btn-square join-item" href="<?= base_url('bawaslu/uji-petik.csv?periode_id=' . (int) $periode['id']) ?>" aria-label="Unduh CSV" data-tip="Unduh CSV"><i class="fas fa-download"></i></a>
             <a class="btn btn-outline btn-sm tooltip btn-square join-item" href="<?= base_url('bawaslu') ?>" aria-label="Kembali" data-tip="Kembali"><i class="fas fa-arrow-left"></i></a>
         </div>
         <h3 class="font-bold text-sm mt-4 mb-2">Agregat per Desa/Kelurahan</h3>
