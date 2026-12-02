@@ -73,38 +73,54 @@ class Dashboard extends BaseController
             if ($periode === []) {
                 return $kosong;
             }
-            $db = db_connect();
-            $q = $db->table('riwayat_perubahan')
-                ->select('aksi, data_lama, data_baru')
-                ->where('periode_id', (int) $periode['id'])->where('tabel', 'mhc');
-            $kelId = \App\Libraries\Wilayah::kelurahanIdPengguna();
-            $kecId = \App\Libraries\Wilayah::kecEfektifId();
-            if ($kelId !== null) {
-                $q->where('kelurahan_id', $kelId);
-            } elseif ($kecId !== null) {
-                $q->where('kecamatan_id', $kecId);
-            }
-            $hasil = ['nama' => (string) $periode['nama'], 'baru' => 0, 'tms' => 0, 'ubah' => 0];
-            foreach ($q->get()->getResultArray() as $r) {
-                if ($r['aksi'] === 'tambah') {
-                    $hasil['baru']++;
-                } elseif ($r['aksi'] === 'ubah') {
-                    $lama = json_decode((string) $r['data_lama'], true) ?? [];
-                    $baru = json_decode((string) $r['data_baru'], true) ?? [];
-                    $msLama = \App\Libraries\Keterangan::isMs((string) ($lama['KET'] ?? ''));
-                    $msBaru = \App\Libraries\Keterangan::isMs((string) ($baru['KET'] ?? ''));
-                    if ($msLama && ! $msBaru) {
-                        $hasil['tms']++;
-                    } else {
-                        $hasil['ubah']++;
-                    }
-                }
-            }
 
-            return $hasil;
+            // Hitungan hanya berubah bila data berubah — cache per
+            // periode (versi data & cakupan ikut kunci cache).
+            return $this->ambilCacheAnalisis(
+                'ringkasan_pdpb_' . (int) $periode['id'],
+                fn () => $this->hitungRingkasanPdpb($periode)
+            );
         } catch (\Throwable) {
             return $kosong;
         }
+    }
+
+    /**
+     * @param array<string, mixed> $periode
+     *
+     * @return array{nama: string, baru: int, tms: int, ubah: int}
+     */
+    private function hitungRingkasanPdpb(array $periode): array
+    {
+        $db = db_connect();
+        $q = $db->table('riwayat_perubahan')
+            ->select('aksi, data_lama, data_baru')
+            ->where('periode_id', (int) $periode['id'])->where('tabel', 'mhc');
+        $kelId = \App\Libraries\Wilayah::kelurahanIdPengguna();
+        $kecId = \App\Libraries\Wilayah::kecEfektifId();
+        if ($kelId !== null) {
+            $q->where('kelurahan_id', $kelId);
+        } elseif ($kecId !== null) {
+            $q->where('kecamatan_id', $kecId);
+        }
+        $hasil = ['nama' => (string) $periode['nama'], 'baru' => 0, 'tms' => 0, 'ubah' => 0];
+        foreach ($q->get()->getResultArray() as $r) {
+            if ($r['aksi'] === 'tambah') {
+                $hasil['baru']++;
+            } elseif ($r['aksi'] === 'ubah') {
+                $lama = json_decode((string) $r['data_lama'], true) ?? [];
+                $baru = json_decode((string) $r['data_baru'], true) ?? [];
+                $msLama = \App\Libraries\Keterangan::isMs((string) ($lama['KET'] ?? ''));
+                $msBaru = \App\Libraries\Keterangan::isMs((string) ($baru['KET'] ?? ''));
+                if ($msLama && ! $msBaru) {
+                    $hasil['tms']++;
+                } else {
+                    $hasil['ubah']++;
+                }
+            }
+        }
+
+        return $hasil;
     }
 
     private function hitungStatistikDasbor(): array

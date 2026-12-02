@@ -20,15 +20,35 @@ class Laporan extends BaseController
         $desaUser = $this->desaPengguna();
 
         // Pilihan desa: nilai "KEC::DESA" agar unik lintas kecamatan.
+        // Satu query JOIN untuk semua kecamatan (sebelumnya satu
+        // query daftarDesa() per kecamatan).
         $daftarPilihan = [];
         $kecUntukDaftar = $kecEfektif !== null ? [$kecEfektif] : $this->daftarKecamatan();
-        foreach ($kecUntukDaftar as $namaKec) {
-            foreach ($this->daftarDesa($namaKec) as $namaDesa) {
+        if ($desaUser !== null) {
+            // Pengguna desa (PPS): hanya desanya sendiri, sama
+            // seperti jalan pintas daftarDesa() sebelumnya.
+            foreach ($kecUntukDaftar as $namaKec) {
                 $daftarPilihan[] = [
-                    'nilai' => $namaKec . '::' . $namaDesa,
-                    'label' => $kecEfektif !== null ? $namaDesa : $namaDesa . ' — ' . ucwords(strtolower($namaKec)),
+                    'nilai' => $namaKec . '::' . $desaUser,
+                    'label' => $kecEfektif !== null ? $desaUser : $desaUser . ' — ' . ucwords(strtolower($namaKec)),
                     'kec'   => $namaKec,
-                    'desa'  => $namaDesa,
+                    'desa'  => $desaUser,
+                ];
+            }
+        } elseif ($kecUntukDaftar !== []) {
+            $barisDesa = $db->table('kelurahan')
+                ->select('kecamatan.nama AS kec, kelurahan.nama AS desa')
+                ->join('kecamatan', 'kecamatan.id = kelurahan.kecamatan_id')
+                ->whereIn('kecamatan.nama', $kecUntukDaftar)
+                ->orderBy('kecamatan.nama', 'ASC')
+                ->orderBy('kelurahan.nama', 'ASC')
+                ->get()->getResultArray();
+            foreach ($barisDesa as $r) {
+                $daftarPilihan[] = [
+                    'nilai' => $r['kec'] . '::' . $r['desa'],
+                    'label' => $kecEfektif !== null ? $r['desa'] : $r['desa'] . ' — ' . ucwords(strtolower((string) $r['kec'])),
+                    'kec'   => $r['kec'],
+                    'desa'  => $r['desa'],
                 ];
             }
         }

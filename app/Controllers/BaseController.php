@@ -209,6 +209,17 @@ abstract class BaseController extends Controller
      */
     protected function daftarTpsDari(string $desa, string $sumber): array
     {
+        // Daftar TPS hanya berubah bila data berubah — cache per
+        // sumber + desa (cakupan & versi data ikut kunci cache).
+        return $this->ambilCacheAnalisis(
+            'daftar_tps_' . $sumber . '_' . md5($desa),
+            fn () => $this->hitungDaftarTps($desa, $sumber)
+        );
+    }
+
+    /** @return list<string> */
+    private function hitungDaftarTps(string $desa, string $sumber): array
+    {
         $db = db_connect();
 
         // Halaman daftar memakai view yang berbeda-beda; TPS harus
@@ -272,8 +283,15 @@ abstract class BaseController extends Controller
      */
     protected function halamanTabel($builder, int $halaman, int $perHal): array
     {
-        $perHal   = max(1, $perHal);
-        $total    = $builder->countAllResults(false);
+        $perHal = max(1, $perHal);
+        // Total baris untuk saringan yang sama hanya berubah bila
+        // data berubah: cache COUNT berkunci SQL terkompilasi
+        // (termasuk nilai saringan) + versi data + cakupan.
+        $kunciSql = $builder->getCompiledSelect(false);
+        $total    = (int) $this->ambilCacheAnalisis(
+            'hitung_tabel_' . md5($kunciSql),
+            static fn () => $builder->countAllResults(false)
+        );
         $totalHal = max(1, (int) ceil($total / $perHal));
         $halaman  = min(max(1, $halaman), $totalHal);
         $rows     = $builder->get($perHal, ($halaman - 1) * $perHal)->getResultArray();

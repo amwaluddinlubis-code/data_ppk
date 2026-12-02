@@ -111,9 +111,17 @@ class Coklit extends BaseController
             $builder->where('mhc.kelurahan_id', $kelId ?? -1);
         }
         if ($q !== '') {
-            $builder->groupStart()
-                ->like('mhc.NIK', $q)->orLike('mhc.NAMA', $q)->orLike('mhc.NKK', $q)
-                ->groupEnd();
+            // Kata angka dicocokkan sebagai awalan NIK/NKK agar
+            // indeks terpakai (pola Pencarian global).
+            if (ctype_digit($q) && strlen($q) >= 6) {
+                $builder->groupStart()
+                    ->like('mhc.NIK', $q, 'after')->orLike('mhc.NKK', $q, 'after')
+                    ->groupEnd();
+            } else {
+                $builder->groupStart()
+                    ->like('mhc.NIK', $q)->orLike('mhc.NAMA', $q)->orLike('mhc.NKK', $q)
+                    ->groupEnd();
+            }
         }
 
         $total    = $builder->countAllResults(false);

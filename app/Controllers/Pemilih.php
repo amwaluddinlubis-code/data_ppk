@@ -105,6 +105,31 @@ class Pemilih extends BaseController
         if ($cari === '') {
             return;
         }
+        // Kata angka (NIK/NKK, minimal 6 digit) dicocokkan sebagai
+        // AWALAN pada kolom NIK/NKK saja agar indeks terpakai —
+        // pola yang sama dengan Pencarian global. Nama orang tidak
+        // memuat rangkaian angka seperti itu.
+        if (ctype_digit($cari) && strlen($cari) >= 6) {
+            $kolomAngka = array_values(array_filter(
+                $kolom,
+                static fn ($k) => in_array(strtoupper((string) $k), ['NIK', 'NKK'], true)
+            ));
+            if ($kolomAngka !== []) {
+                $builder->groupStart();
+                $pertama = true;
+                foreach ($kolomAngka as $k) {
+                    if ($pertama) {
+                        $builder->like($k, $cari, 'after');
+                        $pertama = false;
+                    } else {
+                        $builder->orLike($k, $cari, 'after');
+                    }
+                }
+                $builder->groupEnd();
+
+                return;
+            }
+        }
         $builder->groupStart();
         $pertama = true;
         foreach ($kolom as $k) {

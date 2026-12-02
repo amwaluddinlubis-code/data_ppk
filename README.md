@@ -481,6 +481,18 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   memenuhi syarat (KET 0/U/B); baris TMS yang sudah terselesaikan
   tidak lagi dihitung sebagai residu. Kunci cache analisis diganti
   (`*_ms`) agar hasil lama tidak terpakai.
+- **Optimasi performance (audit 2 Des 2026)** — pencarian angka di
+  halaman daftar pemilih & Coklit kini memakai awalan NIK/NKK
+  (indeks terpakai, pola Pencarian global); migrasi
+  `OptimasiViewPemilih` menyelaraskan view `pemilih_active` ke
+  `KET IN ('0','U','B')` dan mengganti dua subquery per baris pada
+  `pemilihbaru2` dengan satu LEFT JOIN; COUNT paginasi tabel HTMX,
+  daftar TPS per halaman, dan ringkasan PDPB dasbor kini memakai
+  cache analisis berversi data; pilihan desa di Laporan diambil
+  dengan satu query JOIN (bukan satu query per kecamatan); berkas
+  DataTables (JS+CSS) yang sudah tak terpakai sejak konversi HTMX
+  dikosongkan (aman di-`git rm`). Di mesin pengguna: `git pull` +
+  `php spark migrate`.
 - QA ulang menyeluruh setelah perubahan: sapuan 26 halaman + varian
   kecamatan aktif tanpa error, QA peran operator/Pemeriksa lulus,
   kedua tema (terang/gelap), mode rel, dan tampilan ponsel diperiksa
