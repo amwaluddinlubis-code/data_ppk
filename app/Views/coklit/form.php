@@ -191,24 +191,31 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
 <script>
 // Select berjenjang: pilihan DESA mengikuti KECAMATAN yang dipilih
 // (hanya pada tampilan seluruh kabupaten, saat kedua select tampil).
+// Opsi DESA dibangun ulang per kecamatan — bukan disembunyikan —
+// karena select ditingkatkan menjadi combobox oleh layout yang
+// membangun daftarnya dari opsi yang ada di DOM.
 (function () {
     var selKec = document.getElementById('pilih-kec');
     var selDesa = document.getElementById('pilih-desa');
     if (!selKec || !selDesa) return;
+    var semuaOpsi = Array.prototype.map.call(selDesa.options, function (op) {
+        return { value: op.value, text: op.textContent, kec: op.dataset.kec || '' };
+    });
+    if (!semuaOpsi.some(function (o) { return o.kec; })) return;
     function saringDesa() {
         var kec = selKec.value;
-        var terpilihTampak = false;
-        var pertamaTampak = null;
-        Array.prototype.forEach.call(selDesa.options, function (opsi) {
-            var cocok = !opsi.dataset.kec || opsi.dataset.kec === kec;
-            opsi.hidden = !cocok;
-            opsi.disabled = !cocok;
-            if (cocok) {
-                if (pertamaTampak === null) pertamaTampak = opsi;
-                if (opsi.selected) terpilihTampak = true;
-            }
+        var terpilih = selDesa.value;
+        var cocok = semuaOpsi.filter(function (o) { return o.kec === kec; });
+        selDesa.innerHTML = '';
+        cocok.forEach(function (o) {
+            var op = document.createElement('option');
+            op.value = o.value;
+            op.textContent = o.text;
+            op.dataset.kec = o.kec;
+            selDesa.appendChild(op);
         });
-        if (!terpilihTampak && pertamaTampak) pertamaTampak.selected = true;
+        var masihAda = cocok.some(function (o) { return o.value === terpilih; });
+        selDesa.value = masihAda ? terpilih : (cocok.length ? cocok[0].value : '');
     }
     selKec.addEventListener('change', saringDesa);
     saringDesa();
