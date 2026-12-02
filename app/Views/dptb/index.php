@@ -75,10 +75,12 @@
                             <td><?= $p['tujuan_desa'] !== null ? esc($p['tujuan_desa']) . ', ' . esc($p['tujuan_kecamatan'] ?? '') . ' · TPS ' . (int) $p['tujuan_tps'] : esc($p['tujuan_teks'] ?? '') ?></td>
                             <td class="text-xs"><?= esc($p['alasan']) ?></td>
                             <td>
-                                <a class="btn btn-outline btn-xs tooltip btn-square" target="_blank" href="<?= base_url('dptb/cetak-surat?id=' . (int) $p['id']) ?>" aria-label="P15 · Surat Pindah" data-tip="P15 · Surat Pindah"><i class="fas fa-file-lines"></i></a>
-                                <?php if ($p['tujuan_kelurahan_id'] !== null) : ?>
-                                    <a class="btn btn-outline btn-xs tooltip btn-square" target="_blank" href="<?= base_url('dptb/cetak-daftar-pindahan?kelurahan_id=' . (int) $p['tujuan_kelurahan_id'] . '&tps=' . (int) $p['tujuan_tps']) ?>" aria-label="P16 · Daftar TPS Tujuan" data-tip="P16 · Daftar TPS Tujuan"><i class="fas fa-file-lines"></i></a>
-                                <?php endif; ?>
+                                <div class="join">
+                                    <a class="btn btn-outline btn-xs tooltip btn-square join-item" target="_blank" href="<?= base_url('dptb/cetak-surat?id=' . (int) $p['id']) ?>" aria-label="P15 · Surat Pindah" data-tip="P15 · Surat Pindah"><i class="fas fa-file-lines"></i></a>
+                                    <?php if ($p['tujuan_kelurahan_id'] !== null) : ?>
+                                        <a class="btn btn-outline btn-xs tooltip btn-square join-item" target="_blank" href="<?= base_url('dptb/cetak-daftar-pindahan?kelurahan_id=' . (int) $p['tujuan_kelurahan_id'] . '&tps=' . (int) $p['tujuan_tps']) ?>" aria-label="P16 · Daftar TPS Tujuan" data-tip="P16 · Daftar TPS Tujuan"><i class="fas fa-file-lines"></i></a>
+                                    <?php endif; ?>
+                                </div>
                             </td>
                             <td>
                                 <form method="post" action="<?= base_url('dptb/hapus') ?>">

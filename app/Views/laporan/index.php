@@ -109,8 +109,10 @@
                                 <td class="text-right"><?= number_format((int) $r['tersaring'], 0, ',', '.') ?></td>
                                 <td class="text-right"><?= number_format((int) $r['pindah'], 0, ',', '.') ?></td>
                                 <td class="print:hidden whitespace-nowrap">
-                                    <a href="<?= base_url('pemilih/ms') . '?desa=' . urlencode($desaDipilih) . '&tps=' . urlencode($r['TPS']) ?>" target="_blank" class="btn btn-ghost btn-xs tooltip btn-square" aria-label="HTML" data-tip="HTML"><i class="fas fa-file-code"></i></a>
-                                    <a href="<?= base_url('pemilih/ms-pdf') . '?desa=' . urlencode($desaDipilih) . '&tps=' . urlencode($r['TPS']) ?>" target="_blank" class="btn btn-secondary btn-xs tooltip btn-square" aria-label="PDF" data-tip="PDF"><i class="fas fa-file-pdf"></i></a>
+                                    <div class="join">
+                                        <a href="<?= base_url('pemilih/ms') . '?desa=' . urlencode($desaDipilih) . '&tps=' . urlencode($r['TPS']) ?>" target="_blank" class="btn btn-ghost btn-xs tooltip btn-square join-item" aria-label="HTML" data-tip="HTML"><i class="fas fa-file-code"></i></a>
+                                        <a href="<?= base_url('pemilih/ms-pdf') . '?desa=' . urlencode($desaDipilih) . '&tps=' . urlencode($r['TPS']) ?>" target="_blank" class="btn btn-secondary btn-xs tooltip btn-square join-item" aria-label="PDF" data-tip="PDF"><i class="fas fa-file-pdf"></i></a>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>

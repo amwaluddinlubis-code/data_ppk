@@ -90,14 +90,16 @@
                                 <?php endif; ?>
                             </td>
                             <td class="whitespace-nowrap">
-                                <form method="post" action="<?= base_url('pengguna/' . $p['id'] . '/aktif') ?>" class="inline">
-                                    <?= csrf_field() ?>
-                                    <button type="submit" class="btn btn-xs btn-ghost tooltip btn-square" aria-label="<?= (int) $p['aktif'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>" data-tip="<?= (int) $p['aktif'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>"><i class="fas <?= (int) $p['aktif'] === 1 ? 'fa-user-slash' : 'fa-user-check' ?>"></i></button>
-                                </form>
-                                <form method="post" action="<?= base_url('pengguna/' . $p['id'] . '/reset-sandi') ?>" class="inline" onsubmit="return mintaKonfirmasi(this, 'Reset Kata Sandi', 'Buat kata sandi sementara baru untuk <?= esc($p['username'], 'js') ?>? Sandi lama langsung tidak berlaku. Sandi baru hanya tampil satu kali sesudah reset.', 'Ya, Reset Sandi', 'btn-warning');">
-                                    <?= csrf_field() ?>
-                                    <button type="submit" class="btn btn-xs btn-ghost tooltip btn-square" aria-label="Reset Sandi" data-tip="Reset Sandi"><i class="fas fa-key"></i></button>
-                                </form>
+                                <div class="join">
+                                    <form method="post" action="<?= base_url('pengguna/' . $p['id'] . '/aktif') ?>" class="join-item">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="btn btn-xs btn-ghost tooltip btn-square" aria-label="<?= (int) $p['aktif'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>" data-tip="<?= (int) $p['aktif'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>"><i class="fas <?= (int) $p['aktif'] === 1 ? 'fa-user-slash' : 'fa-user-check' ?>"></i></button>
+                                    </form>
+                                    <form method="post" action="<?= base_url('pengguna/' . $p['id'] . '/reset-sandi') ?>" class="join-item" onsubmit="return mintaKonfirmasi(this, 'Reset Kata Sandi', 'Buat kata sandi sementara baru untuk <?= esc($p['username'], 'js') ?>? Sandi lama langsung tidak berlaku. Sandi baru hanya tampil satu kali sesudah reset.', 'Ya, Reset Sandi', 'btn-warning');">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="btn btn-xs btn-ghost tooltip btn-square" aria-label="Reset Sandi" data-tip="Reset Sandi"><i class="fas fa-key"></i></button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                         <?php endforeach; ?>

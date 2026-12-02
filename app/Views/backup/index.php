@@ -21,7 +21,7 @@
         </div>
         <form method="post" action="<?= base_url('backup/buat') ?>">
             <?= csrf_field() ?>
-            <button type="submit" class="btn btn-warning btn-sm tooltip btn-square" onclick="return confirm('Buat cadangan basis data sekarang?');" aria-label="BUAT &amp;amp; UNDUH CADANGAN" data-tip="BUAT &amp;amp; UNDUH CADANGAN"><i class="fas fa-download"></i></button>
+            <button type="submit" class="btn btn-warning btn-sm tooltip btn-square" onclick="return confirm('Buat cadangan basis data sekarang?');" aria-label="BUAT &amp; UNDUH CADANGAN" data-tip="BUAT &amp; UNDUH CADANGAN"><i class="fas fa-download"></i></button>
         </form>
         <p class="text-xs opacity-60 mt-3">
             Pemulihan: impor berkas .sql ini lewat phpMyAdmin / klien MySQL ke basis data tujuan,

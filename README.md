@@ -454,7 +454,10 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   halaman, tombol modal konfirmasi, dan tombol Masuk tetap berteks),
   dan label input duduk di garis border atas input/select/textarea
   (CSS `.form-control:has(...)` di `tools/tailwind/input.css`,
-  dibangun ulang ke `public/assets/css/app.css`).
+  dibangun ulang ke `public/assets/css/app.css`). Gugus tombol yang
+  berdampingan (toolbar filter, pasangan ekspor, Simpan/Batal, aksi
+  baris, formulir P/D) dibungkus sebagai satu grup `join`
+  (input-group) agar menyatu.
 - QA ulang menyeluruh setelah perubahan: sapuan 26 halaman + varian
   kecamatan aktif tanpa error, QA peran operator/Pemeriksa lulus,
   kedua tema (terang/gelap), mode rel, dan tampilan ponsel diperiksa

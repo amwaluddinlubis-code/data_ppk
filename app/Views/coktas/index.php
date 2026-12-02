@@ -35,8 +35,10 @@
                 <span class="label"><span class="label-text font-semibold">CARI NAMA</span></span>
                 <input type="text" name="q" value="<?= esc($f['q']) ?>" class="input input-bordered input-sm w-48" placeholder="Nama pemilih">
             </label>
-            <button class="btn btn-primary btn-sm tooltip btn-square" aria-label="Tampilkan" data-tip="Tampilkan"><i class="fas fa-eye"></i></button>
-            <a class="btn btn-outline btn-sm tooltip btn-square" href="<?= base_url('coktas/cetak-rekap') ?>" target="_blank" aria-label="Rekap" data-tip="Rekap"><i class="fas fa-print"></i></a>
+            <div class="join">
+                <button class="btn btn-primary btn-sm tooltip btn-square join-item" aria-label="Tampilkan" data-tip="Tampilkan"><i class="fas fa-eye"></i></button>
+                <a class="btn btn-outline btn-sm tooltip btn-square join-item" href="<?= base_url('coktas/cetak-rekap') ?>" target="_blank" aria-label="Rekap" data-tip="Rekap"><i class="fas fa-print"></i></a>
+            </div>
         </form>
 
         <?php if ($filterSaya !== []) : ?>

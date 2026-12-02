@@ -22,7 +22,7 @@ $fmt = static fn ($n) => number_format((int) $n, 0, ',', '.');
                     </form>
                     <form method="post" action="<?= base_url('pdpb/tutup') ?>" onsubmit="return confirm('Tutup periode ini? Arsip rekap akan dibekukan dan periode baru dibuka.')">
                         <?= csrf_field() ?>
-                        <button type="submit" class="btn btn-warning btn-sm tooltip btn-square" aria-label="Tutup Periode &amp;amp; Arsipkan" data-tip="Tutup Periode &amp;amp; Arsipkan"><i class="fas fa-lock"></i></button>
+                        <button type="submit" class="btn btn-warning btn-sm tooltip btn-square" aria-label="Tutup Periode &amp; Arsipkan" data-tip="Tutup Periode &amp; Arsipkan"><i class="fas fa-lock"></i></button>
                     </form>
                 </div>
             <?php endif; ?>
@@ -105,12 +105,12 @@ $fmt = static fn ($n) => number_format((int) $n, 0, ',', '.');
                         <?php endforeach; ?>
                     </select>
                 </label>
-                <div class="flex flex-wrap gap-2 w-full mt-1">
-                    <button type="submit" formaction="<?= base_url('pdpb/cetak') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="D1 · Daftar Pemilih-PDPB" data-tip="D1 · Daftar Pemilih-PDPB"><i class="fas fa-print"></i></button>
-                    <button type="submit" formaction="<?= base_url('pdpb/cetak-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="D2 · Daftar Perubahan" data-tip="D2 · Daftar Perubahan"><i class="fas fa-print"></i></button>
-                    <button type="submit" formaction="<?= base_url('pdpb/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="D4 · Rekap Perubahan Kabko" data-tip="D4 · Rekap Perubahan Kabko"><i class="fas fa-print"></i></button>
-                    <button type="submit" formaction="<?= base_url('pdpb/cetak-rekap') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="D3 · Rekap Kabko-PDPB" data-tip="D3 · Rekap Kabko-PDPB"><i class="fas fa-print"></i></button>
-                    <button type="submit" formaction="<?= base_url('pdpb/cetak-tanggapan') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="D6 · Tanggapan Masyarakat" data-tip="D6 · Tanggapan Masyarakat"><i class="fas fa-print"></i></button>
+                <div class="join flex-wrap w-full mt-1">
+                    <button type="submit" formaction="<?= base_url('pdpb/cetak') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="D1 · Daftar Pemilih-PDPB" data-tip="D1 · Daftar Pemilih-PDPB"><i class="fas fa-print"></i></button>
+                    <button type="submit" formaction="<?= base_url('pdpb/cetak-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="D2 · Daftar Perubahan" data-tip="D2 · Daftar Perubahan"><i class="fas fa-print"></i></button>
+                    <button type="submit" formaction="<?= base_url('pdpb/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="D4 · Rekap Perubahan Kabko" data-tip="D4 · Rekap Perubahan Kabko"><i class="fas fa-print"></i></button>
+                    <button type="submit" formaction="<?= base_url('pdpb/cetak-rekap') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="D3 · Rekap Kabko-PDPB" data-tip="D3 · Rekap Kabko-PDPB"><i class="fas fa-print"></i></button>
+                    <button type="submit" formaction="<?= base_url('pdpb/cetak-tanggapan') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="D6 · Tanggapan Masyarakat" data-tip="D6 · Tanggapan Masyarakat"><i class="fas fa-print"></i></button>
                 </div>
                 <p class="text-xs opacity-60">D1/D2/D6 memerlukan pilihan desa; D3/D4 mengikuti cakupan wilayah Anda. Periode arsip mencetak angka beku saat pleno.</p>
             </form>

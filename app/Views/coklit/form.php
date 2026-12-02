@@ -159,9 +159,9 @@ $tglLahirInput = (string) ($lamaInput['TGL_LAHIR_INPUT']
             </div>
             <p class="text-xs opacity-60 mt-2">Dokumen bukti mengikuti PKPU PDPB Pasal 17 ayat (4): perubahan data pemilih dibuktikan dokumen administrasi kependudukan atau dokumen pendukung lain yang sah. Tercatat di Riwayat Perubahan dan Rekap PDPB periode berjalan.</p>
 
-            <div class="flex gap-2 mt-5">
-                <button type="submit" class="btn btn-primary btn-sm tooltip btn-square" aria-label="SIMPAN" data-tip="SIMPAN"><i class="fas fa-save"></i></button>
-                <a href="<?= base_url('coklit') ?>" class="btn btn-ghost btn-sm tooltip btn-square" aria-label="BATAL" data-tip="BATAL"><i class="fas fa-times"></i></a>
+            <div class="join mt-5">
+                <button type="submit" class="btn btn-primary btn-sm tooltip btn-square join-item" aria-label="SIMPAN" data-tip="SIMPAN"><i class="fas fa-save"></i></button>
+                <a href="<?= base_url('coklit') ?>" class="btn btn-ghost btn-sm tooltip btn-square join-item" aria-label="BATAL" data-tip="BATAL"><i class="fas fa-times"></i></a>
             </div>
             <p class="text-xs opacity-60 mt-3">Setiap penyimpanan tercatat di Riwayat Perubahan beserta nama penggunanya.</p>
         </form>

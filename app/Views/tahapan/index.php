@@ -131,15 +131,15 @@ $judulPanjang = ['dps' => 'Daftar Pemilih Sementara', 'dpshp' => 'Daftar Pemilih
                 <span class="label"><span class="label-text font-semibold">TPS (UNTUK DAFTAR)</span></span>
                 <input type="number" name="tps" min="1" class="input input-bordered input-sm w-24" placeholder="No TPS">
             </label>
-            <div class="flex flex-wrap gap-2 w-full mt-1">
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-daftar') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="P1 · Daftar Pemilih per TPS" data-tip="P1 · Daftar Pemilih per TPS"><i class="fas fa-print"></i></button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="P5 · Daftar Perubahan per Desa" data-tip="P5 · Daftar Perubahan per Desa"><i class="fas fa-print"></i></button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-laporan-coklit') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="P3 · Laporan Hasil Coklit" data-tip="P3 · Laporan Hasil Coklit"><i class="fas fa-print"></i></button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-potensial') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="P2 · Daftar Potensial per TPS" data-tip="P2 · Daftar Potensial per TPS"><i class="fas fa-print"></i></button>
+            <div class="join flex-wrap w-full mt-1">
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-daftar') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="P1 · Daftar Pemilih per TPS" data-tip="P1 · Daftar Pemilih per TPS"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="P5 · Daftar Perubahan per Desa" data-tip="P5 · Daftar Perubahan per Desa"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-laporan-coklit') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="P3 · Laporan Hasil Coklit" data-tip="P3 · Laporan Hasil Coklit"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-potensial') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="P2 · Daftar Potensial per TPS" data-tip="P2 · Daftar Potensial per TPS"><i class="fas fa-print"></i></button>
             </div>
-            <div class="flex flex-wrap gap-2 w-full">
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='pps'" aria-label="P6 · Rekap Perubahan PPS" data-tip="P6 · Rekap Perubahan PPS"><i class="fas fa-print"></i></button>
-                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='pps'" aria-label="BA PPS" data-tip="BA PPS"><i class="fas fa-file-lines"></i></button>
+            <div class="join flex-wrap w-full">
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="this.form.querySelector('[name=jenjang]').value='pps'" aria-label="P6 · Rekap Perubahan PPS" data-tip="P6 · Rekap Perubahan PPS"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="this.form.querySelector('[name=jenjang]').value='pps'" aria-label="BA PPS" data-tip="BA PPS"><i class="fas fa-file-lines"></i></button>
             </div>
             <input type="hidden" name="jenjang" value="kabko">
             <p class="text-xs opacity-60">Rekap perubahan & BA jenjang PPK/KabKo memakai pilihan kecamatan di bawah dan tahap terpilih. P1 tahap berjalan dicetak sebagai pratinjau dari data hidup; sesudah ditetapkan, dari potret beku.</p>
@@ -171,13 +171,13 @@ $judulPanjang = ['dps' => 'Daftar Pemilih Sementara', 'dpshp' => 'Daftar Pemilih
                     <?php endforeach; ?>
                 </select>
             </label>
-            <div class="flex flex-wrap gap-2">
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='ppk'" aria-label="P10 · Rekap Perubahan PPK" data-tip="P10 · Rekap Perubahan PPK"><i class="fas fa-print"></i></button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='kabko'" aria-label="P11 · Rekap Perubahan KabKo" data-tip="P11 · Rekap Perubahan KabKo"><i class="fas fa-print"></i></button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-kabko') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="P13 · Rekap KabKo" data-tip="P13 · Rekap KabKo"><i class="fas fa-print"></i></button>
-                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-tps') ?>" class="btn btn-outline btn-sm tooltip btn-square" aria-label="Rekap Pleno per TPS" data-tip="Rekap Pleno per TPS"><i class="fas fa-print"></i></button>
-                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='ppk'" aria-label="BA PPK" data-tip="BA PPK"><i class="fas fa-file-lines"></i></button>
-                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm tooltip btn-square" onclick="this.form.querySelector('[name=jenjang]').value='kabko'" aria-label="P14 · BA Kabupaten" data-tip="P14 · BA Kabupaten"><i class="fas fa-file-lines"></i></button>
+            <div class="join flex-wrap">
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="this.form.querySelector('[name=jenjang]').value='ppk'" aria-label="P10 · Rekap Perubahan PPK" data-tip="P10 · Rekap Perubahan PPK"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-perubahan') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="this.form.querySelector('[name=jenjang]').value='kabko'" aria-label="P11 · Rekap Perubahan KabKo" data-tip="P11 · Rekap Perubahan KabKo"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-kabko') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="P13 · Rekap KabKo" data-tip="P13 · Rekap KabKo"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/cetak-rekap-tps') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" aria-label="Rekap Pleno per TPS" data-tip="Rekap Pleno per TPS"><i class="fas fa-print"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="this.form.querySelector('[name=jenjang]').value='ppk'" aria-label="BA PPK" data-tip="BA PPK"><i class="fas fa-file-lines"></i></button>
+                <button type="submit" formaction="<?= base_url('tahapan/ba') ?>" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="this.form.querySelector('[name=jenjang]').value='kabko'" aria-label="P14 · BA Kabupaten" data-tip="P14 · BA Kabupaten"><i class="fas fa-file-lines"></i></button>
             </div>
             <input type="hidden" name="jenjang" value="kabko">
         </form>

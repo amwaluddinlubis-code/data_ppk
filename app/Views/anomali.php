@@ -48,9 +48,9 @@
                        hx-get="<?= base_url('anomali/tabelTerselubung') ?>" hx-target="#wadah-terselubung" hx-swap="innerHTML"
                        hx-trigger="input changed delay:500ms">
             </label>
-            <div class="flex gap-2">
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('terselubung', 'csv', '')" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('terselubung', 'xlsx', '')" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
+            <div class="join">
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporAnomali('terselubung', 'csv', '')" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporAnomali('terselubung', 'xlsx', '')" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
         <div id="wadah-terselubung">
@@ -80,9 +80,9 @@
                        hx-get="<?= base_url('anomali/tabelKk') ?>" hx-target="#wadah-kk" hx-swap="innerHTML"
                        hx-trigger="input changed delay:500ms" hx-include="#kategoriKk">
             </label>
-            <div class="flex gap-2">
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('kk', 'csv', document.getElementById('kategoriKk').value)" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('kk', 'xlsx', document.getElementById('kategoriKk').value)" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
+            <div class="join">
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporAnomali('kk', 'csv', document.getElementById('kategoriKk').value)" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporAnomali('kk', 'xlsx', document.getElementById('kategoriKk').value)" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
         <div id="wadah-kk">
@@ -127,9 +127,9 @@
                        hx-get="<?= base_url('anomali/tabelUmur') ?>" hx-target="#wadah-umur" hx-swap="innerHTML"
                        hx-trigger="input changed delay:500ms" hx-include="#kategoriUmur">
             </label>
-            <div class="flex gap-2">
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('umur', 'csv', document.getElementById('kategoriUmur').value)" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
-                <button type="button" class="btn btn-outline btn-sm tooltip btn-square" onclick="eksporAnomali('umur', 'xlsx', document.getElementById('kategoriUmur').value)" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
+            <div class="join">
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporAnomali('umur', 'csv', document.getElementById('kategoriUmur').value)" aria-label="CSV" data-tip="CSV"><i class="fas fa-file-csv"></i></button>
+                <button type="button" class="btn btn-outline btn-sm tooltip btn-square join-item" onclick="eksporAnomali('umur', 'xlsx', document.getElementById('kategoriUmur').value)" aria-label="EXCEL" data-tip="EXCEL"><i class="fas fa-file-excel"></i></button>
             </div>
         </div>
         <div id="wadah-umur">
