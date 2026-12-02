@@ -123,19 +123,32 @@ function salinSandiReset(tombol) {
     }
 }
 // Saring pilihan desa mengikuti kecamatan cakupan yang dipilih.
+// Opsi dibangun ulang per kecamatan — bukan disembunyikan — karena
+// select ditingkatkan menjadi combobox oleh layout yang membangun
+// daftarnya dari opsi yang ada di DOM.
 (function () {
     var kec = document.getElementById('pilih-kecamatan');
     var desa = document.getElementById('pilih-desa');
     if (!kec || !desa) return;
+    var semuaOpsi = Array.prototype.map.call(desa.options, function (o) {
+        return { value: o.value, text: o.textContent, kec: o.dataset.kec || '' };
+    });
     function saring() {
         var k = kec.value;
-        Array.prototype.forEach.call(desa.options, function (o) {
-            if (!o.dataset.kec) return;
-            o.hidden = k !== '' && o.dataset.kec !== k;
+        var terpilih = desa.value;
+        var cocok = semuaOpsi.filter(function (o) {
+            return !o.kec || k === '' || o.kec === k;
         });
-        if (desa.selectedOptions.length && desa.selectedOptions[0].hidden) {
-            desa.value = '';
-        }
+        desa.innerHTML = '';
+        cocok.forEach(function (o) {
+            var op = document.createElement('option');
+            op.value = o.value;
+            op.textContent = o.text;
+            if (o.kec) op.dataset.kec = o.kec;
+            desa.appendChild(op);
+        });
+        var masihAda = cocok.some(function (o) { return o.value === terpilih; });
+        desa.value = masihAda ? terpilih : '';
     }
     kec.addEventListener('change', saring);
     saring();

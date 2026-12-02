@@ -499,7 +499,10 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   pengguna harus memastikan sendiri). Opsi desa membawa
   `data-kec` dari peta `petaDesaPerKecamatan()`; penyaringan di
   sisi klien, validasi server (desa harus berada di kecamatan
-  tujuan) tidak berubah.
+  tujuan) tidak berubah. Pola yang sama diterapkan pada form
+  Kelola Pengguna (kecamatan cakupan → desa PPS): opsi desa
+  dibangun ulang per kecamatan karena combobox layout membangun
+  daftarnya dari opsi DOM (penyembunyian opsi tidak terbaca).
 - QA ulang menyeluruh setelah perubahan: sapuan 26 halaman + varian
   kecamatan aktif tanpa error, QA peran operator/Pemeriksa lulus,
   kedua tema (terang/gelap), mode rel, dan tampilan ponsel diperiksa
