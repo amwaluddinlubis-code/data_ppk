@@ -119,6 +119,11 @@ if ($bebasWilayah) {
                     <i class="fas fa-bars text-lg"></i>
                 </label>
             </div>
+            <div class="flex-none hidden lg:block">
+                <button type="button" id="tombol-rel-navbar" class="btn btn-ghost btn-square" title="Lipat/bentangkan menu samping" aria-label="Lipat/bentangkan menu samping">
+                    <i class="fas fa-angles-left text-lg" id="ikon-rel-navbar"></i>
+                </button>
+            </div>
             <div class="flex-1 min-w-0 flex flex-col justify-center overflow-hidden">
                 <div class="w-full overflow-hidden font-bold text-sm sm:text-base md:text-lg leading-tight truncate"><?= esc($title_page) ?></div>
                 <div class="hidden sm:block w-full overflow-hidden text-xs opacity-70 leading-tight truncate">
@@ -391,24 +396,28 @@ $.ajaxSetup({
 })();
 </script>
 <script>
-// Mode rel ikon sidebar (desktop): tombol di kaki sidebar, pilihan
-// tersimpan per peramban; mengklik ikon grup saat terlipat membentangkannya.
+// Mode rel ikon sidebar (desktop): tombol di navbar dan di kaki
+// sidebar, pilihan tersimpan per peramban; mengklik ikon grup saat
+// terlipat membentangkannya.
 (function () {
     var tombol = document.getElementById('tombol-rel');
     var ikon = document.getElementById('ikon-rel');
+    var tombolNavbar = document.getElementById('tombol-rel-navbar');
+    var ikonNavbar = document.getElementById('ikon-rel-navbar');
     function segarkan() {
         var rel = document.documentElement.classList.contains('rel-samping');
         if (ikon) ikon.className = rel ? 'fas fa-angles-right' : 'fas fa-angles-left';
+        if (ikonNavbar) ikonNavbar.className = rel ? 'fas fa-angles-right text-lg' : 'fas fa-angles-left text-lg';
         if (tombol) tombol.querySelector('span').textContent = rel ? 'Bentangkan' : 'Lipat menu';
     }
-    segarkan();
-    if (tombol) {
-        tombol.addEventListener('click', function () {
-            var rel = document.documentElement.classList.toggle('rel-samping');
-            try { localStorage.setItem('samping-rel', rel ? '1' : '0'); } catch (e) {}
-            segarkan();
-        });
+    function alihkan() {
+        var rel = document.documentElement.classList.toggle('rel-samping');
+        try { localStorage.setItem('samping-rel', rel ? '1' : '0'); } catch (e) {}
+        segarkan();
     }
+    segarkan();
+    if (tombol) tombol.addEventListener('click', alihkan);
+    if (tombolNavbar) tombolNavbar.addEventListener('click', alihkan);
     document.querySelectorAll('#nav-samping .collapse-title').forEach(function (el) {
         el.addEventListener('click', function () {
             if (document.documentElement.classList.contains('rel-samping')) {

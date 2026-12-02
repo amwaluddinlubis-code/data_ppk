@@ -426,7 +426,8 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   pengguna. Pembaca pengaturan kini terpusat di
   `App\Libraries\Pengaturan` (+ tes unit).
 - **Cangkang aplikasi** — menu samping kini bisa dilipat menjadi
-  **rel ikon** di layar lebar (tombol "Lipat menu", pilihan tersimpan
+  **rel ikon** di layar lebar (tombol "Lipat menu" di kaki menu
+  samping dan tombol panah di bilah atas, pilihan tersimpan
   per peramban), menu aktif beraksen garis emas, bilah atas memuat
   lencana konteks penyelenggaraan aktif, dan pemberitahuan (flash)
   berikon.

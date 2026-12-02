@@ -96,7 +96,7 @@ Setelah masuk, layar terbagi menjadi:
 - **Cakupan wilayah** — tulisan di bawah nama pengguna menunjukkan wilayah yang sedang Anda lihat (seluruh kabupaten, satu kecamatan, atau satu desa).
 - **Kotak pencarian cepat (atas)** — ketik nama, NIK, atau NKK dari halaman mana pun untuk melompat ke pemilih yang dicari.
 - **Tombol tema** — ikon bulan/matahari untuk beralih tampilan terang dan gelap.
-- **Tombol "Lipat menu"** — di kaki menu samping (layar lebar): melipat menu menjadi rel ikon agar ruang tabel lebih luas; klik ikon kelompok menu untuk membentangkannya lagi. Pilihan tersimpan di peramban.
+- **Tombol "Lipat menu"** — di kaki menu samping dan tombol panah di bilah atas (layar lebar): melipat menu menjadi rel ikon agar ruang tabel lebih luas; klik tombol yang sama atau ikon kelompok menu untuk membentangkannya lagi. Pilihan tersimpan di peramban.
 - **Lencana kode keterangan (KET)** — pada tabel, kode keterangan tampil sebagai lencana berwarna: **hijau** untuk pemilih MS (kode 0 dan U), **biru** untuk pemilih baru (B), **merah** untuk TMS (kode 1–7), dan **kuning** untuk kode 8. Arahkan kursor ke lencana untuk melihat nama lengkap keterangannya.
 - **Kotak ketik pilihan** — semua kotak pilihan (desa, TPS, status, dan lain-lain) bisa **diketik untuk menyaring**, tidak perlu menggulir daftar panjang.
 
