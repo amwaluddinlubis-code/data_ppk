@@ -29,7 +29,7 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
     <div class="pointer-events-none absolute -right-2 -top-8 h-24 w-24 rounded-full border-[9px] border-amber-300/25"></div>
     <div class="relative flex flex-wrap items-center gap-4">
         <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] opacity-80">
+            <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] opacity-90">
                 <i class="fas fa-flag"></i> Konteks penyelenggaraan aktif
             </div>
             <div class="mt-1.5 text-xl md:text-2xl font-bold leading-tight"><?= esc($konteksNama) ?></div>
@@ -60,14 +60,14 @@ $tglPungut = \App\Libraries\Konteks::tanggalPemungutan();
             <div class="card-body p-4">
                 <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
-                        <div class="text-[11px] font-semibold uppercase tracking-wide opacity-60 leading-snug min-h-8"><?= esc($k['label']) ?></div>
+                        <div class="text-[11px] font-semibold uppercase tracking-wide opacity-75 leading-snug min-h-8"><?= esc($k['label']) ?></div>
                         <div class="text-3xl font-extrabold tracking-tight leading-tight"><?= $fmt($k['nilai']) ?></div>
                     </div>
                     <div class="kpi-ikon rounded-xl w-10 h-10 shrink-0 flex items-center justify-center">
                         <i class="fas <?= $k['ikon'] ?>"></i>
                     </div>
                 </div>
-                <div class="mt-1.5 text-[11px] opacity-55"><?= esc($k['kaki']) ?></div>
+                <div class="mt-1.5 text-[11px] opacity-70"><?= esc($k['kaki']) ?></div>
             </div>
         </div>
     <?php endforeach; ?>

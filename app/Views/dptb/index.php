@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -24,7 +25,7 @@
                             <?php foreach ($ditemukan as $d) : ?>
                                 <tr>
                                     <td class="font-semibold"><?= esc($d['NAMA']) ?></td>
-                                    <td><?= esc($d['NIK']) ?></td>
+                                    <td><?= esc(kelompokAngka($d['NIK'])) ?></td>
                                     <td><?= esc($d['desa']) ?>, <?= esc($d['kecamatan']) ?></td>
                                     <td><?= (int) $d['TPS'] ?></td>
                                     <td>
@@ -69,7 +70,7 @@
                 <tbody>
                     <?php foreach ($daftar as $p) : ?>
                         <tr>
-                            <td class="font-semibold"><?= esc($p['nama']) ?><br><span class="text-xs opacity-60"><?= esc($p['nik']) ?></span></td>
+                            <td class="font-semibold"><?= esc($p['nama']) ?><br><span class="text-xs opacity-60"><?= esc(kelompokAngka($p['nik'])) ?></span></td>
                             <td><?= esc($p['asal_desa']) ?> · TPS <?= (int) $p['asal_tps'] ?></td>
                             <td><?= $p['tujuan_desa'] !== null ? esc($p['tujuan_desa']) . ', ' . esc($p['tujuan_kecamatan'] ?? '') . ' · TPS ' . (int) $p['tujuan_tps'] : esc($p['tujuan_teks'] ?? '') ?></td>
                             <td class="text-xs"><?= esc($p['alasan']) ?></td>
@@ -83,7 +84,7 @@
                                 <form method="post" action="<?= base_url('dptb/hapus') ?>">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="id" value="<?= (int) $p['id'] ?>">
-                                    <button type="submit" class="btn btn-error btn-xs" data-konfirmasi="Hapus pengajuan pindah memilih <?= esc($p['nama'], 'attr') ?>?">HAPUS</button>
+                                    <button type="submit" class="btn btn-ghost btn-xs tooltip tooltip-left" data-tip="Hapus" aria-label="Hapus" data-konfirmasi="Hapus pengajuan pindah memilih <?= esc($p['nama'], 'attr') ?>?"><i class="fas fa-trash"></i></button>
                                 </form>
                             </td>
                         </tr>
@@ -167,7 +168,7 @@
                                 <form method="post" action="<?= base_url('dptb/loksus/hapus') ?>">
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
-                                    <button type="submit" class="btn btn-error btn-xs" data-konfirmasi="Hapus lokasi khusus <?= esc($l['nama_lokasi'], 'attr') ?>?">HAPUS</button>
+                                    <button type="submit" class="btn btn-ghost btn-xs tooltip tooltip-left" data-tip="Hapus" aria-label="Hapus" data-konfirmasi="Hapus lokasi khusus <?= esc($l['nama_lokasi'], 'attr') ?>?"><i class="fas fa-trash"></i></button>
                                 </form>
                             </td>
                         </tr>

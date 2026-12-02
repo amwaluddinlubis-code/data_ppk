@@ -20,3 +20,20 @@ function judulUrut(string $label, string $kunci, string $urut, string $arah, str
         . '" hx-target="' . esc($target, 'attr') . '" hx-swap="innerHTML">'
         . esc($label) . $panah . '</button>';
 }
+
+/**
+ * Tampilkan NIK/NKK berkelompok 4-4-4-4 agar mudah dipindai.
+ *
+ * Hanya untuk tampilan; data tidak berubah. Nilai yang bukan digit
+ * murni (mis. tersamarkan untuk peran Pemeriksa) dikembalikan apa
+ * adanya agar penyamaran tidak rusak.
+ */
+function kelompokAngka(?string $nilai): string
+{
+    $nilai = (string) $nilai;
+    if ($nilai === '' || ! ctype_digit($nilai) || strlen($nilai) <= 4) {
+        return $nilai;
+    }
+
+    return implode(' ', str_split($nilai, 4));
+}

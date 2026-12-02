@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -37,7 +38,7 @@
                 <?php foreach ($perubahan as $p) : ?>
                     <tr><td class="text-xs whitespace-nowrap"><?= esc(date('d-m-Y H:i', strtotime((string) $p['created_at']))) ?></td>
                         <td><?= esc($p['jenis']) ?></td>
-                        <td class="font-mono text-xs"><?= esc($p['nik']) ?></td>
+                        <td class="font-mono text-xs"><?= esc(kelompokAngka($p['nik'])) ?></td>
                         <td class="text-xs"><?= esc($p['dokumen_jenis'] ?? '') ?></td>
                         <td class="text-xs"><?= esc($p['keterangan'] ?? '') ?></td>
                         <td class="text-xs"><?= esc($p['username'] ?? '') ?></td></tr>

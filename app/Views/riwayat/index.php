@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -48,7 +49,7 @@
                         <tr>
                             <td class="whitespace-nowrap"><?= esc($r['created_at']) ?></td>
                             <td><span class="badge <?= $warna[$r['aksi']] ?? 'badge-ghost' ?> badge-sm"><?= strtoupper(esc($r['aksi'])) ?></span></td>
-                            <td class="font-mono text-xs"><?= esc($r['nik']) ?></td>
+                            <td class="font-mono text-xs"><?= esc(kelompokAngka($r['nik'])) ?></td>
                             <td><?= esc($r['nama_tampil']) ?></td>
                             <td><?= esc($r['desa_tampil']) ?></td>
                             <td><?= esc($r['pengguna_username']) ?></td>

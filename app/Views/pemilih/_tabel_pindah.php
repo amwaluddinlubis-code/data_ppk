@@ -30,7 +30,7 @@ $paginasi = ['urlTabel' => $urlTabel, 'target' => $target, 'saring' => $saring, 
                        // punya TPS tujuan) — sesuai catatan di halaman. ?>
                 <tr class="<?= empty($r['MSDESA']) ? 'bg-error/10' : '' ?>">
                     <td><?= $awal + $i ?></td>
-                    <td class="font-mono text-xs"><?= esc($r['NIK']) ?></td>
+                    <td class="font-mono text-xs"><?= esc(kelompokAngka($r['NIK'])) ?></td>
                     <td><?= esc($r['NAMA']) ?></td>
                     <td><?= esc($r['DESA']) ?></td>
                     <td><?= esc($r['TPS']) ?></td>

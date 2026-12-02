@@ -30,8 +30,8 @@ $paginasi = ['urlTabel' => $urlTabel, 'target' => $target, 'saring' => $saring, 
                     <td><?= $awal + $i ?></td>
                     <td><?= esc($r['DESA']) ?></td>
                     <td><?= esc($r['TPS']) ?></td>
-                    <td class="font-mono text-xs"><?= esc($r['NKK']) ?></td>
-                    <td class="font-mono text-xs"><?= esc($r['NIK']) ?></td>
+                    <td class="font-mono text-xs"><?= esc(kelompokAngka($r['NKK'])) ?></td>
+                    <td class="font-mono text-xs"><?= esc(kelompokAngka($r['NIK'])) ?></td>
                     <td><?= esc($r['NAMA']) ?></td>
                     <td><?= esc($r['TGLLHR']) ?></td>
                     <td><?= esc($r['JK']) ?></td>

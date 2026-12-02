@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -29,10 +30,10 @@
                 <?php else : ?>
                     <span class="badge badge-primary badge-outline">Desa cakupan: <?= esc($cakupan) ?></span>
                 <?php endif; ?>
-                <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-search"></i> CARI</button>
+                <button type="submit" class="btn btn-outline btn-sm"><i class="fas fa-search"></i> CARI</button>
             </form>
             <div class="ml-auto">
-                <a href="<?= base_url('coklit/tambah') ?>" class="btn btn-success btn-sm"><i class="fas fa-plus"></i> TAMBAH PEMILIH</a>
+                <a href="<?= base_url('coklit/tambah') ?>" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> TAMBAH PEMILIH</a>
             </div>
         </div>
 
@@ -58,19 +59,21 @@
                     <?php endif; ?>
                     <?php foreach ($rows as $r) : ?>
                         <tr>
-                            <td class="font-mono text-xs"><?= esc($r['NIK']) ?></td>
-                            <td class="font-mono text-xs"><?= esc($r['NKK']) ?></td>
+                            <td class="font-mono text-xs"><?= esc(kelompokAngka($r['NIK'])) ?></td>
+                            <td class="font-mono text-xs"><?= esc(kelompokAngka($r['NKK'])) ?></td>
                             <td><?= esc($r['NAMA']) ?></td>
                             <td><?= esc($r['DESA']) ?></td>
                             <td><?= esc($r['TPS']) ?></td>
                             <td><?= \App\Libraries\Keterangan::lencana((string) $r['KET']) ?></td>
                             <td><?= esc($r['JENIS_KELAMIN']) ?></td>
                             <td class="text-right whitespace-nowrap">
-                                <a href="<?= base_url('coklit/edit/' . $r['ID']) ?>" class="btn btn-primary btn-xs"><i class="fas fa-edit"></i> UBAH</a>
-                                <form method="post" action="<?= base_url('coklit/hapus/' . $r['ID']) ?>" class="inline" onsubmit="return mintaKonfirmasi(this, 'Hapus Pemilih', 'Hapus baris <?= esc($r['NAMA'], 'js') ?>? Salinannya tetap tersimpan di Riwayat Perubahan dan bisa dipulihkan Admin.', 'Ya, Hapus', 'btn-error');">
-                                    <?= csrf_field() ?>
-                                    <button type="submit" class="btn btn-error btn-xs"><i class="fas fa-trash"></i> HAPUS</button>
-                                </form>
+                                <div class="join">
+                                    <a href="<?= base_url('coklit/edit/' . $r['ID']) ?>" class="btn btn-ghost btn-xs join-item tooltip tooltip-left" data-tip="Ubah" aria-label="Ubah"><i class="fas fa-edit"></i></a>
+                                    <form method="post" action="<?= base_url('coklit/hapus/' . $r['ID']) ?>" class="join-item" onsubmit="return mintaKonfirmasi(this, 'Hapus Pemilih', 'Hapus baris <?= esc($r['NAMA'], 'js') ?>? Salinannya tetap tersimpan di Riwayat Perubahan dan bisa dipulihkan Admin.', 'Ya, Hapus', 'btn-error');">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="btn btn-ghost btn-xs tooltip tooltip-left" data-tip="Hapus" aria-label="Hapus"><i class="fas fa-trash"></i></button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>

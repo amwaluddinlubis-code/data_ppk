@@ -440,6 +440,15 @@ Skrip ini mencatat keluaran proses ke `hasil_impor.txt` dan meneruskan kode kelu
   `App\Libraries\Keterangan::lencana()`: hijau MS (0, U), biru baru
   (B), merah TMS (1–7), kuning kode 8; nama lengkap pada atribut
   judul. Tes unit bertambah menjadi **32 tes / 94 asersi** (hijau).
+- **Perbaikan UX tabel & tombol** — header tabel lengket tidak lagi
+  menimpa baris pertama saat digulir (`border-collapse: separate` +
+  latar pekat); aksi baris pada tabel Coklit/DPTb menjadi grup ikon
+  saja dengan label tooltip (merah hanya di modal konfirmasi);
+  hierarki tombol diseragamkan (satu primer per area, RESET ghost);
+  kontras header tabel dan label kecil dinaikkan; NIK/NKK tampil
+  berkelompok 4-4-4-4 lewat `kelompokAngka()` (tampilan saja, nilai
+  tersamarkan tidak berubah). Tes unit bertambah menjadi
+  **35 tes / 101 asersi** (hijau).
 - QA ulang menyeluruh setelah perubahan: sapuan 26 halaman + varian
   kecamatan aktif tanpa error, QA peran operator/Pemeriksa lulus,
   kedua tema (terang/gelap), mode rel, dan tampilan ponsel diperiksa

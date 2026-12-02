@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -48,8 +49,8 @@
                         <?php foreach ($rows as $i => $r) : ?>
                             <tr>
                                 <td><?= $i + 1 ?></td>
-                                <td class="font-mono text-xs"><?= esc($r['NIK']) ?></td>
-                                <td class="font-mono text-xs"><?= esc($r['NKK']) ?></td>
+                                <td class="font-mono text-xs"><?= esc(kelompokAngka($r['NIK'])) ?></td>
+                                <td class="font-mono text-xs"><?= esc(kelompokAngka($r['NKK'])) ?></td>
                                 <td><?= esc($r['NAMA']) ?></td>
                                 <td><?= esc($r['TGLLHR']) ?></td>
                                 <td><?= esc($r['JENIS_KELAMIN']) ?></td>

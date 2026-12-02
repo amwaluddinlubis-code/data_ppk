@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?php
 /** Potongan tabel KK Tersebar (HTMX). Variabel dari Anomali::dataKk(). */
 $awal = $total === 0 ? 0 : (($halaman - 1) * $perHal) + 1;
@@ -27,8 +28,8 @@ $paginasi = ['urlTabel' => $urlTabel, 'target' => $target, 'saring' => $saring, 
             <?php foreach ($rows as $i => $r) : ?>
                 <tr>
                     <td><?= $awal + $i ?></td>
-                    <td class="font-mono text-xs"><?= esc($r['NKK']) ?></td>
-                    <td class="font-mono text-xs"><?= esc($r['NIK']) ?></td>
+                    <td class="font-mono text-xs"><?= esc(kelompokAngka($r['NKK'])) ?></td>
+                    <td class="font-mono text-xs"><?= esc(kelompokAngka($r['NIK'])) ?></td>
                     <td><?= esc($r['NAMA']) ?></td>
                     <td><?= esc($r['JENIS_KELAMIN']) ?></td>
                     <td><?= esc($r['KEC']) ?></td>

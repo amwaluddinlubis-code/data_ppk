@@ -53,7 +53,7 @@
                 <button type="button" class="btn btn-ghost btn-sm" data-filter-reset>
                     <i class="fas fa-undo"></i> RESET
                 </button>
-                <button type="button" class="btn btn-success btn-sm" onclick="printPdf()">
+                <button type="button" class="btn btn-outline btn-sm" onclick="printPdf()">
                     <i class="fas fa-print"></i> CETAK DPS
                 </button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="eksporData('csv')">
@@ -62,7 +62,7 @@
                 <button type="button" class="btn btn-outline btn-sm" onclick="eksporData('xlsx')">
                     <i class="fas fa-file-excel"></i> EKSPOR EXCEL
                 </button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="printPdfFile()">
+                <button type="button" class="btn btn-outline btn-sm" onclick="printPdfFile()">
                     <i class="fas fa-file-pdf"></i> PDF
                 </button>
             </div>

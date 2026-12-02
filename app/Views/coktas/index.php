@@ -1,3 +1,4 @@
+<?php helper('tabel'); ?>
 <?= $this->extend('layout/main') ?>
 
 <?= $this->section('content') ?>
@@ -69,7 +70,7 @@
                 <?php foreach ($rows as $r) : ?>
                     <tr>
                         <td><?= esc($r['nama']) ?></td>
-                        <td class="font-mono text-xs"><?= esc($r['nik']) ?></td>
+                        <td class="font-mono text-xs"><?= esc(kelompokAngka($r['nik'])) ?></td>
                         <td><?= (int) $r['tps'] ?></td>
                         <td>
                             <?php if ($r['hasil'] === 'sesuai') : ?><span class="badge badge-success badge-sm">Sesuai</span>

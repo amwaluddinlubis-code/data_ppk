@@ -34,16 +34,25 @@
     outline-color: oklch(var(--p) / 0.15);
   }
 
+  /* border-collapse: separate agar header lengket (sticky) tidak
+     menimpa baris pertama saat tabel digulir (quirk Chrome pada
+     mode collapse). */
+  .table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
   .table thead {
-    @apply bg-base-200/80 text-base-content/70;
+    @apply bg-base-200 text-base-content/85;
   }
 
   .table thead th {
     @apply text-[11px] font-bold uppercase tracking-wider;
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 2;
     background-color: oklch(var(--b2));
+    box-shadow: inset 0 -1px 0 oklch(var(--b3));
   }
 
   .table:has(thead th:nth-child(7)) {
